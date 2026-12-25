@@ -118,6 +118,8 @@ Perbarui halaman itu, jangan membuat halaman baru.
 - **Listrik kereta mati** (`DN_`): dua kali per permainan, di jalur 3 atau 4 dan 6 atau 7. Corong mati, lampu redup. Lewat gerbong penumpang ke gerbong bagasi, satu monster darat, putar engkol empat kali. Amukan menunggu sampai listrik nyala.
 
 ### Bentuk tahun 1900-an
+- Pemilik sudah melihat bentuk barunya dan menyetujuinya, dengan dua koreksi (sudah dikerjakan): lokomotif harus maju dengan cerobong di depan, bukan kabin duluan; topi harus duduk di kepala, tidak melayang.
+- Di dalam kabin, tungku dan ketel masih di belakang masinis dan kaca depannya terbuka, jadi tidak cocok dengan lokomotif dari luar. Sengaja dibiarkan supaya rel tetap terlihat; belum ditanyakan.
 - Diganti: lokomotif diesel jadi lokomotif uap; gerbong dapat papan alur, bingkai kuningan, dan atap berundak; speaker jadi **corong** gramofon dengan layar kertas; telepon jadi telepon engkol; radio jadi gramofon; penumpang memakai jarik batik, lurik, caping, blangkon, sanggul; jendela kabin berbingkai kuningan.
 - Nama barang: corong, kotak obat, dempul kaca, lampu karbit, blok rem, baterai basah. Kunci di kode tetap yang lama (`speaker`, `medkit`, `lakban`).
 - Belum disesuaikan: model kedua senapan, peluru, dan alat kejut; kotak listrik di kabin; mesin tik dan lampu meja; ikon tombol gerbong.
