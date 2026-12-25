@@ -15,7 +15,7 @@ const PANGGIL = ['Nang', 'Tole', 'Gus'], POHON = ['sawo', 'mangga', 'jambu'], BA
 const NAMA_L = ['Karto', 'Wagiyo', 'Sastro', 'Paimin', 'Darmo', 'Atmo', 'Sukir'], NAMA_P = ['Painem', 'Sarinah', 'Tukinem', 'Ngatmi', 'Marsiyah'];
 function ceritaBaru() {
   const a = ['padam', ...kocok(ACARA0.slice(1))];   // stasiun 2 selalu padam: di sanalah penyamar diperkenalkan
-  const u = [0, 1, 2]; while (u.length < 7) u.push(sembarang([0, 1, 2].filter((k) => k !== u.at(-1) && !(u.length === 6 && k === 1)))); u.push(1);
+  const u = [0, 1, 2]; while (u.length < 7) u.push(sembarang([0, 1, 2].filter((k) => k !== u.at(-1) && !(u.length === 6 && k === 0)))); u.push(0);   // stasiun 8, Jebres: stasiun besar
   return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
     ibu: { asli: Math.random() < .5, panggil: sembarang(PANGGIL), bawa: sembarang(['koper', 'karung', 'kosong']), pohon: sembarang(POHON), ganjil: sembarang(['panggil', 'bawa', 'pohon']), lupa: Math.random() < .4 ? sembarang(['panggil', 'pohon']) : '' } };
 }
@@ -26,7 +26,7 @@ function simpan() { if (!G.ibu) return; simpanRam = JSON.stringify({ v: 1, G });
 function simpanan() { let s = simpanRam; try { s = localStorage.getItem(KUNCI) || s; } catch { } try { const d = JSON.parse(s); return d?.v === 1 && d.G?.ibu && d.G.urutan?.length === 8 && KOTA[d.G.leg] ? d : null; } catch { return null; } }
 function hapusSimpanan() { simpanRam = null; try { localStorage.removeItem(KUNCI); } catch { } }
 function siapMain() { audio(); S.kalah = ''; S.dead = null; S.pr = null; S.gb = null; $('blk').style.opacity = 0; Object.assign(G, JSON.parse(AWAL)); }
-function muat(d) { siapMain(); Object.assign(G, d.G); urutan = [...G.urutan]; whistle(); mulaiPeron('Stasiun ' + KOTA[G.leg] + '.', 'Kamu kembali ke sini.'); bukaAcara(); }
+function muat(d) { siapMain(); Object.assign(G, d.G); G.urutan[7] = 0; urutan = [...G.urutan]; whistle(); mulaiPeron('Stasiun ' + KOTA[G.leg] + '.', 'Kamu kembali ke sini.'); bukaAcara(); }
 const bukaAcara = () => { if (S.pr.acara === 'wajah') film('wajah'); };   // cutscene saat tiba
 function mulaiBaru() {
   siapMain(); if (window.UJI) { for (const k of ['ibu', 'acara', 'dinDi']) delete G[k]; whistle(); mulaiPeron('Stasiun ' + KOTA[0] + '.', 'Tiga orang menunggu.'); return; }
@@ -42,7 +42,7 @@ function gambarBuku(n, u = 1) {   // n baris sudah tertulis; baris terakhir seda
   kertas(5); const x = kX; x.fillStyle = '#3a2418'; x.fillRect(0, 0, 300, 24); x.fillStyle = '#e8dcb4'; x.font = "19px 'Jersey 15'"; x.fillText('Buku dinas masinis', 12, 13); x.textAlign = 'right'; x.fillText('kemarin', 288, 13); x.textAlign = 'left';
   for (let i = 0; i < 8; i++) { const y = 35 + i * 16; x.fillStyle = 'rgba(90,60,26,.35)'; x.fillRect(10, y + 8, 280, 1); if (i > n) continue; x.fillStyle = '#4a3a22'; x.font = "17px 'Jersey 15'"; x.fillText(KOTA[i], 14, y); x.fillStyle = '#8f1f14'; const t = 'lewat langsung'; x.fillText(i < n ? t : t.slice(0, Math.ceil(t.length * u)), 160, y); }
 }
-const halamanTakut = () => gambarSurat(['Sebelum Kedungrejo aku menabrak', 'sesuatu. Monster, atau orang.', 'Aku takut. Aku tidak berhenti.', `Kalipucang: ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 'Dia melambai kepadaku.']);
+const halamanTakut = () => gambarSurat(['Sebelum Kedungrejo aku menabrak', 'sesuatu. Monster, atau orang.', 'Aku takut. Aku tidak berhenti.', `Jebres: ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 'Dia melambai kepadaku.']);
 let bacaUsai = null, bacaDari = 'peron';
 function baca(gambar, usai, tombol = 'Simpan') { $('krtX').textContent = tombol; tuts0(); bacaDari = S.mode === 'film' ? 'peron' : S.mode; S.mode = 'baca'; gambar(); bacaUsai = usai; burst(3400, .1, .25, 'highpass'); }
 function tutupBaca() { if (S.mode !== 'baca') return; S.mode = bacaDari; if (bacaDari === 'shop') $('shop').hidden = false; const f = bacaUsai; bacaUsai = null; burst(2600, .08, .2, 'highpass'); f?.(); }
@@ -50,12 +50,13 @@ $('krtX').onclick = tutupBaca;
 const catatan = () => { const t = G.tahu || {}, b = G.ibu; return !b ? [] : [t.panggil && `Ibu memanggilku ${b.panggil}.`, t.bawa && `Ibu membawa ${BAWA_I[b.bawa]}.`, t.pohon && `Pohon ${b.pohon} di depan rumah.`, S.pr?.catat].filter(Boolean); };
 /* ---------- persiapan kejadian ---------- */
 const MEJA = [[10.12, .79, -6.95], [8.58, .79, 1.62], [10.02, .79, -6.78]], TELP = [[9.02, -7.10], [8.86, 1.95], [9.05, -6.70]], MESIN = [[12.15, 10.4, -Math.PI / 2], [6.15, -1.85, Math.PI / 2], [12.25, -5.5, -Math.PI / 2]], TIDUR = [[7.9, -.9, .9], [2.0, 1.4, .5], [3.0, -2.9, .5]], WAJAH = [[1.7, 21.5], [2.2, 21.5], [2.4, 21.5]];
+const IBU_D = [4.44, -4.35, -Math.PI / 2];   // bangku ibu di Jebres, menghadap rel
 const buatMon = (x, z, jenis, st) => ({ x, z, jenis, ry: 0, st, t: 0, hp: hpM(jenis), step: 0, laju: 0, kena: 0, klik: 0, bunyi: 3, tx: x, tz: z });
 /* menambah monster walau tempatnya penuh oleh bangkai */
 function tambahMon(m) { const M = S.pr.mon, i = M.length < 4 ? -1 : M.findIndex((q) => !hidupM(q)); i < 0 ? M.length < 4 && M.push(m) : M[i] = m; }
 function siapAcara() {
   const P = S.pr, a = P.acara, j = P.jenis, manusiaN = P.npc.filter((n) => !n.monster), palsu = P.npc.find((n) => n.monster); P.benda = []; const surat = (k, pakai, label) => { const [x, y, z] = MEJA[j]; P.benda.push({ k, x, y, z, ry: .3, r: 2.1, label: () => label, siap: () => !P.sudahBaca, pakai: () => { P.sudahBaca = 1; pakai(); } }); };
-  if (a === 'biasa') { P.npc[0].jawab[2] = 'Kemarin kereta ini tidak berhenti.'; surat('surat', () => { G.tahu.panggil = 1; baca(() => gambarSurat([G.ibu.panggil + ',', 'kemarin keretamu tidak berhenti.', 'Ibu masih di Kalipucang.', 'Ibu tunggu.']), () => say('Surat dari ibu.', 3)); }, 'Baca surat'); }
+  if (a === 'biasa') { P.npc[0].jawab[2] = 'Kemarin kereta ini tidak berhenti.'; surat('surat', () => { G.tahu.panggil = 1; baca(() => gambarSurat([G.ibu.panggil + ',', 'kemarin keretamu tidak berhenti.', 'Ibu masih di Jebres.', 'Ibu tunggu.']), () => say('Surat dari ibu.', 3)); }, 'Baca surat'); }
   if (a === 'padam') {
     P.gelap = 1; P.dering = 1e9; P.mon = P.mon.slice(0, 1); P.lagi = 1; const L = kocok(NAMA_L), W = kocok(NAMA_P); for (const n of P.npc) { n.nama = (n.kepala === 1 ? W : L).pop(); n.sapa = `Saya ${n.nama}.`; } if (P.kenal) manusiaN[0].sapa = `Saya ${manusiaN[0].nama}. Satu dari kami bukan orang.`; const [x, z, ry] = MESIN[j], [tx, tz] = TELP[j], g2 = P.gs = { on: 0, t: 0, b: 0, pang: C_.panggil, x, z };
     P.benda.push({ k: 'mesin', x, z, ry, r: 2.0, label: () => g2.on ? 'Matikan mesin' : 'Nyalakan mesin listrik', pakai: () => { g2.on = 1 - g2.on; g2.t = 0; g2.pang = C_.panggil; P.gelap = g2.on ? 0 : 1; klik(500, 1); arah(x, z, () => burst(180, .5, .9, 'lowpass', .8, .2)); say(g2.on ? 'Lampunya nyala. Suaranya keras.' : 'Gelap lagi. Sunyi.', 3); } });
@@ -65,10 +66,10 @@ function siapAcara() {
   if (a === 'tidur') { const [x, z, ry] = TIDUR[j]; P.mon = [{ ...buatMon(x, z, 's', 'tidur'), ry }]; P.kl = []; P.lagi = 1; P.bising = 0; P.dengkur = 1; for (const n of P.npc) if (Math.hypot(n.x - x, n.z - z) < 1.7) { const q = B0().POS.find(([a2, b2]) => Math.hypot(a2 - x, b2 - z) > 2.5 && !P.npc.some((e) => Math.hypot(e.x - a2, e.z - b2) < 1)); if (q) [n.x, n.z, n.ry, n.duduk] = q; } }
   if (a === 'kosong') { P.gratis = 1; surat('buku', () => { G.tahu.bawa = 1; film('buku', () => baca(() => gambarBuku(8), () => baca(halamanTakut, () => say('Itu tulisan tanganku.', 3.5)), 'Balik')); }, 'Baca buku dinas'); }
   if (a === 'tagih') { P.tagih = 1; }
-  if (a === 'wajah') { P.mon = []; P.kl = []; P.lagi = 1; P.batas = C_.batas; const [x, z] = WAJAH[j]; P.npc.push({ x, z, ry: 0, duduk: 0, omong: 0, kepala: 2, warna: 7, bawa: 'kosong', masinis: 1, monster: true, wajah: 1, tanda: 'tatap', jawab: ['', '', ''], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: 1.02 }); }
+  if (a === 'wajah') { P.mon = []; P.kl = []; P.lagi = 1; P.batas = C_.batas; const [x, z] = WAJAH[j]; P.npc.push({ x, z, ry: 0, duduk: 0, omong: 0, kepala: 0, warna: 7, bawa: 'kosong', masinis: 1, monster: true, wajah: 1, tanda: 'tatap', jawab: ['', '', ''], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: 1.02 }); }
   if (a === 'ibu') {
     const q = G.ibu, lain = (k, A) => sembarang(A.filter((v) => v !== q[k])), v = { panggil: q.panggil, bawa: q.bawa, pohon: q.pohon }; if (!q.asli) v[q.ganjil] = lain(q.ganjil, { panggil: PANGGIL, bawa: Object.keys(BAWA_I), pohon: POHON }[q.ganjil]); const lupa = q.lupa && (q.asli || q.lupa !== q.ganjil) ? q.lupa : '';
-    P.mon = []; P.kl = []; P.lagi = 1; P.tutupToko = 1; P.dering = 1e9; P.loot = P.loot.filter((l) => l.k !== 'koin'); const [x, z, ry] = B0().POS[0];
+    P.mon = []; P.kl = []; P.lagi = 1; P.tutupToko = 1; P.dering = 1e9; P.loot = P.loot.filter((l) => l.k !== 'koin'); const [x, z, ry] = j ? B0().POS.find((q) => q[3]) : IBU_D;
     P.npc = [{ x, z, ry, duduk: 1, omong: 0, kepala: 1, warna: 8, ibu: 1, bawa: v.bawa, monster: !q.asli, tanda: '', ceroboh: false, sapa: 'Akhirnya kamu berhenti.', tanya: ['Ibu ingat aku?', 'Bawa apa?', 'Rumah kita?'], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: .95,
       jawab: [lupa === 'panggil' ? 'Ibu lupa namanya. Tapi ibu ingat wajahmu.' : `${v.panggil}. Anak ibu.`, { koper: 'Koper ini saja. Dari dulu cuma ini.', karung: 'Karung ini. Ubi, kesukaanmu.', kosong: 'Tidak bawa apa-apa. Ibu cuma mau pulang.' }[v.bawa], lupa === 'pohon' ? 'Ibu lupa. Sudah lama sekali di sini.' : `Yang ada pohon ${v.pohon}-nya. Masih berbuah.`] }];
   }
@@ -79,7 +80,7 @@ function petunjukAcara() {
   const P = S.pr, a = P.acara, awal = P.t < 26; if (!a) return '';
   if (a === 'biasa' && !P.sudahBaca && P.t > 10) return P.t < 40 || P.aksi?.k === 'lok' ? 'Ada surat untukmu di kantor.' : ''; if (a === 'kosong' && !P.sudahBaca) return awal || P.aksi?.k === 'lok' ? 'Buku dinasmu tertinggal di kantor.' : '';
   if (a === 'padam') return P.angkat && !P.urai && P.npc.some((n) => n.monster && ['tunggu', 'takut'].includes(n.st)) ? 'Buka kedok yang namanya tidak disebut.' : P.gs.on ? P.angkat ? '' : P.gs.t > 3 ? 'Teleponnya berdering.' : '' : !P.angkat && awal ? 'Cari mesin listriknya.' : '';
-  if (a === 'tidur' && P.mon[0]?.st === 'tidur' && awal) return pc ? 'Jalan pelan. Tahan Shift.' : 'Jalan pelan. Geser sedikit saja.'; if (a === 'tagih' && P.tagih && (awal || P.aksi?.k === 'lok')) return 'Penjualnya menunggumu.'; if (a === 'ibu') return P.npc[0].st === 'tunggu' ? P.npc[0].ditanya.length ? '' : 'Tanyai dia dulu.' : 'Saatnya ke Jebres.'; return '';
+  if (a === 'tidur' && P.mon[0]?.st === 'tidur' && awal) return pc ? 'Jalan pelan. Tahan Shift.' : 'Jalan pelan. Geser sedikit saja.'; if (a === 'tagih' && P.tagih && (awal || P.aksi?.k === 'lok')) return 'Penjualnya menunggumu.'; if (a === 'ibu') return P.npc[0].st === 'tunggu' ? P.npc[0].ditanya.length ? '' : 'Tanyai dia dulu.' : 'Saatnya pulang.'; return '';
 }
 /* ---------- tiap bingkai ---------- */
 const bangunkan = () => { const m = S.pr?.mon.find((q) => q.st === 'tidur'); if (!m) return; m.st = 'bangkit'; m.t = 0; S.pr.bising = 0; arah(m.x, m.z, sfx.lenguh, 34); say('Dia bangun!', 2.5); };
@@ -109,7 +110,7 @@ function bayarTagihan() { const n = Math.min(G.coin, G.utang); G.coin -= n; G.ut
 function tolakTagihan() { const P = S.pr; if (!P.tagih || !G.utang) return true; if (!P.tolak) { P.tolak = 1; talk('Mereka menunggu semalaman. Yakin tidak mau bayar?'); return false; } P.tagih = 0; P.tutupToko = 1; P.gelap = 1; boom(1); for (const [x, z] of kocok(B0().MUNCUL).slice(0, 2)) tambahMon(buatMon(x, z, 'd', 'kejar')); say('Dia mematikan semua lampu.', 4); return true; }
 /* ---------- akhir ---------- */
 function hasilIbu() { const n = S.pr.npc[0], ikut = S.pr.naik.includes(n); return G.ibu.asli ? ikut ? 'pulang' : 'tinggal' : ikut ? 'tertipu' : 'jebres'; }
-const AKHIR = { pulang: ['Pulang', 'Kamu berhenti. Ibu pulang.'], jebres: ['Ditunggu', 'Yang di Kalipucang bukan ibu. Ibu sudah di Jebres.'], tertipu: ['Bukan ibu', 'Yang duduk di gerbong bukan ibumu.'], tinggal: ['Tertinggal', 'Itu ibumu. Kamu meninggalkannya lagi.'] };
+const AKHIR = { pulang: ['Pulang', 'Kamu berhenti. Ibu pulang.'], jebres: ['Ditunggu', 'Yang di bangku bukan ibu. Ibu menunggu di dalam.'], tertipu: ['Bukan ibu', 'Yang duduk di gerbong bukan ibumu.'], tinggal: ['Tertinggal', 'Itu ibumu. Kamu meninggalkannya lagi.'] };
 function tamat() {
   const h = hasilIbu(); whistle(); film('akhir_' + h, () => {
     hapusSimpanan(); let A = {}; try { A = JSON.parse(localStorage.getItem(KUNCI2)) || {}; } catch { } A[h] = 1; try { localStorage.setItem(KUNCI2, JSON.stringify(A)); } catch { }

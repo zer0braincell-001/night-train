@@ -14,7 +14,7 @@ const Z_ = {
   lelah: 3,                                                            // setelah tiga seruduk tanpa menabrak apa pun dia kehabisan napas 2,2 detik: di tempat terbuka tetap ada celah
   dengar: 10, diam: 3.2                                                // jarak sadar kalau pemain melangkah, dan kalau diam
 };
-const KOTA = ['Kedungrejo', 'Wanasari', 'Tegalombo', 'Banyuurip', 'Karangjati', 'Sumberwaru', 'Randublatung', 'Kalipucang'];
+const KOTA = ['Kedungrejo', 'Wanasari', 'Tegalombo', 'Banyuurip', 'Karangjati', 'Sumberwaru', 'Randublatung', 'Jebres'];
 const TANYA = ['Tujuan?', 'Bawaan?', 'Kenapa malam?'];
 /* Pertanyaan di peron hanya memberi curiga, bukan bukti (permintaan pemilik); kepastiannya di karcis (gerbong_main.js).
    JAWAB: wajar, dipakai siapa pun. KECOH: mencurigakan, juga dipakai siapa pun, jadi tidak membocorkan apa-apa. ANEH: hanya penyamar yang ceroboh. */
@@ -28,8 +28,8 @@ const ANEH = [
   ['Malam? Saya kira warnanya memang begini.', 'Belum makan orang. Maksud saya, belum makan.', 'Jantungmu keras sekali. Enak.', 'Yang lain sudah turun. Ke bawah.', 'Mata saya baru. Belum terbiasa.']];
 const KECOH = [
   ['Ke {x}. Eh, {k}. Maaf, saya mengantuk.', 'Terserah kereta ini mau ke mana.', 'Pulang. Sudah lama sekali tidak pulang.', 'Tempat yang ada orangnya.', '{k}, kalau tempat itu masih ada.', 'Bapak lebih tahu dari saya.'],
-  { koper: ['Bukan punya saya. Ada yang titip.', 'Jangan dibuka. Tolong.', 'Lebih berat dari tadi sore.'], karung: ['Jangan dicium. Sudah agak lama.', 'Tadi masih bergerak. Ayam, Pak.', 'Punya suami saya. Dia tidak jadi ikut.'], kosong: ['Sudah saya buang di sawah.', 'Tadi ada. Sekarang tidak ada.', 'Tangan saya kosong. Lihat.'] },
-  ['Saya tidak ingat jalan ke sini.', 'Siang saya tidak kuat keluar.', 'Ada yang mengikuti saya. Mirip saya.', 'Saya sudah menunggu sejak kemarin malam.', 'Kemarin Bapak melihat saya. Bapak tidak berhenti.', 'Dari tadi saya di sini. Bapak saja yang baru lihat.', 'Lapar, Pak. Di kereta ada makanan?']];
+  { koper: ['Bukan punya saya. Ada yang titip.', 'Jangan dibuka. Tolong.', 'Lebih berat dari tadi sore.'], karung: ['Jangan dicium. Sudah agak lama.', 'Tadi masih bergerak. Ayam, Mas.', 'Punya suami saya. Dia tidak jadi ikut.'], kosong: ['Sudah saya buang di sawah.', 'Tadi ada. Sekarang tidak ada.', 'Tangan saya kosong. Lihat.'] },
+  ['Saya tidak ingat jalan ke sini.', 'Siang saya tidak kuat keluar.', 'Ada yang mengikuti saya. Mirip saya.', 'Saya sudah menunggu sejak kemarin malam.', 'Kemarin Mas melihat saya. Mas tidak berhenti.', 'Dari tadi saya di sini. Bapak saja yang baru lihat.', 'Lapar, Pak. Di kereta ada makanan?']];
 /* p.cer: peluang penyamarnya ceroboh; sisanya licik, semua jawabannya terdengar wajar. Orang gugup menjawab mencurigakan. */
 const TIPU = { ceroboh: [1, .55, .45, .35], kecoh: .24, tandaLicik: .35, tandaOrang: .22 };
 const sembarang = (a) => a[Math.random() * a.length | 0], kocok = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
