@@ -42,7 +42,7 @@ function gambarBuku(n, u = 1) {   // n baris sudah tertulis; baris terakhir seda
   kertas(5); const x = kX; x.fillStyle = '#3a2418'; x.fillRect(0, 0, 300, 24); x.fillStyle = '#e8dcb4'; x.font = "19px 'Jersey 15'"; x.fillText('Buku dinas masinis', 12, 13); x.textAlign = 'right'; x.fillText('kemarin', 288, 13); x.textAlign = 'left';
   for (let i = 0; i < 8; i++) { const y = 35 + i * 16; x.fillStyle = 'rgba(90,60,26,.35)'; x.fillRect(10, y + 8, 280, 1); if (i > n) continue; x.fillStyle = '#4a3a22'; x.font = "17px 'Jersey 15'"; x.fillText(KOTA[i], 14, y); x.fillStyle = '#8f1f14'; const t = 'lewat langsung'; x.fillText(i < n ? t : t.slice(0, Math.ceil(t.length * u)), 160, y); }
 }
-const halamanTakut = () => gambarSurat(['Sebelum Kedungrejo aku menabrak', 'sesuatu di rel. Dia mati.', 'Aku takut. Aku tidak berhenti.', `Kalipucang: ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 'Dia melambai kepadaku.']);
+const halamanTakut = () => gambarSurat(['Sebelum Kedungrejo aku menabrak', 'sesuatu. Monster, atau orang.', 'Aku takut. Aku tidak berhenti.', `Kalipucang: ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 'Dia melambai kepadaku.']);
 let bacaUsai = null, bacaDari = 'peron';
 function baca(gambar, usai, tombol = 'Simpan') { $('krtX').textContent = tombol; tuts0(); bacaDari = S.mode === 'film' ? 'peron' : S.mode; S.mode = 'baca'; gambar(); bacaUsai = usai; burst(3400, .1, .25, 'highpass'); }
 function tutupBaca() { if (S.mode !== 'baca') return; S.mode = bacaDari; if (bacaDari === 'shop') $('shop').hidden = false; const f = bacaUsai; bacaUsai = null; burst(2600, .08, .2, 'highpass'); f?.(); }
