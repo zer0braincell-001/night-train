@@ -47,11 +47,13 @@ Di layar selalu pakai nama ini; id di kode tetap yang lama.
 Devouris = `darat` (menggigit), Bashor = `seruduk`, Vitracore = `gumpal` (jendela), Voltex = `asam` (menabrakkan diri, racun), Ruptor = `tukik` (menukik lalu naik), Resonix = `sonar`, Tharvok = `palang` (harus direm). Di catatan ini nama lama masih dipakai untuk menunjuk kodenya.
 
 ## Bos: Ferrox (permintaan pemilik, 26 Des 2026)
-Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta dan peron), mekaniknya tidak bergantung senjata api. **Nama "Ferrox" dan wujudnya (daging hangus di bangkai lokomotif, lampu bermata seperti logo) pilihan Claude, belum dikonfirmasi.** Dia bukan makhluk yang tertabrak di pembuka; keraguan itu tetap dibiarkan.
+Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta dan peron), mekaniknya tidak bergantung senjata api. Nama "Ferrox" dan wujudnya (daging hangus di bangkai lokomotif, lampu bermata seperti logo) usulan Claude; pemilik bilang aman. Dia bukan makhluk yang tertabrak di pembuka; keraguan itu tetap dibiarkan.
 - `src/bos_main.js` aturan dan suara (angka di `BO_`), `src/bos_gambar.js` rangka (`BOS`), uap dan api (`KABUT`), katup, gerak kedua fase. Model: `python3 sculpt.py 512 ferrox`. `G.bos`: 0 belum, 1 fase 1 lewat, 2 mati.
 - **Fase 1, jalur 7** (`S.bos`, mulai di 30% jalur): matanya mengunci lalu melompat -> rem setelah aba-aba (rem yang sudah ditahan dari tadi tidak dihitung). Lalu meraung -> samakan corong. Pening -> dua lemparan batu bara tepat -> ditabrak. Tiga kali, makin cepat, nada raungnya makin bergeser. Tidak ada senjata sama sekali.
 - **Cutscene `runtuh`**: Jebres utuh, lalu ditimpa bos. Setelah itu Jebres memakai denah runtuh (2), juga di keempat akhir. Pembuka tetap memakai Jebres utuh.
 - **Fase 2, peron** (`S.pr.bos`, kejadian `bos`): cahaya matanya mengikuti lalu mengunci -> menghindar. Tangannya tersangkut di lantai; kalau dekat katup uap yang terisi, buka katupnya -> dia tersungkur -> empat tendangan ke inti. Tiga kali. Setelah inti pertama pecah dia menyembur api: berlindung di balik tembok, tiang, atau puing. Senapan cuma melukai inti yang terbuka; alat kejut memperpanjang waktu.
+- **Badan**: sejak 26 Des 2026 Ferrox punya kaki (`paha`, `betis`, `kaki`), diminta pemilik karena lompatannya aneh tanpa kaki. Fase 1 dia berlari merangkak mundur; tangan dan kaki menapak di tanah lewat `pasang({ g: 1 })` (titik tidak ikut membungkuk), jangan kembali ke titik ruang badan karena lengannya jadi terlipat. Kalah di kereta: kepalanya masuk ke kabin dan menelan kamera.
+- Ferrox dipakai bersama oleh rel, peron, dan cutscene. `rupaBos1` dan `rupaBos2` menyembunyikannya di setiap bingkai yang bukan gilirannya; jangan hanya saat pertarungan selesai (dulu tertinggal di cutscene ibu).
 - Kalah = ulang fase yang sama, nyawa bos tidak kembali. Setelah mati, ibu (atau penyamarnya) muncul di bangku.
 - Seng kanopi utara Jebres disembunyikan (`mKrB`) supaya bos kelihatan dari peron.
 - Uji: `CERITA=1`, `uji/bos.js`: menang tanpa satu peluru pun, kalah dan ulang di kedua fase.
@@ -59,6 +61,7 @@ Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta
 ## Setelan dan menu Coba
 - **Setelan** (layar depan dan jeda): kepekaan geser (`ttj-geser`) dan mouse (`km-peka`), 0,2x sampai 3x.
 - **Menu Coba, hanya di halaman artifact** (permintaan pemilik): tombol untuk bos, tiap cutscene, kejadian stasiun, kejadian di rel, dan monster (`COBA` di `src/tonton.js`). Dibuat dengan `python3 build.py /folder/lain/index.html`; berkas itulah yang diunggah ke artifact. `index.html` di repo (Vercel) tidak punya tombolnya. Simpanan, buku, dan pencapaian tidak tersentuh. Uji: `BERKAS=... python3 uji/coba.py folder [lebar tinggi]`.
+- **Plat nomor kursi** gerbong adalah anak sandaran (`sd` di `gerbong.js`), yang samping menempel di papan pipi. Dulu posisinya dihitung terpisah dan melayang.
 - **Palang perlintasan** di rel sekarang melintang menutup jalan desa (dulu sejajar jalannya), dan pohon tidak lagi tumbuh di jalan itu.
 
 ## Yang sudah jalan

@@ -442,11 +442,11 @@ elif which=='ferrox':
             d=smin(d,ell(Q,(s_*1.45,.85,-.05),(.72,.68,.66)),.28); d=smin(d,cap(Q,(s_*.25,1.35,.35),(s_*1.5,1.05,.25),.16,.2),.12)
             for i in range(5): y=.62-i*.36; d=smin(d,cap(Q,(s_*1.32,y+.12,.15),(s_*.60,y-.10,.98-.05*i),.13,.085),.055)          # rusuk memeluk tungku
             for i in range(4): d=smin(d,cap(Q,(s_*(.2+.1*i),1.3-.1*i,-.7),(s_*(.42+.14*i),-1.5,-.62),.1,.07),.07)
-        d=smin(d,cap(Q,(0,1.1,.1),(0,1.75,.62),.62,.44),.25); d=smin(d,cap(Q,(0,-1.1,-.15),(.06,-3.3,-.55),.92,.40),.4)
-        for i in range(10): y=1.5-i*.46; d=smin(d,ell(Q,(.05*math.sin(i*2),y,-1.05+.05*abs(i-3)),(.13,.17,.24)),.08)                           # tulang punggung
-        for i in range(6): d=smin(d,cap(Q,(-.6+.2*i,-.9,.62),(-.42+.17*i,-3.0,-.05),.085,.05),.05)
+        d=smin(d,cap(Q,(0,1.1,.1),(0,1.75,.62),.62,.44),.25); d=smin(d,cap(Q,(0,-1.0,-.12),(0,-1.75,-.28),.90,.66),.35); d=smin(d,ell(Q,(0,-1.98,-.30),(.80,.46,.56)),.25); d=smin(d,ell(Q,(.60,-2.02,-.28),(.48,.50,.50)),.2); d=smin(d,ell(Q,(-.60,-2.02,-.28),(.48,.50,.50)),.2)
+        for i in range(8): y=1.5-i*.46; d=smin(d,ell(Q,(.05*math.sin(i*2),y,-1.05+.05*abs(i-3)),(.13,.17,.24)),.08)                           # tulang punggung
+        for i in range(6): d=smin(d,cap(Q,(-.6+.2*i,-.9,.62),(-.42+.17*i,-2.0,.16),.085,.05),.05)
         cv=ell(Q,TG,TR); lip=np.exp(-(cv/.12)**2); return smax(d-lip*.10+kasar(P),-cv,.06)
-    v,t=mesh(badan,(-2.5,-3.75,-1.6),(2.5,2.4,1.6),.036); cv=ell(v,TG,TR); k=daging(v); k=mixc(k,np.tile(AR,(len(v),1)),ss(.30,.03,cv)*.85); k=mixc(k,np.tile(C('#2a0b05'),(len(v),1)),ss(.03,-.04,cv)); k=mixc(k,np.tile(JL,(len(v),1)),ss(-1.4,-3.0,v[:,1])*.8); parts['badan']=(v,t,k,None,None,2600)
+    v,t=mesh(badan,(-2.5,-2.85,-1.6),(2.5,2.4,1.6),.036); cv=ell(v,TG,TR); k=daging(v); k=mixc(k,np.tile(AR,(len(v),1)),ss(.30,.03,cv)*.85); k=mixc(k,np.tile(C('#2a0b05'),(len(v),1)),ss(.03,-.04,cv)); k=mixc(k,np.tile(JL,(len(v),1)),ss(-1.4,-3.0,v[:,1])*.8); parts['badan']=(v,t,k,None,None,2600)
     def leher(P):
         d=cap(P,(0,0,0),(0,.72,.72),.46,.32); d=smin(d,ell(P,(0,.0,.0),(.5,.46,.5)),.15)
         for s_ in (-1,1): d=smin(d,cap(P,(s_*.30,-.1,.18),(s_*.16,.62,.92),.14,.09),.06); d=smin(d,cap(P,(s_*.2,.1,-.3),(s_*.12,.95,.5),.12,.09),.06)
@@ -479,7 +479,7 @@ elif which=='ferrox':
     for i in range(14): a,b=i/14*2*math.pi,(i+1)/14*2*math.pi; L.append(pipa((.70*math.cos(a),-.2+.84*math.sin(a),1.06-.12*math.cos(a)**2),(.70*math.cos(b),-.2+.84*math.sin(b),1.06-.12*math.cos(b)**2),.075,.075,6,False))
     L+=[pipa((.62,1.0,-.72),(.86,2.55,-1.02),.25,.23,11),pipa((.86,2.55,-1.02),(.92,2.95,-1.10),.24,.46,11,False),pipa((.84,2.42,-1.0),(.85,2.50,-1.01),.31,.31,11),pipa((-.72,.9,-.8),(-.95,1.75,-1.05),.17,.16,9),pipa((-.95,1.75,-1.05),(-.97,1.85,-1.07),.23,.23,9)]
     for x,y,z,rx,ry,rz,l in ((-.25,1.6,-1.0,-.7,.1,.25,2.6),(.2,.7,-1.2,-.95,-.2,-.35,2.2),(-1.2,.7,-.9,-.6,.5,.8,1.9),(1.35,.55,-.85,-.75,-.4,-.75,1.7),(0,-.4,-1.2,-1.1,.2,.1,1.6)): R=rot(rx,ry,rz); c=V1(x,y,z)+R@V1(0,l/2-.3,0); L+=[box(c,(.05,l,.17),R),box(c+R@V1(0,0,.09),(.13,l,.045),R),box(c+R@V1(0,0,-.09),(.19,l,.03),R)]
-    for s_,y in ((-1,.95),(1,.55),(-1,-.55),(1,-1.1)): L.append(box((s_*1.12,y,-.72),(.75,.62,.05),rot(.1,s_*.75,.2*s_)))
+    for s_,y in ((-1,.95),(1,.55),(-1,-.35)): L.append(box((s_*1.02,y,-.70),(.75,.62,.05),rot(.1,s_*.75,.2*s_)))
     besi('besi',L); hornpart('gigi',[((s_*(.22-.10*(i/6)),-.12-.02*(i/6),.52+i*.13),(s_*.10,-1,.12),(0,0,1),.20+.09*(i%3==1),.034,.15) for s_ in (-1,1) for i in range(7)]+[((x,-.13,1.44),(0,-1,.25),(0,0,1),.30,.036,.1) for x in (-.09,.09)])
     L=[]                                                     # rahang bawah = penyapu rel lokomotif
     for s_ in (-1,1):
@@ -507,6 +507,25 @@ elif which=='ferrox':
         return d+kasar(P)*.55
     v,t=mesh(tangan,(-.85,-.85,-.5),(1.05,.4,1.5),.020); parts['tangan']=(v,t,mixc(daging(v,8),np.tile(JL,(len(v),1)),ss(.3,1.1,v[:,2])*.8),None,None,900)
     hornpart('cakar',[(np.array(c)+[0,.02,-.05],(c[0]*.12,-.10,1),(0,-1,0),.52,.075,.55) for _,_,c in JR])
+    # kaki: paha 1,75, betis 1,65, telapak bercakar (sendi mata kaki di titik nol, alas di -.36)
+    def paha(P):
+        d=cap(P,(0,.05,0),(0,-1.75,.02),.54,.30); d=smin(d,ell(P,(.03,-.50,.18),(.44,.70,.42)),.14); d=smin(d,ell(P,(0,-.62,-.24),(.36,.66,.34)),.12); d=smin(d,ell(P,(0,-1.77,.08),(.34,.33,.35)),.1)
+        for s_ in (-1,1): d=smin(d,cap(P,(s_*.32,-.15,.18),(s_*.17,-1.6,.26),.10,.06),.05)
+        return d+kasar(P)
+    v,t=mesh(paha,(-.9,-2.35,-.95),(.9,.75,.95),.028); parts['paha']=(v,t,daging(v),None,None,620)
+    def betis(P):
+        d=cap(P,(0,0,0),(0,-1.65,0),.33,.19); d=smin(d,ell(P,(0,-.48,-.16),(.34,.56,.34)),.12)
+        for s_ in (-1,0,1): d=smin(d,cap(P,(s_*.18,-.3,.2),(s_*.09,-1.6,.12),.075,.05),.04)
+        return d+kasar(P)*.8
+    v,t=mesh(betis,(-.7,-2.05,-.75),(.7,.55,.7),.024); parts['betis']=(v,t,mixc(daging(v,6),np.tile(JL,(len(v),1)),ss(-.7,-1.6,v[:,1])*.75),None,None,460)
+    besi('gelangK',[pipa((0,-1.10,0),(0,-1.34,0),.31,.29,10,False),box((-.31,-1.2,.08),(.09,.46,.13),rot(0,-.2,.1))])
+    JK=[((-.24,-.14,.16),(-.36,-.20,.62),(-.44,-.27,1.02)),((0,-.12,.20),(0,-.17,.72),(0,-.27,1.20)),((.24,-.14,.16),(.36,-.20,.62),(.44,-.27,1.02)),((0,-.10,-.14),(0,-.18,-.42),(0,-.27,-.62))]
+    def kaki(P):
+        d=smin(cap(P,(0,.10,0),(0,-.12,.02),.21,.27),ell(P,(0,-.18,.18),(.36,.19,.42)),.1)
+        for a_,b_,c_ in JK: d=smin(d,cap(P,a_,b_,.16,.13),.06); d=smin(d,cap(P,b_,c_,.13,.08),.03)
+        return smax(d+kasar(P)*.5,-(P[...,1]+.36),.04)
+    v,t=mesh(kaki,(-.85,-.6,-1.0),(.85,.55,1.55),.020); parts['kaki']=(v,t,mixc(daging(v,8),np.tile(JL,(len(v),1)),ss(.2,1.0,np.abs(v[:,2]))*.8),None,None,560)
+    hornpart('kuku',[(np.array(c)+[0,.02,-.05*np.sign(c[2])],(c[0]*.12,-.16,float(np.sign(c[2]))),(0,-1,0),.40,.080,.5) for _,_,c in JK])
     def inti(P): d=ell(P,(0,0,0),(.40,.46,.38)); d=smin(d,cap(P,(.05,.3,0),(.16,.66,-.1),.13,.08),.08); d=smin(d,cap(P,(-.12,.28,.05),(-.3,.6,-.05),.10,.06),.07); return d+.05*fbm(P,3.2)-.12*np.clip(.16-np.abs(noise(P,5.)),0,1)
     v,t=mesh(inti,(-.65,-.7,-.6),(.65,.9,.6),.016); q=np.abs(noise(v,5.)); k=np.tile(C('#e06a1c'),(len(v),1)); k=mixc(k,np.tile(C('#ffd58a'),(len(v),1)),ss(.05,0,q)); k=mixc(k,np.tile(C('#8a1c0c'),(len(v),1)),ss(.0,.45,fbm(v,3.2))*.8); parts['inti']=(v,t,k,None,None,420)
 else:
@@ -547,11 +566,11 @@ hi=[];lo=[];names=list(parts)
 for i,n in enumerate(names):
     v,t,c,lv,lt,tg=parts[n]
     if which in ('maut','darat','orang','seruduk','kelelawar','tungkai','jubah','ferrox'): v=v+GESER[n]; lv=lv if lv is None else lv+GESER[n]
-    h=obj(n+'_h',v,t,c); h.data.materials.append(mh); h.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang')]*len(h.data.polygons)); hi.append(h); print(n,'hi',len(t),end=' ')
+    h=obj(n+'_h',v,t,c); h.data.materials.append(mh); h.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang','gelangK')]*len(h.data.polygons)); hi.append(h); print(n,'hi',len(t),end=' ')
     if lv is not None: l=obj(n,lv,lt)
     else:
         l=obj(n,v,t); d=l.modifiers.new('d','DECIMATE'); d.ratio=tg/len(t); d.use_collapse_triangulate=True; bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(l.evaluated_get(bpy.context.evaluated_depsgraph_get())); l.modifiers.clear(); l.data=me
-    l.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang')]*len(l.data.polygons)); a=l.data.attributes.new('part','INT','FACE'); a.data.foreach_set('value',[i]*len(l.data.polygons)); print('lo',len(l.data.polygons)); lo.append(l)
+    l.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang','gelangK')]*len(l.data.polygons)); a=l.data.attributes.new('part','INT','FACE'); a.data.foreach_set('value',[i]*len(l.data.polygons)); print('lo',len(l.data.polygons)); lo.append(l)
 def sel(L,act): 
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active=act
 sel(lo,lo[0]); bpy.ops.object.join(); L=lo[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=.006,area_weight=.2,scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')

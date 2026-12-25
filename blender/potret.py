@@ -26,7 +26,7 @@ JS = r"""
  S.pr=null; Object.assign(S,{mode:'run',len:1000,dist:500,v:8,glass:100,tr:null,trAt:1e9,ev:[],turn:0,lean:0,flash:0,shake:0,lamp:1,dead:null,listrik:true}); S.stand={on:1,walk:1,pos:506,dir:1,x:0,step:1.2,look:.4,hold:0,first:0}; for(let i=0;i<4;i++)K.frame(1/30,S); { const q=K.w.man; q.updateMatrixWorld(true); const e=q.matrixWorld.elements; O.palang=[K.w.scene,q,e] } 
  { const e=O.palang[2]; O.palang=potret(K.w.scene,K.w.man,14,4,e[12],e[13]+1.9,e[14],6.2) } S.stand=null;
  S.fly={on:1,ph:'on',p:0,f:50,x:0,stress:0,n:0}; for(let i=0;i<20;i++)K.frame(1/30,S); { const e=K.w.mjd.matrixWorld.elements; O.gumpal=potret(K.w.scene,K.w.mjd,0,0,e[12],e[13],e[14],1.75) } S.fly=null;
- S.bos={hp:3,st:'raung',t:.3,d:14,n:0,tng:0}; S.v=0; for(let i=0;i<40;i++){S.bos.t=.3;K.frame(1/30,S)} { const q=K.w.bos.g.position; O.ferrox=potret(K.w.scene,K.w.bos.g,24,2,q.x,q.y+1.7,q.z,7.4,.9) } S.bos=null;
+ S.bos={hp:3,st:'raung',t:.3,d:14,n:0,tng:0}; S.v=0; for(let i=0;i<40;i++){S.bos.t=.3;K.frame(1/30,S)} { const q=K.w.bos.g.position; O.ferrox=potret(K.w.scene,K.w.bos.g,38,4,q.x,q.y+.45,q.z,9.4,.9) } S.bos=null;
  return O }"""
 KERTAS, TINTA = np.array([226, 210, 166]) / 255, np.array([43, 26, 16]) / 255
 def cukil(png, pas=True):
