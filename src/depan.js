@@ -4,7 +4,7 @@ const penuhOn = () => !!(document.fullscreenElement || document.webkitFullscreen
 async function penuhF(v = true) { try { const d = document.documentElement; if (v && !penuhOn()) { await (d.requestFullscreen ? d.requestFullscreen({ navigationUI: 'hide' }) : d.webkitRequestFullscreen()); await screen.orientation?.lock?.('landscape'); } else if (!v && penuhOn()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch { /* ditolak peramban (iPhone, atau di dalam bingkai): permainan tetap jalan */ } }
 for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, () => { segarFs(); setTimeout(layout, 60); }); const segarFs = () => { $('fs').hidden = !bisaPenuh(); $('fs').textContent = penuhOn() ? 'Perkecil' : 'Layar penuh'; };
 $('fs').onclick = () => penuhF(!penuhOn()); const segarSnd = () => { for (const i of ['snd', 'snd2']) { $(i).textContent = on ? 'Suara nyala' : 'Suara mati'; $(i).setAttribute('aria-pressed', on); } }; $('snd2').onclick = () => { $('snd').click(); segarSnd(); }; $('snd').addEventListener('click', segarSnd);
-function siapMasuk() { $('pbk').classList.add('siap'); $('pbkT').textContent = 'Ketuk untuk masuk'; bukaRumah(); }
+function siapMasuk() { window.MUAT = 0; persenMuat(100); $('pbk').classList.add('siap'); $('pbkT').textContent = 'Ketuk untuk masuk'; bukaRumah(); }
 $('pbk').onclick = () => { const b = $('pbk'); if (!b.classList.contains('siap') || b.classList.contains('buka')) return; penuhF(); audio(); whistle(); b.classList.add('buka'); setTimeout(() => { b.hidden = true; }, calm ? 60 : 500); $('mulai').focus({ preventScroll: true }); };
 /* ---------- latar ---------- */
 const TK = [[3.2, -6.4], [2.6, -13.6], [3.9, 1.8]]; let rmT = 0, rmK = 0, rmU = 0;

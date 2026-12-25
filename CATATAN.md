@@ -51,12 +51,17 @@ Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta
 - `src/bos_main.js` aturan dan suara (angka di `BO_`), `src/bos_gambar.js` rangka (`BOS`), uap dan api (`KABUT`), katup, gerak kedua fase. Model: `python3 sculpt.py 512 ferrox`. `G.bos`: 0 belum, 1 fase 1 lewat, 2 mati.
 - **Fase 1, jalur 7** (`S.bos`, mulai di 30% jalur): matanya mengunci lalu melompat -> rem setelah aba-aba (rem yang sudah ditahan dari tadi tidak dihitung). Lalu meraung -> samakan corong. Pening -> dua lemparan batu bara tepat -> ditabrak. Tiga kali, makin cepat, nada raungnya makin bergeser. Tidak ada senjata sama sekali.
 - **Cutscene `runtuh`**: Jebres utuh, lalu ditimpa bos. Setelah itu Jebres memakai denah runtuh (2), juga di keempat akhir. Pembuka tetap memakai Jebres utuh.
-- **Fase 2, peron** (`S.pr.bos`, kejadian `bos`): cahaya matanya mengikuti lalu mengunci -> menghindar. Tangannya tersangkut di lantai; kalau dekat katup uap yang terisi, buka katupnya -> dia tersungkur -> empat tendangan ke inti. Tiga kali. Setelah inti pertama pecah dia menyembur api: berlindung di balik tembok, tiang, atau puing. Senapan cuma melukai inti yang terbuka; alat kejut memperpanjang waktu.
+- **Fase 2, peron** (`S.pr.bos`, kejadian `bos`): cahaya matanya mengikuti lalu mengunci -> menghindar. Tangannya tersangkut di lantai; kalau dekat katup uap yang terisi, buka katupnya -> dia tersungkur -> empat tendangan ke inti. Tiga kali. Setelah inti pertama pecah dia menyembur api: berlindung di balik tembok, tiang, atau puing (2,3 detik aba-aba; tempat berlindung terjauh 4,6 m), atau lari menyamping. Senapan cuma melukai inti yang terbuka; alat kejut memperpanjang waktu.
 - **Badan**: sejak 26 Des 2026 Ferrox punya kaki (`paha`, `betis`, `kaki`), diminta pemilik karena lompatannya aneh tanpa kaki. Fase 1 dia berlari merangkak mundur; tangan dan kaki menapak di tanah lewat `pasang({ g: 1 })` (titik tidak ikut membungkuk), jangan kembali ke titik ruang badan karena lengannya jadi terlipat. Kalah di kereta: kepalanya masuk ke kabin dan menelan kamera.
+- **Sisi kiri = cermin**: lengan dan kaki kiri memakai `scale.x = -1` di pangkalnya. Hanya sendi di bawah pangkal yang putarannya dibalik (`cermin`). Dulu pangkalnya ikut dibalik, jadi tangan kiri meleset 76 cm dan kaki kiri 1,1 m, dan dia terlihat pincang.
+- **Lari** (`ayun` di `rupaBos1`): tiap telapak diam di tanah selama 38% putaran, lalu diangkat. Panjang langkah `PJ` terikat ke jarak kereta, jadi tidak meluncur. Uji: `uji/ferrox.js` (ujung tepat kiri dan kanan, tidak bergeser, siku terbuka).
 - Ferrox dipakai bersama oleh rel, peron, dan cutscene. `rupaBos1` dan `rupaBos2` menyembunyikannya di setiap bingkai yang bukan gilirannya; jangan hanya saat pertarungan selesai (dulu tertinggal di cutscene ibu).
 - Kalah = ulang fase yang sama, nyawa bos tidak kembali. Setelah mati, ibu (atau penyamarnya) muncul di bangku.
 - Seng kanopi utara Jebres disembunyikan (`mKrB`) supaya bos kelihatan dari peron.
 - Uji: `CERITA=1`, `uji/bos.js`: menang tanpa satu peluru pun, kalah dan ulang di kedua fase.
+
+## Layar memuat (permintaan pemilik, 26 Des 2026)
+Mata lampu membuka mengikuti persen, pupilnya melirik, dan berkedip (animasi CSS, tetap jalan walau skrip sibuk). Persennya sungguhan: 0-70 = bagian skrip yang sudah terunduh (`/*PANJANG*/` diisi `build.py`), 75-84 model, 84-100 gambar pertama. Dilaporkan lewat `persenMuat(n)`; `napas(n)` memberi layar kesempatan menggambar. `window.MUAT` mencegah jeda otomatis selama memuat. Gambarnya `model/mata.png` dan `model/pupil.png`, dari ikon. Uji: `uji/muat.py folder alamat`.
 
 ## Setelan dan menu Coba
 - **Setelan** (layar depan dan jeda): kepekaan geser (`ttj-geser`) dan mouse (`km-peka`), 0,2x sampai 3x.

@@ -21,7 +21,7 @@ export async function loadModels(src) {
   await Promise.all(Object.entries(src).map(async ([file, { parts, png }]) => {
     const im = new Image(); im.src = png; await im.decode(); const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.flipY = false; t.needsUpdate = true; const g = {};
     for (const [k, q] of Object.entries(parts)) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(raw(q.p, Int16Array), (v) => v / 32767 * q.s), 3)); b.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(raw(q.u, Uint16Array), (v, i) => i % 2 ? 1 - v / 65535 : v / 65535), 2)); b.setAttribute('normal', new THREE.BufferAttribute(raw(q.n, Int8Array), 3, true)); b.setIndex(new THREE.BufferAttribute(raw(q.i, Uint16Array), 1)); g[k] = b; }
-    MDL[file] = { t, g };
+    MDL[file] = { t, g }; window.persenMuat?.(75 + 9 * Object.keys(MDL).length / Object.keys(src).length);
   }));
 }
 /* ================================================================
