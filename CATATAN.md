@@ -15,6 +15,8 @@ Perbarui halaman itu, jangan membuat halaman baru.
   `python3 sculpt.py 256 palang` (juga `256 gumpal`, `384 toko`, `512 tangan`, `512 maut`, `512 darat`, `512 seruduk`, `512 orang`, `384 kelelawar`, `256 tungkai`), `python3 kabin.py`, `python3 kereta.py`, `python3 senapan.py`, `python3 senjata.py` (butuh senapan.py di folder yang sama), `python3 barang.py`. Salin hasilnya ke `model/`.
 - `uji/uji.py`: uji cepat tanpa layar.
 
+- `src/depan.html` (tampilan) dan `src/depan.js`: layar pembuka dan layar depan. `src/panduan.js`: buku panduan dan pencapaian. `src/latihan.js`: latihan. `blender/huruf.py`: huruf judul "Jebres" (dibuat sendiri). `blender/logo.py`: logo dan ikon. `blender/potret.py`: gambar buku, difoto dari model gim sendiri (bangun `index.html` dulu, jalankan, lalu bangun lagi).
+
 ## Aturan yang sudah diputuskan
 - Selalu landscape. Ponsel tegak: layar diputar 90 derajat otomatis.
 - Tanpa aset unduhan. Semua geometri, tekstur, dan suara dari kode atau skrip Blender.
@@ -30,6 +32,15 @@ Perbarui halaman itu, jangan membuat halaman baru.
 - Tulisan harus kecil, pendek, dan seimbang: pesan 21px paling panjang satu kalimat, tombol 18 sampai 23px. Jangan menambah kalimat penjelasan di layar.
 - Permukaan yang ditempel di permukaan lain (kaca, papan, gambar, plat) harus sejajar dengan alasnya dan memakai `tempel(bahan)`; kalau tidak, berkedip saat kamera bergerak. Cek dengan `uji/kedip.js` (piksel merah muda = berkedip; garis tepi tipis itu wajar, bidang penuh berarti rusak).
 - Bentuk jangan kotak-kotak: pakai lengkung, sudut tumpul, dan bayangan halus. Gerak jangan kaku.
+
+## Layar depan, latihan, buku, pencapaian (permintaan pemilik, 25 Des 2026)
+- **Alur**: pembuka (ketuk = layar penuh, kunci mendatar, suara) -> layar depan -> main. Layar penuh boleh ditolak peramban (iPhone tidak punya); permainan tetap jalan. Latar layar depan adalah peron sungguhan: `S.mode` tetap `intro`, `S.rumah = 1`. Lampunya berkedip tiap 13 detik dan orang di peron sudah pindah tempat.
+- Huruf "Jebres" hanya untuk judul dan nama; kalimat tetap Jersey 15. Huruf O di logo = lampu lokomotif bermata. Sosok di cahayanya sengaja ragu, orang atau monster.
+- **Buku panduan** (31 isi: makhluk, barang, tanda). Isi terbuka hanya kalau benar-benar ditemui: makhluk terlihat di depan mata, barang diambil atau dibeli, tanda saat kedoknya dibuka. Tambah isi di `BUKU`, gambarnya di `POTRET`, pencatatannya `catatB(id)`. Nama "Gumpal" (monster merah) dan "Perangkak" (monster darat) usulan Claude, belum ditanyakan.
+- **Pencapaian** (27, `CAPAI`, dicatat `capai(id)`). Yang membocorkan cerita bertanda rahasia. `G.st` menghitung kelewatan peron dan tembakan sepanjang satu cerita; simpanan lama tidak punya, jadi tiga pencapaian tamat tertentu butuh mulai dari awal.
+- Buku (`ttj-buku`) dan pencapaian (`ttj-capai`) disimpan terpisah, jadi tidak hilang saat mulai dari awal.
+- **Latihan** (`TAHAP`, 18 tahap): permainan sungguhan yang urutannya diatur. Tidak bisa mati, tidak menyimpan, tidak mengisi buku. Ditawarkan sekali saat pertama menekan Mulai.
+- Uji: `uji/depan.py folder [lebar tinggi]`, `uji/buku.js` (pakai `CERITA=1`).
 
 ## Yang sudah jalan
 - **Palang** (monster rel): cuma menyeberang. Kilat + raungan, lalu berjalan. Rem supaya dia lewat; menyerang hanya kalau tertabrak. Dua kilat susulan (118 m dan 62 m) memperlihatkan dia makin dekat. Suara: bass lurus tanpa getaran, tanpa kresek. Raungan boleh keras.
@@ -96,6 +107,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
 4. ~~Tiga kelelawar~~ (selesai).
 5. ~~Health per anggota tubuh~~ (selesai).
 6. **Respect**: menyembuhkan NPC, diskon toko sampai 25%.
+7. **Bossfight**: pemilik masih memikirkannya. Usulan Claude (belum diputuskan): kereta di jalur sebelah yang dikemudikan masinis lain, antara stasiun 7 dan 8. Jangan jadikan makhluk yang tertabrak di pembuka sebagai bos, karena itu menjawab keraguan yang sengaja dibiarkan.
 
 ## Cerita (diputuskan pemilik)
 - **Judul: Train To Jebres. Latar: perjalanan ke Jebres, tahun 1900-an**, jadi semua bentuk harus kuno.
@@ -119,7 +131,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
   - `wajah`: masinis kembaran mendekat hanya saat tidak dilihat. Lewat 60 detik lampu padam dan dia mengejar.
   - `kosong` lalu `tagih`: barang gratis di Tegalombo dicatat di `G.utang` dan ditagih di Sumberwaru. Tidak mengambil apa-apa = titipan ibu gratis. Menolak dua kali = lampu mati, dua monster, petunjuk hilang.
 - **Cutscene** (`FILM`): pembuka, buku dinas, wajahmu, akhir. Semua bisa dilewati (tombol Lewati, atau E).
-  - **Daftar cutscene** (`src/tonton.js`, diminta pemilik): ketuk judul di layar depan 5 kali. Sengaja tanpa tombol, karena keempat akhir terbongkar. Tidak menyentuh simpanan (`tontonan`). Film baru didaftarkan di `TONTON`. Tes: `uji/tonton.py` (jalankan `python3 -m http.server 8123` dulu).
+  - **Daftar cutscene** (`src/tonton.js`, diminta pemilik): ketuk logo di layar depan 5 kali. Sengaja tanpa tombol, karena keempat akhir terbongkar. Tidak menyentuh simpanan (`tontonan`). Film baru didaftarkan di `TONTON`. Tes: `uji/tonton.py` (jalankan `python3 -m http.server 8123` dulu).
   - **Orang di peron pada pembuka** (diminta pemilik: tulisannya ada, orangnya tidak): tiga adegan melaju `lewatF` (Wanasari, Karangjati, Jebres) dari sisi kereta. Senter mengikuti orang yang dilewati. `lambai: 1` = melambai, pakai tangan kiri kalau membawa koper. Ibu membawa barang yang sama dengan `G.ibu.bawa`, jadi pembuka memberi petunjuk halus.
 - **Simpanan** (`simpan`, localStorage `ttj-simpan`): ditulis tiap tiba di stasiun, satu tempat, per peramban. Semua penumpang hilang = mengulang dari stasiun itu, bukan dari awal. Kalau isi `G` berubah bentuk, naikkan `v`.
 - **Listrik kereta mati** (`DN_`): dua kali per permainan: selalu setelah Wanasari (pemilik tidak menemukannya waktu masih di jalur 3 atau 4), lalu sekali lagi di jalur 5 atau 6. Corong mati, lampu redup. Lewat gerbong penumpang, lalu **lorong listrik** (`bagasi.js`): bilik tertutup di kiri kanan, kabel di dinding menuntun ke ruang dinamo. Satu monster darat menjaga; putar engkol empat kali. Pintu lorong selalu bisa dibuka, dan kosong kalau listrik nyala. Amukan menunggu sampai listrik nyala.

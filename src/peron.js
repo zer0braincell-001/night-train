@@ -74,7 +74,7 @@
       slot.forEach((q, i) => { const l = P.loot[i]; q.o.visible = !!l && !l.ambil; if (!q.o.visible) return; for (const n in q.k) q.k[n].visible = n === l.k; q.o.position.set(l.x, l.y || 0, l.z); q.o.rotation.y = i * 1.3; q.h.quaternion.copy(cam.quaternion).premultiply(qk.setFromAxisAngle(YA, -i * 1.3)); const u = (t * .7 + i * .37) % 1; q.h.material.opacity = Math.max(0, Math.sin(u * Math.PI * 2)) ** 6 * .9; });
       senapan(dt, t, S); kakiTendang(dt, S);
     }
-    pakai(0); return { s, cam, STN, pakai, suasana, buatOrg, dandan, debu: debu2, get ST() { return ST; }, get KOT() { return ST.KOT; }, update, senter, gl };
+    pakai(0); return { s, cam, STN, pakai, suasana, buatOrg, dandan, potret: { mon, ser, org }, debu: debu2, get ST() { return ST; }, get KOT() { return ST.KOT; }, update, senter, gl };
   })();
   PR.s.add(vm, darah);
   /* ---------- luka dan balutan di lengan, lalu tangan yang mengobati ----------

@@ -14,7 +14,7 @@ with sync_playwright() as p:
         elif 'j.woff2' in u: r.fulfill(path='/home/claude/kerja/font/package/files/jersey-15-latin-400-normal.woff2',content_type='font/woff2',headers={'access-control-allow-origin':'*'}) # jersey
         elif u.startswith('file:') or u.startswith('data:'): r.continue_()
         else: r.abort()
-    g.route('**/*',rt); g.goto('file://'+os.path.abspath(idx)); g.wait_for_selector('#go:enabled',timeout=40000); g.evaluate("window.HOLD=1;window.UJI=%d" % (0 if os.environ.get("CERITA") else 1))
+    g.route('**/*',rt); g.goto('file://'+os.path.abspath(idx)); g.wait_for_selector('#pbk.siap',timeout=40000); g.evaluate("window.HOLD=1;window.UJI=%d" % (0 if os.environ.get("CERITA") else 1))
     g.evaluate("""()=>{window.lari=(n,dt=1/30)=>{for(let i=0;i<n;i++)step(dt)};window.foto=(dt=1/30)=>{K.frame(dt,S);ui();return document.getElementById('cv').toDataURL('image/jpeg',.9)}}""")
     r=g.evaluate(js)
     if r and isinstance(r,list) and r and str(r[0]).startswith('data:'):

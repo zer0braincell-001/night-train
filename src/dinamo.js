@@ -9,7 +9,7 @@ function langkahDinamo() {
   S.dinSudah = 1; S.listrik = false; S.din = { mon: [], putar: 0 }; for (const m of [sweep]) { m('sawtooth', [[0, 120], [1.2, 30]], 1.4, .3, 3, 500, .02, .2, .4); } klik(500, 1); S.ev.forEach((e, i) => { if (e.k === 'stand') e.at = Math.max(e.at, S.dist + 260 + i * 160); }); S.ev = S.ev.filter((e) => e.at < S.len - 300); say('Listrik mati. Cek dinamonya.', 6);
   if (S.view === 'spk') S.view = 'front'; if (S.mode === 'peron' && S.pr.gerbong) { S.pr.gelap = 1; if (bicara >= 0) tutupDialog(); }
 }
-function listrikNyala() { S.listrik = true; if (S.selundup) S.selAt = Math.max(S.selAt, S.dist + DN_.setelah); if (S.pr) S.pr.gelap = 0; sweep('sawtooth', [[0, 40], [.9, 118], [1.6, 110]], 1.8, .3, 3, 600, .05, .8, .3); sfx.ambil(); say('Listrik nyala lagi.', 3); }
+function listrikNyala() { capai('dinamo'); S.listrik = true; if (S.selundup) S.selAt = Math.max(S.selAt, S.dist + DN_.setelah); if (S.pr) S.pr.gelap = 0; sweep('sawtooth', [[0, 40], [.9, 118], [1.6, 110]], 1.8, .3, 3, 600, .05, .8, .3); sfx.ambil(); say('Listrik nyala lagi.', 3); }
 /* ruang bersama untuk dua gerbong */
 const prGerbong = (jenis, npc, mon, z, yaw) => ({ id: ++prId, jenis, gerbong: true, nama: S.gb.ke, dering: 1e9, t: 0, x: XL, z, yaw, pitch: -.08, step: 0, laju: 0, jx: 0, jy: 0, npc, mon, loot: [], benda: [], guncang: 0, luka: 0, naik: [], kedip: 1, padam: -1, kl: [], son: [], gen: [], tamu: 0, lagi: 1, senter: .75, sapa: 1, gelap: S.listrik === false ? 1 : 0 });
 function masukRuang(P) { tutup = null; K.w.PR.pakai(P.jenis); S.pr = P; S.mode = 'peron'; peta(); bicara = -1; $('blk').style.opacity = 1; S.gelap = 1; bunyiGB.pintu(); sayT = 0; put(''); }

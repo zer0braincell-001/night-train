@@ -9,7 +9,7 @@ with sync_playwright() as p:
     def foto(): g.screenshot(path=f'/home/claude/kerja/lihat/pc{n[0]}.png'); n[0]+=1
     J=lambda s:g.evaluate(s); W=g.wait_for_timeout; k=g.keyboard; m=g.mouse
     def tahan(t,ms): k.down(t); W(ms); k.up(t)
-    g.goto('file:///home/claude/src/kereta-malam/index.html'); g.wait_for_selector('#go:enabled',timeout=120000); W(300); foto(); print('mode pc',J("pcUji.pc")); k.press('Enter'); W(2500); J("S.pr.mon.length=0;S.pr.kl.length=0;S.pr.lagi=1"); print('terkunci',J("[pcUji.terkunci(),pcUji.bisaKunci()]"))
+    g.goto('file:///home/claude/src/kereta-malam/index.html'); g.wait_for_selector('#pbk.siap',timeout=120000); W(300); foto(); print('mode pc',J("pcUji.pc")); k.press('Enter'); W(2500); J("S.pr.mon.length=0;S.pr.kl.length=0;S.pr.lagi=1"); print('terkunci',J("[pcUji.terkunci(),pcUji.bisaKunci()]"))
     if TOLAK: m.move(600,400); m.down(); m.up(); W(900); m.down(); m.up(); W(900); print('ditolak -> bebas',J("pcUji.bisaKunci()"))
     a=J("[S.pr.yaw,S.pr.pitch]"); m.move(640,360); m.move(700,340); W(300); print('menengok',a,J("[S.pr.yaw,S.pr.pitch]"))
     if TOLAK: m.move(1275,360); y=J("S.pr.yaw"); W(700); print('tepi memutar',J("S.pr.yaw")-y); m.move(640,360)

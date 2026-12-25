@@ -16,24 +16,24 @@ const NAMA_L = ['Karto', 'Wagiyo', 'Sastro', 'Paimin', 'Darmo', 'Atmo', 'Sukir']
 function ceritaBaru() {
   const a = ['padam', ...kocok(ACARA0.slice(1))];   // stasiun 2 selalu padam: di sanalah penyamar diperkenalkan
   const u = [0, 1, 2]; while (u.length < 7) u.push(sembarang([0, 1, 2].filter((k) => k !== u.at(-1) && !(u.length === 6 && k === 0)))); u.push(0);   // stasiun 8, Jebres: stasiun besar
-  return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
+  return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], st: { lewat: 0, tembak: 0 }, tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
     ibu: { asli: Math.random() < .5, panggil: sembarang(PANGGIL), bawa: sembarang(['koper', 'karung', 'kosong']), pohon: sembarang(POHON), ganjil: sembarang(['panggil', 'bawa', 'pohon']), lupa: Math.random() < .4 ? sembarang(['panggil', 'pohon']) : '' } };
 }
 const acaraDi = (n) => window.ACARA?.[n] ?? (G.ibu ? ['biasa', G.acara[0], 'kosong', G.acara[1], G.acara[2], 'tagih', G.acara[3], 'ibu'][n] : '');
 /* ---------- simpanan: ditulis setiap tiba di stasiun ---------- */
 const KUNCI = 'ttj-simpan', KUNCI2 = 'ttj-akhir'; let simpanRam = null;
-function simpan() { if (!G.ibu || tontonan) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
+function simpan() { if (!G.ibu || tontonan || latih) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
 function simpanan() { let s = simpanRam; try { s = localStorage.getItem(KUNCI) || s; } catch { } try { const d = JSON.parse(s); return d?.v === 1 && d.G?.ibu && d.G.urutan?.length === 8 && KOTA[d.G.leg] ? d : null; } catch { return null; } }
 function hapusSimpanan() { simpanRam = null; try { localStorage.removeItem(KUNCI); } catch { } }
-function siapMain() { audio(); S.kalah = ''; S.dead = null; S.pr = null; S.gb = null; $('blk').style.opacity = 0; Object.assign(G, JSON.parse(AWAL)); }
+function siapMain() { audio(); tutupRumah(); S.akhir = 0; $('baru').hidden = false; S.kalah = ''; S.dead = null; S.pr = null; S.gb = null; $('blk').style.opacity = 0; Object.assign(G, JSON.parse(AWAL)); }
 function muat(d) { siapMain(); Object.assign(G, d.G); G.urutan[7] = 0; urutan = [...G.urutan]; whistle(); mulaiPeron('Stasiun ' + KOTA[G.leg] + '.', 'Kamu kembali ke sini.'); bukaAcara(); }
 const bukaAcara = () => { if (S.pr.acara === 'wajah') film('wajah'); };   // cutscene saat tiba
 function mulaiBaru() {
   siapMain(); if (window.UJI) { for (const k of ['ibu', 'acara', 'dinDi']) delete G[k]; whistle(); mulaiPeron('Stasiun ' + KOTA[0] + '.', 'Tiga orang menunggu.'); return; }
   Object.assign(G, ceritaBaru()); urutan = [...G.urutan]; mulaiPeron('Stasiun ' + KOTA[0] + '.', 'Tiga orang menunggu.'); film('pembuka');
 }
-let yakinB = 0; function kartuAwal() { const d = simpanan(); $('go').textContent = d ? 'Lanjut: ' + KOTA[d.G.leg] : 'Mulai'; $('baru').hidden = !d; $('baru').textContent = 'Dari awal'; yakinB = 0; }
-$('baru').onclick = () => { if (!yakinB) { yakinB = 1; $('baru').textContent = 'Hapus simpanan?'; return; } yakinB = 0; hapusSimpanan(); mulaiBaru(); };
+let yakinB = 0;
+$('baru').onclick = () => keRumah();
 /* ---------- kertas: surat dan buku dinas ---------- */
 const kX = $('krt').getContext('2d');
 function kertas(seed = 3) { const x = kX, W = 300, H = 186; x.imageSmoothingEnabled = false; x.fillStyle = '#d8c79a'; x.fillRect(0, 0, W, H); let a = seed * 7919; const r = () => (a = (a * 1103515245 + 12345) % 2147483648) / 2147483648; for (let i = 0; i < 420; i++) { x.fillStyle = r() < .5 ? 'rgba(110,80,40,.16)' : 'rgba(255,248,220,.3)'; x.fillRect(r() * W & ~1, r() * H & ~1, 2, 2); } for (let i = 0; i < 26; i++) { x.fillStyle = 'rgba(70,40,14,.20)'; const q = r(); x.fillRect(q < .5 ? 0 : W - 4, r() * H & ~1, 4, 6 + r() * 14); } x.textBaseline = 'middle'; x.textAlign = 'left'; }
@@ -105,7 +105,7 @@ function bukaToko() {
   const P = S.pr; if (P.gratis) talk('Tidak ada orang. Barangnya masih di sini.'); else if (P.tagih && !G.utang) { talk('Di Tegalombo kamu tidak mengambil apa-apa. Ini untukmu.'); setTimeout(() => { if (S.mode === 'shop' && P.tagih) titipan(); }, 2600); } else talk(P.tagih ? 'Barang di Tegalombo milik mereka yang kamu tinggal. Bayar.' : 'Mau beli apa?');
 }
 const tagihan = () => S.mode === 'shop' && S.pr?.tagih ? 1 : 0;
-function bayarTagihan() { const n = Math.min(G.coin, G.utang); G.coin -= n; G.utang = 0; sweep('square', [[0, 880], [.06, 1320]], .16, .12, 1, 4000, .002, .05, .3); titipan(); }
+function bayarTagihan() { const n = Math.min(G.coin, G.utang); G.coin -= n; G.utang = 0; capai('lunas'); sweep('square', [[0, 880], [.06, 1320]], .16, .12, 1, 4000, .002, .05, .3); titipan(); }
 /* mengembalikan true kalau pemain jadi keluar dari kios */
 function tolakTagihan() { const P = S.pr; if (!P.tagih || !G.utang) return true; if (!P.tolak) { P.tolak = 1; talk('Mereka menunggu semalaman. Yakin tidak mau bayar?'); return false; } P.tagih = 0; P.tutupToko = 1; P.gelap = 1; boom(1); for (const [x, z] of kocok(B0().MUNCUL).slice(0, 2)) tambahMon(buatMon(x, z, 'd', 'kejar')); say('Dia mematikan semua lampu.', 4); return true; }
 /* ---------- akhir ---------- */
@@ -114,7 +114,7 @@ const AKHIR = { pulang: ['Pulang', 'Kamu berhenti. Ibu pulang.'], jebres: ['Ditu
 function tamat() {
   const h = hasilIbu(); whistle(); film('akhir_' + h, () => {
     hapusSimpanan(); let A = {}; try { A = JSON.parse(localStorage.getItem(KUNCI2)) || {}; } catch { } A[h] = 1; try { localStorage.setItem(KUNCI2, JSON.stringify(A)); } catch { }
-    S.mode = 'intro'; hush(); $('blk').style.opacity = 1; $('ct').textContent = AKHIR[h][0]; $('cp').textContent = `${AKHIR[h][1]} ${G.antar} dari ${G.total} orang lain sampai.`; $('cs').textContent = `Akhir yang sudah kamu lihat: ${Object.keys(A).length} dari 4.`; kartuAwal(); $('go').textContent = 'Main lagi'; $('card').hidden = false; });
+    S.mode = 'intro'; hush(); $('blk').style.opacity = 1; $('ct').textContent = AKHIR[h][0]; $('cp').textContent = `${AKHIR[h][1]} ${G.antar} dari ${G.total} orang lain sampai.`; $('cs').textContent = `Akhir yang sudah kamu lihat: ${Object.keys(A).length} dari 4.`; S.akhir = 1; tamatCapai(h); $('baru').hidden = true; $('go').textContent = 'Ke layar depan'; $('card').hidden = false; });
 }
 /* tampilan: penghitung waktu, bising, kertas, dan bilah film */
 function uiCerita() {

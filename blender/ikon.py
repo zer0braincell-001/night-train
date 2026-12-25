@@ -72,5 +72,5 @@ isi[rr < 14.4] = [10, 15, 14, 215]; cin = (rr > 10.2) & (rr < 13.2) & (an > 48) 
 for q9 in range(7): isi[max(0, 3 - (6 - q9)):min(30, 3 + (6 - q9) + 1), 14 + q9] = [255, 212, 90, 255]      # mata panah menghadap kanan di puncak cincin
 def url(o):
     f = io.BytesIO(); Image.fromarray(o).save(f, 'PNG'); return 'url(data:image/png;base64,' + base64.b64encode(f.getvalue()).decode() + ')'
-open('../src/ikon.css', 'w').write(f'#fire i,#gnt.sg i{{background-image:{url(a)}}}#fire.rf i,#gnt.rf i{{background-image:{url(rf)}}}#str i{{background-image:{url(ts)}}}#tdg i{{background-image:{url(k)}}}#isi::before{{background-image:{url(isi)}}}#gbg i{{background-image:{url(gbg)}}}')
+open('../src/ikon.css', 'w').write(f'#fire i,#gnt.sg i,#gbr .sg{{background-image:{url(a)}}}#fire.rf i,#gnt.rf i,#gbr .rf{{background-image:{url(rf)}}}#str i,#gbr .ts{{background-image:{url(ts)}}}#tdg i{{background-image:{url(k)}}}#isi::before{{background-image:{url(isi)}}}#gbg i{{background-image:{url(gbg)}}}')
 if os.environ.get('LIHAT'): Image.fromarray(a).save(os.environ['LIHAT'] + '/a.png'); Image.fromarray(k).save(os.environ['LIHAT'] + '/k.png'); Image.fromarray(rf).save(os.environ['LIHAT'] + '/rf.png'); Image.fromarray(ts).save(os.environ['LIHAT'] + '/ts.png')

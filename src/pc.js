@@ -31,6 +31,7 @@ addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return; const c = e.code, enter = c === 'Enter' || c === 'NumpadEnter', spasi = c === 'Space', n = /^(Digit|Numpad)[1-5]$/.test(c) ? +c.at(-1) : 0; if ((enter || spasi) && e.target.closest?.('button')?.matches(':focus-visible')) return;
   setPc(true); if (spasi || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return; const esc = c === 'Escape';
   if (jedaOn) { if (esc || enter || c === 'KeyP') lanjutMain(); return; }
+  { const tg = (id) => !$(id).hidden, tk = (id) => { e.preventDefault(); $(id).click(); }; if (tg('pbk')) { if (enter || spasi) tk('pbk'); return; } if (tg('pnd')) { if (esc) tk('pndX'); return; } if (tg('cpi')) { if (esc) tk('cpX'); if (c === 'ArrowRight') tk('cpP'); return; } if (tg('ctn')) { if (esc) tk('ctnX'); return; } if (tg('blj')) { if (enter || spasi) tk('ljY'); if (esc) $('blj').hidden = true; return; } if (S.rumah && S.mode === 'intro') { if (enter || spasi) tk('mulai'); return; } }
   if (!$('card').hidden) { if ((enter || spasi || c === 'KeyE') && !$('go').disabled) $('go').click(); return; }
   if (S.mode === 'film') { if (spasi || enter || esc || c === 'KeyE') usaiFilm(); return; } if (S.mode === 'baca') { if (spasi || enter || esc || c === 'KeyE') tutupBaca(); return; }
   if (c === 'KeyP') { jeda(true); return; }

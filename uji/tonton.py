@@ -12,13 +12,13 @@ with sync_playwright() as p:
         elif u.startswith('http://127.0.0.1') or u.startswith('data:'): r.continue_()
         else: r.abort()
     g.route('**/*',rt); J=g.evaluate; w=g.wait_for_timeout
-    g.goto('http://127.0.0.1:8123/'); g.wait_for_selector('#go:enabled',timeout=120000)
-    J("(()=>{mulaiBaru();usaiFilm();G.leg=3;G.coin=77;mulaiPeron('','')})()"); g.reload(); g.wait_for_selector('#go:enabled',timeout=120000); w(400); g.screenshot(path=o+'/0.png')
+    g.goto('http://127.0.0.1:8123/'); g.wait_for_selector('#pbk.siap',timeout=120000); g.tap('#pbk'); w(800)
+    J("(()=>{mulaiBaru();usaiFilm();G.leg=3;G.coin=77;mulaiPeron('','')})()"); g.reload(); g.wait_for_selector('#pbk.siap',timeout=120000); g.tap('#pbk'); w(900); g.screenshot(path=o+'/0.png')
     sv=J("localStorage.getItem('ttj-simpan')"); g0=J("JSON.stringify(G)")
     def buka():
-        q=g.locator('#ct').bounding_box()
-        J("(()=>{const e=document.getElementById('ct');for(let i=0;i<5;i++)e.click()})()")
-    g.tap('#ct'); w(100); print('1 ketuk', J("document.getElementById('ctn').hidden")); w(1200); buka(); w(400); g.screenshot(path=o+'/1.png')
+        q=g.locator('#lgo').bounding_box()
+        J("(()=>{const e=document.getElementById('lgo');for(let i=0;i<5;i++)e.click()})()")
+    g.tap('#lgo'); w(100); print('1 ketuk', J("document.getElementById('ctn').hidden")); w(1200); buka(); w(400); g.screenshot(path=o+'/1.png')
     for i in range(7):
         g.tap(f'#ctnL button >> nth={i}'); w(1500); print(J("[S.mode,S.film&&S.film.nama,document.getElementById('flT').textContent]")); 
         if i in(1,2): w(2500); g.screenshot(path=f'{o}/f{i}.png')
@@ -32,4 +32,4 @@ with sync_playwright() as p:
     print('simpanan utuh',sv==J("localStorage.getItem('ttj-simpan')"),'G utuh',g0==J("JSON.stringify(G)"),'akhir',J("localStorage.getItem('ttj-akhir')"))
     g.tap('#ctnL button >> nth=7'); L=[]
     for i in range(7): w(500); L.append(J("S.film&&S.film.nama")); g.tap('#flX',force=True)
-    w(500); print(L,J("S.mode")); g.tap('#ctnX'); w(500); g.screenshot(path=o+'/2.png'); g.tap('#go'); w(1200); print('lanjut',J("[S.mode,G.leg,G.coin,S.pr.nama]")); g.screenshot(path=o+'/3.png'); b.close()
+    w(500); print(L,J("S.mode")); g.tap('#ctnX'); w(500); g.screenshot(path=o+'/2.png'); g.tap('#mulai'); w(1200); print('lanjut',J("[S.mode,G.leg,G.coin,S.pr.nama]")); g.screenshot(path=o+'/3.png'); b.close()
