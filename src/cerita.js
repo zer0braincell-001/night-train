@@ -37,14 +37,14 @@ $('baru').onclick = () => { if (!yakinB) { yakinB = 1; $('baru').textContent = '
 /* ---------- kertas: surat dan buku dinas ---------- */
 const kX = $('krt').getContext('2d');
 function kertas(seed = 3) { const x = kX, W = 300, H = 186; x.imageSmoothingEnabled = false; x.fillStyle = '#d8c79a'; x.fillRect(0, 0, W, H); let a = seed * 7919; const r = () => (a = (a * 1103515245 + 12345) % 2147483648) / 2147483648; for (let i = 0; i < 420; i++) { x.fillStyle = r() < .5 ? 'rgba(110,80,40,.16)' : 'rgba(255,248,220,.3)'; x.fillRect(r() * W & ~1, r() * H & ~1, 2, 2); } for (let i = 0; i < 26; i++) { x.fillStyle = 'rgba(70,40,14,.20)'; const q = r(); x.fillRect(q < .5 ? 0 : W - 4, r() * H & ~1, 4, 6 + r() * 14); } x.textBaseline = 'middle'; x.textAlign = 'left'; }
-function gambarSurat(s) { kertas(s.length); const x = kX; x.fillStyle = 'rgba(90,60,26,.25)'; x.fillRect(0, 92, 300, 2); x.fillStyle = '#26305a'; let u = 25; do x.font = `${--u}px 'Jersey 15'`; while (u > 14 && Math.max(...s.map((l) => x.measureText(l).width)) > 250); const y0 = 93 - (s.length - 1) * 14; s.forEach((l, i) => x.fillText(l, 26, y0 + i * 28)); }
+function gambarSurat(s) { kertas(s.length); const x = kX; if (s.length % 2 === 0) { x.fillStyle = 'rgba(90,60,26,.25)'; x.fillRect(0, 92, 300, 2); } x.fillStyle = '#26305a'; let u = 25; do x.font = `${--u}px 'Jersey 15'`; while (u > 14 && Math.max(...s.map((l) => x.measureText(l).width)) > 250); const y0 = 93 - (s.length - 1) * 14; s.forEach((l, i) => x.fillText(l, 26, y0 + i * 28)); }
 function gambarBuku(n, u = 1) {   // n baris sudah tertulis; baris terakhir sedang ditulis (u = 0..1)
   kertas(5); const x = kX; x.fillStyle = '#3a2418'; x.fillRect(0, 0, 300, 24); x.fillStyle = '#e8dcb4'; x.font = "19px 'Jersey 15'"; x.fillText('Buku dinas masinis', 12, 13); x.textAlign = 'right'; x.fillText('kemarin', 288, 13); x.textAlign = 'left';
   for (let i = 0; i < 8; i++) { const y = 35 + i * 16; x.fillStyle = 'rgba(90,60,26,.35)'; x.fillRect(10, y + 8, 280, 1); if (i > n) continue; x.fillStyle = '#4a3a22'; x.font = "17px 'Jersey 15'"; x.fillText(KOTA[i], 14, y); x.fillStyle = '#8f1f14'; const t = 'lewat langsung'; x.fillText(i < n ? t : t.slice(0, Math.ceil(t.length * u)), 160, y); }
-  if (n >= 8) { x.fillStyle = '#26305a'; x.font = "17px 'Jersey 15'"; x.fillText(`Kalipucang: 1 orang. Ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 14, 170); }
 }
+const halamanTakut = () => gambarSurat(['Sebelum Kedungrejo aku menabrak', 'sesuatu di rel. Dia mati.', 'Aku takut. Aku tidak berhenti.', `Kalipucang: ibu tua, ${BAWA_I[G.ibu?.bawa || 'koper']}.`, 'Dia melambai kepadaku.']);
 let bacaUsai = null, bacaDari = 'peron';
-function baca(gambar, usai) { tuts0(); bacaDari = S.mode === 'film' ? 'peron' : S.mode; S.mode = 'baca'; gambar(); bacaUsai = usai; burst(3400, .1, .25, 'highpass'); }
+function baca(gambar, usai, tombol = 'Simpan') { $('krtX').textContent = tombol; tuts0(); bacaDari = S.mode === 'film' ? 'peron' : S.mode; S.mode = 'baca'; gambar(); bacaUsai = usai; burst(3400, .1, .25, 'highpass'); }
 function tutupBaca() { if (S.mode !== 'baca') return; S.mode = bacaDari; if (bacaDari === 'shop') $('shop').hidden = false; const f = bacaUsai; bacaUsai = null; burst(2600, .08, .2, 'highpass'); f?.(); }
 $('krtX').onclick = tutupBaca;
 const catatan = () => { const t = G.tahu || {}, b = G.ibu; return !b ? [] : [t.panggil && `Ibu memanggilku ${b.panggil}.`, t.bawa && `Ibu membawa ${BAWA_I[b.bawa]}.`, t.pohon && `Pohon ${b.pohon} di depan rumah.`, S.pr?.catat].filter(Boolean); };
@@ -63,7 +63,7 @@ function siapAcara() {
   }
   if (a === 'kembar' && palsu) { const h = manusiaN[0]; Object.assign(palsu, { kepala: h.kepala, warna: h.warna, bawa: h.bawa, tinggi: h.tinggi, jawab: [...h.jawab], tanda: '', ceroboh: false, kembar: h }); h.tanda = ''; }
   if (a === 'tidur') { const [x, z, ry] = TIDUR[j]; P.mon = [{ ...buatMon(x, z, 's', 'tidur'), ry }]; P.kl = []; P.lagi = 1; P.bising = 0; P.dengkur = 1; for (const n of P.npc) if (Math.hypot(n.x - x, n.z - z) < 1.7) { const q = B0().POS.find(([a2, b2]) => Math.hypot(a2 - x, b2 - z) > 2.5 && !P.npc.some((e) => Math.hypot(e.x - a2, e.z - b2) < 1)); if (q) [n.x, n.z, n.ry, n.duduk] = q; } }
-  if (a === 'kosong') { P.gratis = 1; surat('buku', () => { G.tahu.bawa = 1; film('buku', () => baca(() => gambarBuku(8), () => say('Itu tulisan tanganku.', 3.5))); }, 'Baca buku dinas'); }
+  if (a === 'kosong') { P.gratis = 1; surat('buku', () => { G.tahu.bawa = 1; film('buku', () => baca(() => gambarBuku(8), () => baca(halamanTakut, () => say('Itu tulisan tanganku.', 3.5)), 'Balik')); }, 'Baca buku dinas'); }
   if (a === 'tagih') { P.tagih = 1; }
   if (a === 'wajah') { P.mon = []; P.kl = []; P.lagi = 1; P.batas = C_.batas; const [x, z] = WAJAH[j]; P.npc.push({ x, z, ry: 0, duduk: 0, omong: 0, kepala: 2, warna: 7, bawa: 'kosong', masinis: 1, monster: true, wajah: 1, tanda: 'tatap', jawab: ['', '', ''], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: 1.02 }); }
   if (a === 'ibu') {

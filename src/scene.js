@@ -396,10 +396,11 @@ export function build(name) {
   }
   /* kaca: retakan digambar ulang sesuai kesehatannya */
   const [kc, kx] = canvas(272, 148), kt = tex(kc, name), kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.36, .74), new THREE.MeshBasicMaterial({ map: kt, transparent: true, depthWrite: false, fog: false, color: '#b9c4c4' })); kaca.position.set(0, 1.69, ZF - .025); cab.add(kaca); let kl = -1;
-  function crack(h) {
-    const lv = h <= 0 ? 11 : Math.floor((100 - h) / 10); if (lv === kl) return; kl = lv; kx.clearRect(0, 0, 272, 148); let q = 91; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  function crack(h, dr) {
+    const lv = h <= 0 ? 11 : Math.floor((100 - h) / 10); const kunciK = lv + (dr ? 100 : 0); if (kunciK === kl) return; kl = kunciK; kx.clearRect(0, 0, 272, 148); let q = 91; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
     if (lv > 10) { kx.strokeStyle = 'rgba(230,240,240,.9)'; for (let i = 0; i < 60; i++) { const a = r() * 6.28, x = 136 + Math.cos(a) * 190, y = 74 + Math.sin(a) * 110, l = 20 + r() * 40; kx.fillStyle = 'rgba(200,214,214,.4)'; kx.beginPath(); kx.moveTo(x, y); kx.lineTo(x - Math.cos(a) * l * 2, y - Math.sin(a) * l); kx.lineTo(x + r() * 30, y + r() * 26); kx.fill(); } }
     else for (let i = 0; i < lv * 5; i++) { let x = 130 + (r() - .5) * 130, y = 74 + (r() - .5) * 60, a = r() * 6.28; kx.strokeStyle = `rgba(235,244,244,${.45 + r() * .5})`; kx.lineWidth = r() < .3 ? 2 : 1; kx.beginPath(); kx.moveTo(x, y); for (let k = 0; k < 3 + lv * .6; k++) { a += (r() - .5) * 1.1; x += Math.cos(a) * 15; y += Math.sin(a) * 12; kx.lineTo(x, y); if (r() < .3) { kx.lineTo(x + (r() - .5) * 26, y + (r() - .5) * 26); kx.moveTo(x, y); } } kx.stroke(); }
+    if (dr) { let b = 37; const e = () => (b = (b * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 70; i++) { const a = e() * 6.28, d = e() ** 1.6 * 118, x = 142 + Math.cos(a) * d * 1.15, y = 70 + Math.sin(a) * d * .55, q = 1.5 + (1 - d / 118) * 11 * e(); kx.fillStyle = `rgba(${70 + e() * 46 | 0},${6 + e() * 8 | 0},8,${.72 + e() * .25})`; kx.beginPath(); kx.ellipse(x, y, q * 1.2, q * .8, a, 0, 7); kx.fill(); if (e() < .42) kx.fillRect(x - 1, y, 1.5 + e() * 2, 10 + e() * 46); } }   // darah: hanya di cutscene pembuka
     kt.needsUpdate = true;
   }
 
@@ -642,7 +643,7 @@ export function build(name) {
   const pasangStn = (d) => { const n = d?.jenis || 0; if (d) GD.tulis(d.nama, d.id); if (n === jauhN) return; jauhN = n; jauhS.forEach((q, i) => { q.visible = i === n; }); GD.STN[n].jauh.forEach(([x, y, z, I], i) => { const { l, h } = jauhL[i]; l.position.set(x + 1.72, GY + .92 + y - .85, z); l.intensity = I; const b = I > 5; l.color.set(b ? '#ffc070' : '#9ab8cc'); h.visible = b && y < 4.3; h.position.set(x + 1.72, GY + .92 + y - .8, z); }); }; pasangStn(null);
   const FOG = scene.fog.color.clone(), HOT = new THREE.Color('#5b6a78');
   function update(dt, t, S) {
-    world.position.z = S.dist % (2 * L); kedip.forEach(([o, k]) => { o.visible = Math.floor(t * 1.7) % 2 === k; }); nz(needles.v, S.v * 3.6 / 80); nz(needles.p, S.P / 12); nz(needles.w, .62 + Math.sin(t * .7) * .02); jimat.rotation.z = Math.sin(t * 2.1) * .09 * (.3 + S.v / 11.5) + S.shake * .5 * Math.sin(t * 8); odo(S.len - S.dist); fire(t, S.F); scope(t, S); crack(S.glass);
+    world.position.z = S.dist % (2 * L); kedip.forEach(([o, k]) => { o.visible = Math.floor(t * 1.7) % 2 === k; }); nz(needles.v, S.v * 3.6 / 80); nz(needles.p, S.P / 12); nz(needles.w, .62 + Math.sin(t * .7) * .02); jimat.rotation.z = Math.sin(t * 2.1) * .09 * (.3 + S.v / 11.5) + S.shake * .5 * Math.sin(t * 8); odo(S.len - S.dist); fire(t, S.F); scope(t, S); crack(S.glass, S.mode === 'film' && S.film.darah);
     kn[0].rotation.y = -S.freq * .05; kn[1].rotation.y = -S.vol * .05; led.emissive.set(S.listrik === false ? '#000' : S.spk ? '#ffb040' : '#ff2a18');
     const open = Math.max(.04, ease(S.turn * 1.6 - .5)); doors[0].rotation.y = -open * 2.0; doors[1].rotation.y = open * 2.0; fl.intensity = (.15 + open * 3.4) * (.22 + S.F) * (1 + Math.sin(t * 5.1) * .07 + Math.sin(t * 7.7) * .06);
     const vis = Math.min(1, .25 + S.coal / 9) * heap.length; heap.forEach((h, i) => { h.visible = S.coal > 0 ? i < vis : i < 5; });

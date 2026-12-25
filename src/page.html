@@ -254,7 +254,7 @@ const ulangT = () => simpanan() ? 'Ulangi dari stasiun terakhir.' : 'Mulai lagi 
 function over() {
   S.mode = 'over'; hush(); $('blk').style.opacity = 1; const k = S.dead.k, cold = S.P < 1.4 && k === 'stand'; $('ct').textContent = cold ? 'Apinya padam' : k === 'stand' ? 'Kamu menabraknya' : 'Kacanya jebol';
   S.gb ? hilangSatu() : S.pax = Math.max(0, S.pax - T.hilang); const habis = S.pax === 0;
-  if (habis) $('ct').textContent = 'Gerbongmu kosong'; $('cp').textContent = habis ? `Tidak ada lagi yang bisa kamu antar. ${G.leg > 1 ? `Stasiun terakhirmu ${KOTA[(G.leg - 1) % KOTA.length]}.` : 'Stasiun pertama pun tidak sampai.'}` : (k === 'stand' && !cold ? 'Dia cuma mau lewat. ' : cold ? 'Sesuatu masuk waktu gelap. ' : '') + `Satu orang hilang. Tersisa ${S.pax}.`;
+  if (habis) $('ct').textContent = 'Gerbongmu kosong'; $('cp').textContent = habis ? `Tidak ada lagi yang bisa kamu antar. ${G.leg > 1 ? `Stasiun terakhirmu ${KOTA[(G.leg - 1) % KOTA.length]}.` : 'Stasiun pertama pun tidak sampai.'}` : (k === 'stand' && !cold ? 'Kali ini dia tidak mati. ' : cold ? 'Sesuatu masuk waktu gelap. ' : '') + `Satu orang hilang. Tersisa ${S.pax}.`;
   $('cs').textContent = habis ? ulangT() : 'Barangmu utuh.'; $('go').textContent = habis ? ulangB() : 'Lanjut jalan'; $('baru').hidden = true; $('card').hidden = false;
 }
 $('go').onclick = () => { audio(); if (K) K.tyaw = K.tpitch = 0; if (S.mode === 'over' && S.pax > 0) { S.kalah === 'peron' ? bangun() : S.kalah === 'gerbong' ? bangunG() : lanjut(); return; } const d = window.UJI ? null : simpanan(); d ? muat(d) : mulaiBaru(); };

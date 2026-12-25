@@ -99,6 +99,8 @@ Perbarui halaman itu, jangan membuat halaman baru.
 
 ## Cerita (diputuskan pemilik)
 - **Judul: Train To Jebres. Latar: perjalanan ke Jebres, tahun 1900-an**, jadi semua bentuk harus kuno.
+- **Alasannya (dari pemilik)**: sebelum Kedungrejo dia tidak sengaja menabrak monster di rel. Monsternya mati, dia syok dan takut, lalu kabur dengan keretanya. Tampil di cutscene pembuka dan di halaman kedua buku dinas (stasiun 3).
+- Tambahan Claude supaya aturan permainan tidak bertentangan, belum dikonfirmasi: malam ini yang ditabrak tidak mati ("Kali ini dia tidak mati." di layar kalah), dan seorang penumpang kadang berkata mereka datang setelah ada yang mati di rel.
 - Kemarin masinis melewati semua stasiun tanpa berhenti. Malam ini dia kembali menjemput yang tertinggal. **Tamat di stasiun 8, Kalipucang.** Tetap satu malam, tidak ada malam yang diulang.
 - Orang terakhir di Kalipucang adalah ibunya.
 - Ada cutscene.
