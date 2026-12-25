@@ -16,7 +16,7 @@ const NAMA_L = ['Karto', 'Wagiyo', 'Sastro', 'Paimin', 'Darmo', 'Atmo', 'Sukir']
 function ceritaBaru() {
   const a = ['padam', ...kocok(ACARA0.slice(1))];   // stasiun 2 selalu padam: di sanalah penyamar diperkenalkan
   const u = [0, 1, 2]; while (u.length < 7) u.push(sembarang([0, 1, 2].filter((k) => k !== u.at(-1) && !(u.length === 6 && k === 1)))); u.push(1);
-  return { acara: a, urutan: u, dinDi: [sembarang([3, 4]), sembarang([6, 7])], tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
+  return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
     ibu: { asli: Math.random() < .5, panggil: sembarang(PANGGIL), bawa: sembarang(['koper', 'karung', 'kosong']), pohon: sembarang(POHON), ganjil: sembarang(['panggil', 'bawa', 'pohon']), lupa: Math.random() < .4 ? sembarang(['panggil', 'pohon']) : '' } };
 }
 const acaraDi = (n) => window.ACARA?.[n] ?? (G.ibu ? ['biasa', G.acara[0], 'kosong', G.acara[1], G.acara[2], 'tagih', G.acara[3], 'ibu'][n] : '');

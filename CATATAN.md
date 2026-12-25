@@ -117,7 +117,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
   - `kosong` lalu `tagih`: barang gratis di Tegalombo dicatat di `G.utang` dan ditagih di Sumberwaru. Tidak mengambil apa-apa = titipan ibu gratis. Menolak dua kali = lampu mati, dua monster, petunjuk hilang.
 - **Cutscene** (`FILM`): pembuka, buku dinas, wajahmu, akhir. Semua bisa dilewati (tombol Lewati, atau E).
 - **Simpanan** (`simpan`, localStorage `ttj-simpan`): ditulis tiap tiba di stasiun, satu tempat, per peramban. Semua penumpang hilang = mengulang dari stasiun itu, bukan dari awal. Kalau isi `G` berubah bentuk, naikkan `v`.
-- **Listrik kereta mati** (`DN_`): dua kali per permainan, di jalur 3 atau 4 dan 6 atau 7. Corong mati, lampu redup. Lewat gerbong penumpang ke gerbong bagasi, satu monster darat, putar engkol empat kali. Amukan menunggu sampai listrik nyala.
+- **Listrik kereta mati** (`DN_`): dua kali per permainan: selalu setelah Wanasari (pemilik tidak menemukannya waktu masih di jalur 3 atau 4), lalu sekali lagi di jalur 5 atau 6. Corong mati, lampu redup. Lewat gerbong penumpang, lalu **lorong listrik** (`bagasi.js`): bilik tertutup di kiri kanan, kabel di dinding menuntun ke ruang dinamo. Satu monster darat menjaga; putar engkol empat kali. Pintu lorong selalu bisa dibuka, dan kosong kalau listrik nyala. Amukan menunggu sampai listrik nyala.
 
 ### Bentuk tahun 1900-an
 - Pemilik sudah melihat bentuk barunya dan menyetujuinya, dengan dua koreksi (sudah dikerjakan): lokomotif harus maju dengan cerobong di depan, bukan kabin duluan; topi harus duduk di kepala, tidak melayang.
