@@ -7,6 +7,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
 ## Cara kerja berkas
 - `src/scene.js`: dunia 3D, model, tangan, kereta lain, kios, pasca-proses.
 - `src/stasiun.js` (alat bangun + stasiun besar), `src/halte.js`, `src/runtuh.js`: tiga stasiun. `src/rangka.js`, `src/peron.js`, `src/peron_main.js`: rangka badan, gambar peron, aturan peron. `src/luka.js`: luka per anggota badan, panel badan, mengobati. `src/gerbong.js` bangunan dalam gerbong, `src/gerbong_gambar.js` yang bergerak di sana, `src/gerbong_main.js` aturan gerbong dan monster memangsa penumpang. `src/kelelawar.js` gambar kelelawar, `src/kelelawar_main.js` aturan kelelawar dan tendangan. Urutan muat ada di build.py.
+- `src/cerita.js` cerita, simpanan, kejadian per peron, kios gratis dan tagihan, akhir. `src/film.js` cutscene. `src/dinamo.js` listrik kereta mati. `src/bagasi.js` gerbong bagasi. `src/cerita_gambar.js` benda cerita (surat, buku, mesin, dinamo), topi, jarik, dan fajar. `src/sepur.js` lokomotif uap dan hiasan gerbong kayu.
 - `src/page.html`: UI, simulasi kereta, suara. Angka yang boleh disetel ada di objek `T` dan `ITEMS`.
 - `model/`: hasil Blender (geometri JSON + tekstur). `blender/`: skrip pembuatnya.
 - `python3 build.py` menggabungkan semuanya jadi `index.html`, yang diterbitkan.
@@ -33,7 +34,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
 ## Yang sudah jalan
 - **Palang** (monster rel): cuma menyeberang. Kilat + raungan, lalu berjalan. Rem supaya dia lewat; menyerang hanya kalau tertabrak. Dua kilat susulan (118 m dan 62 m) memperlihatkan dia makin dekat. Suara: bass lurus tanpa getaran, tanpa kresek. Raungan boleh keras.
 - **Jumpscare Palang** (fungsi `jumpscare` di scene.js, `maut` di page.html), 2,45 detik: hantaman di kaca, lampu mati dan hening, wajahnya turun pelan, lalu menyambar pada detik 1,0. Tenggorokan bergigi dan tangan penumpang yang tertelan menutup seluruh layar, lalu pemain ditelan. Semua menempel ke kamera; kabin disembunyikan sejak detik 1,055. Suaranya memakai aturan nada lurus yang sama. Mode "kurangi gerakan" memperkecil guncangan.
-- **Tiga stasiun** (permintaan pemilik). Pemberhentian pertama selalu besar, lalu halte, lalu terbengkalai; setelah itu acak, tidak pernah sama dua kali berturut-turut (`jenisDi` di peron_main.js). Stasiun berikutnya sudah terlihat dari kabin (`S.depan`).
+- **Tiga stasiun** (permintaan pemilik). Pemberhentian pertama selalu besar, lalu halte, lalu terbengkalai; setelah itu acak, tidak pernah sama dua kali berturut-turut (`jenisDi` di peron_main.js). Stasiun berikutnya sudah terlihat dari kabin (`S.depan`). Dalam permainan bercerita urutannya disimpan di `G.urutan`, dan stasiun 8 selalu halte.
   - **0 besar**: gaya Hindia Belanda, banyak ruangan (sinyal, kantor, aula dengan loket, kios, gudang). Takutnya: siapa yang manusia.
   - **1 halte**: satu ruang tunggu, satu lampu emper yang sekarat, gerobak penjual berlentera. Selebihnya alang-alang setinggi dada yang bergoyang; barang dan monster ada di sana. Bunyi gesekan rumput memberi tahu arah monster (`semak`). Ada orang-orangan sawah. Telepon di ruang tunggu berdering sekali.
   - **2 terbengkalai**: atap ambruk, dinding bolong, beringin di aula, api drum di lapak penjual. Selalu ada satu monster sejak awal. Puing memotong jalan. Bangunan menggeretak.
@@ -102,8 +103,27 @@ Perbarui halaman itu, jangan membuat halaman baru.
 - Orang terakhir di Kalipucang adalah ibunya.
 - Ada cutscene.
 
+### Yang dibangun dari usul (belum dikonfirmasi pemilik setelah dimainkan)
+- **Ibu asli atau penyamar: diundi tiap permainan** (`G.ibu`, keputusan Claude karena pemilik belum menjawab). Tiga petunjuk adalah satu-satunya bukti: surat di stasiun 1 (panggilan), buku dinas di stasiun 3 (bawaan), titipan di stasiun 6 (pohon di depan rumah). Di Kalipucang dia menjawab tiga pertanyaan; penyamar salah tepat satu. "Lupa" tidak berarti palsu. Petunjuk yang sudah ditemukan tampil di layar jeda.
+- **Jebres**: stasiun 8 tetap Kalipucang dan permainan berakhir di sana; Jebres tujuan akhirnya, hanya terlihat di cutscene penutup saat fajar. Papannya ditulis "Djebres" (ejaan lama). Di bagian lain ejaannya modern, karena salah eja di karcis adalah tanda palsu.
+- **Empat akhir** (`AKHIR`, `hasilIbu`): pulang (asli, naik), tinggal (asli, dituduh atau ditinggal), tertipu (penyamar, naik), jebres (penyamar, dibuka atau ditinggal). Akhir yang sudah dilihat dihitung di peramban.
+- **Kejadian per peron** (`acaraDi`): dikunci 1 `biasa`, 3 `kosong`, 6 `tagih`, 8 `ibu`. Stasiun 2, 4, 5, 7 diacak dari `ACARA0`; `wajah` tidak pernah di stasiun 2. Semuanya bekerja di ketiga denah.
+  - `padam`: gelap. Mesin listrik bisa dinyalakan dan dimatikan. Kalau menyala: terang, telepon berdering, dan 6 detik kemudian monster datang. Telepon menyebut nama orang asli; tiap penumpang menyebut namanya saat disapa. Ini pengecualian dari aturan "peron hanya memberi curiga", dibayar dengan risiko.
+  - `kembar`: penyamar meniru rupa, jawaban, dan karcis satu orang asli (nomor seri pun sama). Yang membedakan hanya nomor kursinya.
+  - `tidur`: penyeruduk tidur. Bilah Bising naik kalau berlari di dekatnya; tembakan dan membuka kedok langsung membangunkan. Komputer: Shift jalan pelan. Ponsel: geser analog sedikit.
+  - `wajah`: masinis kembaran mendekat hanya saat tidak dilihat. Lewat 60 detik lampu padam dan dia mengejar.
+  - `kosong` lalu `tagih`: barang gratis di Tegalombo dicatat di `G.utang` dan ditagih di Sumberwaru. Tidak mengambil apa-apa = titipan ibu gratis. Menolak dua kali = lampu mati, dua monster, petunjuk hilang.
+- **Cutscene** (`FILM`): pembuka, buku dinas, wajahmu, akhir. Semua bisa dilewati (tombol Lewati, atau E).
+- **Simpanan** (`simpan`, localStorage `ttj-simpan`): ditulis tiap tiba di stasiun, satu tempat, per peramban. Semua penumpang hilang = mengulang dari stasiun itu, bukan dari awal. Kalau isi `G` berubah bentuk, naikkan `v`.
+- **Listrik kereta mati** (`DN_`): dua kali per permainan, di jalur 3 atau 4 dan 6 atau 7. Corong mati, lampu redup. Lewat gerbong penumpang ke gerbong bagasi, satu monster darat, putar engkol empat kali. Amukan menunggu sampai listrik nyala.
+
+### Bentuk tahun 1900-an
+- Diganti: lokomotif diesel jadi lokomotif uap; gerbong dapat papan alur, bingkai kuningan, dan atap berundak; speaker jadi **corong** gramofon dengan layar kertas; telepon jadi telepon engkol; radio jadi gramofon; penumpang memakai jarik batik, lurik, caping, blangkon, sanggul; jendela kabin berbingkai kuningan.
+- Nama barang: corong, kotak obat, dempul kaca, lampu karbit, blok rem, baterai basah. Kunci di kode tetap yang lama (`speaker`, `medkit`, `lakban`).
+- Belum disesuaikan: model kedua senapan, peluru, dan alat kejut; kotak listrik di kabin; mesin tik dan lampu meja; ikon tombol gerbong.
+
 ## GitHub
-https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
+https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. Pekerjaan cerita ada di cabang `train-to-jebres`; pastikan sudah digabung ke `main` sebelum melanjutkan. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
 
 ## Usul Claude, belum disetujui
 - Berikutnya: respect.
@@ -113,5 +133,10 @@ https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi fol
 ## Masih perlu dijawab pemilik
 - Pesan tentang monster jendela terpotong di kata "Kayak".
 
+## Uji cerita
+`CERITA=1 python3 uji/shot.py index.html x.png 2 uji/cerita.js` (aturan) dan `uji/tamat.js` (enam permainan utuh). `uji/layar.py folder` ponsel, `uji/tuts.py folder` keyboard. Tanpa `CERITA=1`, `window.UJI` mematikan cerita supaya uji lama tetap berlaku. `aturan_gerbong.js` melaporkan 2 kursi tak terjangkau: itu sudah ada sebelum cerita, karena ujinya menaruh pemain tepat di samping monster.
+
 ## Belum diperiksa
+- Kesulitan seluruh delapan stasiun oleh orang sungguhan, terutama 60 detik di `wajah` dan bilah Bising dengan analog ponsel.
+- Peron sekarang menggambar sekitar 13% lebih banyak segitiga daripada versi sebelumnya.
 Kelancaran dan suara di ponsel asli, terutama jalan dan membidik dengan dua jempol. Pengembang hanya mengukur, tidak bisa mendengar.
