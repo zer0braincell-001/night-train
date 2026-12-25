@@ -22,7 +22,7 @@ function ceritaBaru() {
 const acaraDi = (n) => window.ACARA?.[n] ?? (G.ibu ? ['biasa', G.acara[0], 'kosong', G.acara[1], G.acara[2], 'tagih', G.acara[3], 'ibu'][n] : '');
 /* ---------- simpanan: ditulis setiap tiba di stasiun ---------- */
 const KUNCI = 'ttj-simpan', KUNCI2 = 'ttj-akhir'; let simpanRam = null;
-function simpan() { if (!G.ibu) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
+function simpan() { if (!G.ibu || tontonan) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
 function simpanan() { let s = simpanRam; try { s = localStorage.getItem(KUNCI) || s; } catch { } try { const d = JSON.parse(s); return d?.v === 1 && d.G?.ibu && d.G.urutan?.length === 8 && KOTA[d.G.leg] ? d : null; } catch { return null; } }
 function hapusSimpanan() { simpanRam = null; try { localStorage.removeItem(KUNCI); } catch { } }
 function siapMain() { audio(); S.kalah = ''; S.dead = null; S.pr = null; S.gb = null; $('blk').style.opacity = 0; Object.assign(G, JSON.parse(AWAL)); }

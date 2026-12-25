@@ -119,6 +119,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
   - `wajah`: masinis kembaran mendekat hanya saat tidak dilihat. Lewat 60 detik lampu padam dan dia mengejar.
   - `kosong` lalu `tagih`: barang gratis di Tegalombo dicatat di `G.utang` dan ditagih di Sumberwaru. Tidak mengambil apa-apa = titipan ibu gratis. Menolak dua kali = lampu mati, dua monster, petunjuk hilang.
 - **Cutscene** (`FILM`): pembuka, buku dinas, wajahmu, akhir. Semua bisa dilewati (tombol Lewati, atau E).
+  - **Daftar cutscene** (`src/tonton.js`, diminta pemilik): ketuk judul di layar depan 5 kali. Sengaja tanpa tombol, karena keempat akhir terbongkar. Tidak menyentuh simpanan (`tontonan`). Film baru didaftarkan di `TONTON`. Tes: `uji/tonton.py` (jalankan `python3 -m http.server 8123` dulu).
   - **Orang di peron pada pembuka** (diminta pemilik: tulisannya ada, orangnya tidak): tiga adegan melaju `lewatF` (Wanasari, Karangjati, Jebres) dari sisi kereta. Senter mengikuti orang yang dilewati. `lambai: 1` = melambai, pakai tangan kiri kalau membawa koper. Ibu membawa barang yang sama dengan `G.ibu.bawa`, jadi pembuka memberi petunjuk halus.
 - **Simpanan** (`simpan`, localStorage `ttj-simpan`): ditulis tiap tiba di stasiun, satu tempat, per peramban. Semua penumpang hilang = mengulang dari stasiun itu, bukan dari awal. Kalau isi `G` berubah bentuk, naikkan `v`.
 - **Listrik kereta mati** (`DN_`): dua kali per permainan: selalu setelah Wanasari (pemilik tidak menemukannya waktu masih di jalur 3 atau 4), lalu sekali lagi di jalur 5 atau 6. Corong mati, lampu redup. Lewat gerbong penumpang, lalu **lorong listrik** (`bagasi.js`): bilik tertutup di kiri kanan, kabel di dinding menuntun ke ruang dinamo. Satu monster darat menjaga; putar engkol empat kali. Pintu lorong selalu bisa dibuka, dan kosong kalau listrik nyala. Amukan menunggu sampai listrik nyala.
@@ -143,6 +144,10 @@ https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi fol
 
 ## Uji cerita
 `CERITA=1 python3 uji/shot.py index.html x.png 2 uji/cerita.js` (aturan) dan `uji/tamat.js` (enam permainan utuh). `uji/layar.py folder` ponsel, `uji/tuts.py folder` keyboard. Tanpa `CERITA=1`, `window.UJI` mematikan cerita supaya uji lama tetap berlaku. `aturan_gerbong.js` melaporkan 2 kursi tak terjangkau: itu sudah ada sebelum cerita, karena ujinya menaruh pemain tepat di samping monster.
+
+## Vercel
+
+Pemilik ingin menghosting di Vercel. `index.html` sudah jadi, jadi tidak ada proses build di sana (`vercel.json`); `.vercelignore` menahan sumber dan catatan supaya jalan cerita tidak ikut terbuka. Selalu jalankan `build.py` sebelum push, karena yang ditayangkan adalah `index.html` di repo.
 
 ## Belum diperiksa
 - **Mayat stasiun 1 masih ada di stasiun 2** (laporan pemilik, 25 Des 2026): tidak berhasil diulang lewat berangkat biasa, dari gerbong, mati lalu bangun, dan muat simpanan. `siapkan` di `peron.js` sekarang menyembunyikan semua badan lama secara tegas, dan pose tidur diganti. Kalau masih muncul, tanya makhluk apa dan di mana.
