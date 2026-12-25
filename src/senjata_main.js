@@ -30,7 +30,7 @@ const bunyiSJ = {
 function lumpuhkan(m, lama) { m.st = 'lumpuh'; m.t = 0; m.lama2 = lama; m.laju = 0; m.gigit = 1; m.dor = null; m.seri = 0; m.klik = 0; m.kena = Math.max(m.kena, .6); arah(m.x, m.z, m.jenis === 's' ? sfx.dengus : sfx.sakit, 24); }
 function setrum() { const g = S.gun, P = S.pr; if (S.mode !== 'peron' || P.mati || P.rawat || bicara >= 0 || S.bid < .8 || P.str || (P.rebah || 0) > .25) return; if (!G.bat) { say('Baterai habis.', 2.5); klik(2400, .4); return; } if (g.rl >= 0) { g.rl = -1; g.ambil = 0; } P.str = { t: 0 }; bunyiSJ.hidup(); }
 /* saat tombolnya benar-benar menyala: arah dihitung di sini, jadi pemain sempat memutar badan */
-function lepasSetrum() {
+function lepasSetrum() { bosSetrum();
   const g = S.gun, P = S.pr, A = SJ_.ts; if (!G.bat) return; const h = K.w.tembak(S, A.W), i = h.mon.findIndex((v) => v), j = h.kl.findIndex((v) => v), n = h.npc.findIndex((v) => v), kena = i >= 0 || j >= 0 || n >= 0, kuat = G.bat >= A.kena || !kena ? 1 : .5;
   G.bat = Math.max(0, G.bat - (kena ? A.kena : A.luput)); g.kj = { t: 0, x: h.x, y: h.y, z: h.z, kena, o: i >= 0 ? P.mon[i] : j >= 0 ? P.kl[j] : null }; bunyiSJ.setrum(kena); if (!calm) P.guncang = Math.max(P.guncang, .12); if (kena) g.kena = 1;
   if (i >= 0) { const m = P.mon[i]; if (m.st === 'intai') sadar(m); lumpuhkan(m, A.lumpuh * kuat); if (!G.kenalT) { G.kenalT = 1; say('Dia lumpuh. Habisi atau kabur.', 3); } }

@@ -439,7 +439,8 @@ export function build(name) {
   // petak sawah & semak
   { const cs = { toon: ['#a8d84e', '#e3cf57', '#6fbf52'], poly: ['#c4cf6a', '#dcc873', '#8fb861'] }[name] || ['#a9ad55', '#c7ac58', '#7f9648'];
     for (let i = 0; i < 26; i++) { const left = i % 2, w = rr(9, 20), d = rr(9, 17), x = left ? -rr(15, 60) - w / 2 : rr(18, 70) + w / 2, z = -rr(6, L - 8); const b = box(w, .1, d, om(cs[i % 3]), x, GY - .26, z); b.position.y += i * .003; for (const e of [-.5, .5]) box(w, .28, .35, om('#8a7a48'), x, GY - .2, z + d * e); }
-    const l = []; for (let i = 0; i < 90; i++) { const q = rnd() < .5 ? -rr(12.5, 20) : rr(3, 13); l.push([q, GY - .2, -rr(0, L), rr(.18, .5), rr(0, 6)]); } const m = om({ toon: '#4fae4a', poly: '#6fa257' }[name] || '#667c3a'); inst(new THREE.IcosahedronGeometry(1, st.flat ? 0 : 2), m, l); }
+    const l = []; for (let i = 0; i < 90; i++) { const q = rnd() < .5 ? -rr(12.5, 20) : rr(3, 13); l.push([q, GY - .2, tepiJalan(-rr(0, L)), rr(.18, .5), rr(0, 6)]); } const m = om({ toon: '#4fae4a', poly: '#6fa257' }[name] || '#667c3a'); inst(new THREE.IcosahedronGeometry(1, st.flat ? 0 : 2), m, l); }
+  function tepiJalan(z) { return z < -65 && z > -75.5 ? z - 11 : z; }   // jangan ada yang tumbuh di jalan perlintasan
   // pohon
   const TC = { kit: ['#5d8f3c', '#7ea63f', '#4a7a3c'], poly: ['#5f9a58', '#86b35a', '#4b8560'], ps1: ['#55683a', '#6a7440', '#48583a'], toon: ['#3fa04f', '#74bd4a', '#2f8455'], lukis: ['#5d8a45', '#8c9a44', '#486f55'], real: ['#4d6634', '#5f7238', '#3f5732'] }[name];
   function blob(k) {
@@ -451,7 +452,7 @@ export function build(name) {
   }
   const trunks = [];
   TC.forEach((c, k) => {
-    const l = []; for (let i = 0; i < 26; i++) { const side = rnd() < .5 ? -1 : 1, near = i < 7, x = side < 0 ? -rr(near ? 14 : 18, near ? 20 : 75) : rr(near ? 10 : 18, near ? 17 : 80), z = -rr(0, L), s = rr(1.3, 2.5); trunks.push([x, GY, z, 1, 0, s]); l.push([x, GY + s * 1.75, z, s, rr(0, 6), s * rr(.95, 1.35)]); if (k === 1 || name !== 'poly') for (let q = 0; q < (name === 'real' ? 4 : 1); q++) l.push([x + rr(-1.3, 1.3), GY + s * rr(1.2, 1.9), z + rr(-1, 1), s * .7, rr(0, 6)]); }
+    const l = []; for (let i = 0; i < 26; i++) { const side = rnd() < .5 ? -1 : 1, near = i < 7, x = side < 0 ? -rr(near ? 14 : 18, near ? 20 : 75) : rr(near ? 10 : 18, near ? 17 : 80), z = tepiJalan(-rr(0, L)), s = rr(1.3, 2.5); trunks.push([x, GY, z, 1, 0, s]); l.push([x, GY + s * 1.75, z, s, rr(0, 6), s * rr(.95, 1.35)]); if (k === 1 || name !== 'poly') for (let q = 0; q < (name === 'real' ? 4 : 1); q++) l.push([x + rr(-1.3, 1.3), GY + s * rr(1.2, 1.9), z + rr(-1, 1), s * .7, rr(0, 6)]); }
     const m = om(c); if (name === 'kit' || name === 'lukis' || name === 'real') { m.map = T_('leaf'); if (name !== 'lukis') { m.bumpMap = m.map; m.bumpScale = name === 'kit' ? 5 : 7; } } inst(blob(k), m, l);
   });
   inst(new THREE.CylinderGeometry(.14 * st.fat, .2 * st.fat, 2.2, st.flat ? 5 : 9), om('#6b4d35'), trunks);
@@ -467,7 +468,7 @@ export function build(name) {
     const lampu = (x, z) => { cy(.05, 4.4, stm, x, GY + 2, z); b(.7, .06, .06, stm, x + (x > 0 ? -.3 : .3), GY + 4.15, z); const hx = x + (x > 0 ? -.6 : .6); b(.24, .1, .16, litM, hx, GY + 4.08, z); halo(g, '#ffb45c', hx, GY + 4.0, z + .1, 1.7); };
     if (v === 0) { rumah(11, -34, wl[0], 2); rumah(17, -47, wl[1], 0, .8); rumah(-20, -88, wl[2], 3); lampu(4.2, -26); lampu(4.2, -58);
       // perlintasan jalan desa: palang turun, lampu merah
-      b(70, .06, 4.2, om('#5b554a'), 2, GY + .02, -70); for (const [x, sgn] of [[3.4, 1], [-12, -1]]) { cy(.07, 3, stm, x, GY + 1.4, -66.6); b(.75, .26, .1, om('#1c1f20'), x, GY + 2.7, -66.5); const q = b(5.2, .11, .11, om('#d8d0b8'), x + sgn * 2.6, GY + 1.05, -67.2); for (let i = 0; i < 4; i++) b(.5, .13, .13, om('#b52a1a'), x + sgn * (.7 + i * 1.25), GY + 1.05, -67.2); for (const o of [-.22, .22]) { const h = halo(g, '#ff2c18', x + o, GY + 2.7, -66.4, 1.0); h.name = o < 0 ? 'kedipA' : 'kedipB'; } }
+      b(70, .06, 4.2, om('#5b554a'), 2, GY + .02, -70); for (const [x, sgn] of [[3.4, 1], [-12, -1]]) { cy(.07, 3, stm, x, GY + 1.4, -66.6); b(.75, .26, .1, om('#1c1f20'), x, GY + 2.7, -66.5); b(.16, .16, 5.9, om('#d8d0b8'), x + sgn * .16, GY + 1.05, -69.55); for (let i = 0; i < 5; i++) b(.18, .18, .55, om('#b52a1a'), x + sgn * .16, GY + 1.05, -67.5 - i * 1.12); b(.30, .42, .55, om('#1c1f20'), x + sgn * .16, GY + 1.0, -66.35); cy(.06, 1.2, stm, x + sgn * .16, GY + .5, -72.3); for (const o of [-.22, .22]) { const h = halo(g, '#ff2c18', x + o, GY + 2.7, -66.4, 1.0); h.name = o < 0 ? 'kedipA' : 'kedipB'; } }
       for (let i = 0; i < 16; i++) { b(.09, 1.0, .09, wdm, 6.6, GY + .2, -76 - i * 2.2); if (i) b(.05, .07, 2.2, wdm, 6.6, GY + .45, -74.9 - i * 2.2); } cy(1.1, 2.0, om('#a58b4e'), 9.5, GY + .6, -120, .15, 9); cy(1.3, 2.3, om('#a58b4e'), 12.5, GY + .7, -126, .2, 9); }
     else { // menara air, gudang, jembatan penyeberangan, orang-orangan sawah
       for (const [x, z] of [[6.2, -30], [8.2, -30], [6.2, -32], [8.2, -32]]) cy(.08, 4.6, stm, x, GY + 2, z); cy(1.6, 2.2, om('#6f4a34'), 7.2, GY + 5.3, -31, 1.6, 12); cy(1.75, .8, rfm, 7.2, GY + 6.8, -31, .1, 12); lampu(4.0, -34);
@@ -636,6 +637,7 @@ export function build(name) {
     // cahaya dari bawah dagu; padam saat ditelan
     pLight.position.set(.05, mix(-.42, -.30, rob), mix(-.50, -.12, rob)).applyQuaternion(S.camQ).add(S.cam); pLight.color.set(rob ? '#ffb48c' : '#ff9a6a'); pLight.intensity = (mix(.55 * turun, 3.1, rob) + J(20) * .5 * rob) * (1 - telan * .97);
   }
+/*BOS*/
 /*PERON*/
 /*SENJATA*/
   /* stasiun berikutnya terlihat dari kabin: S.depan = { jenis, nama, id } */
@@ -671,7 +673,7 @@ export function build(name) {
     const tr = TRN.update(t, dt, S.tr, S); if (tr && !(S.fly && S.fly.on) && D?.k !== 'fly') bend(t * 1.5);
     jumpscare(D, t, S);
     // jendela
-    const f = S.fly; mjd.visible = !!(f && f.on) || D?.k === 'fly'; if (mjd.visible) {
+    rupaBos1(S, t, dt); const f = S.fly?.bos ? null : S.fly; mjd.visible = !!(f && f.on) || D?.k === 'fly'; if (mjd.visible) {
       const e = D?.k === 'fly' ? 0 : f.ph === 'in' ? 1 - ease(f.p) : f.ph === 'out' ? ease(f.p) : 0, g = D?.k === 'fly' ? ease(D.t / .6) : 0, fx0 = f?.x || 0; mjd.position.set(fx0 * (1 - g) + e * (f?.ph === 'out' ? -14 : 9), 1.68 + e * 7 - g * .1, -1.36 - e * 34 + g * .95); mjd.scale.setScalar(1.12 + g * .35); mjd.rotation.z = Math.sin(t * .9) * .12 + e * 3;
       const mad = f?.stress || 0, bite = Math.abs(Math.sin(t * (2.4 + mad * 7))); fang.forEach(([k, r, o]) => { k.position.y = r + .012 - (o ? 1 - bite : bite) * .035; }); maw.rotation.z = Math.sin(t * .8) * .3; badan.scale.set(1 + bite * .03, 1 + (1 - bite) * .03, 1 + mad * Math.sin(t * 40) * .06); bend(t * (1 + mad * 1.4));
       bl.position.set(mjd.position.x + .1, 1.85, -.9); bl.color.set(D?.k === 'fly' ? '#ffb0a0' : '#ff4a34'); bl.intensity = (1 - e) * (.9 + .25 * Math.sin(t * 4)); } else bl.intensity = 0;
@@ -727,7 +729,7 @@ export function build(name) {
     return { s, cam, it, pj, spot(i, y = 1.24) { const v = new THREE.Vector3((i - 1) * .84, y, .32).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2]; }, update(t, S, shop) { cam.position.set(Math.sin(t * .5) * .03, base.y + Math.sin(t * .8) * .01, base.z); cam.lookAt(0, 1.13, 0); lamps2.forEach(([lp, sl], i) => { const a = Math.sin(t * 1.1 + i * 1.7) * .035; lp.rotation.z = a; sl.target.position.x = sl.position.x + a * 1.2; sl.intensity = (S.sel < 0 || S.sel === undefined ? 8 : S.sel === i ? 12 : 2.6) * (1 + Math.sin(t * 9 + i * 4) * Math.sin(t * 2.7) * .06); }); pj.visible = !S.pr?.gratis; const b = t % 4.6 > 4.45; mt.scale.set(1, b ? .05 : 1, 1); mt.position.y = b ? .62 : 0; pj.rotation.y = Math.sin(t * .4) * .1; pj.position.y = .93 + Math.sin(t * 1.3) * .008; for (const k in it) { const i = shop.indexOf(k), q = it[k]; q.visible = i >= 0; if (i >= 0) { const on = S.sel === i ? 1 : 0; q.userData.a = (q.userData.a || 0) + (on - (q.userData.a || 0)) * .16; q.scale.setScalar(1.04 + q.userData.a * .08); q.position.set((i - 1) * .84, 1.02 + q.userData.a * .07 + Math.sin(t * 1.4 + i) * .006, .28 + q.userData.a * .04); q.rotation.y = t * (on ? 1.1 : .45) + i * 2; } } } };
   })();
   function dispose() { scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.material) { for (const v of Object.values(o.material)) if (v?.isTexture) v.dispose(); o.material.dispose(); } }); sun.dispose(); }
-  return { scene, man, mjd, kios, PR, TRN, arms, gA, Hand, tembak, ciprat, update, dispose, st, snap, name, horror };
+  return { scene, out, man, mjd, bos: BOS, kabut: KABUT, bosKatup: KTP, kios, PR, TRN, arms, gA, Hand, tembak, ciprat, update, dispose, st, snap, name, horror };
 }
 
 /* ================================================================== */

@@ -50,7 +50,7 @@ addEventListener('keydown', (e) => {
 }, true);
 addEventListener('keyup', (e) => { if (JALAN[e.code]) tuts[JALAN[e.code]] = 0; if (e.code === 'Space' && !e.target.closest?.('button')?.matches(':focus-visible')) e.preventDefault(); }, true); addEventListener('blur', () => tuts0());
 function lanjutMain() { jeda(false); kunciMinta = 0; kunci(); } $('jdL').onclick = lanjutMain; $('go').addEventListener('click', () => { kunciMinta = 0; kunci(); });
-$('peka').value = Math.round(peka * 50); $('peka').oninput = (e) => { peka = Math.max(.2, e.target.value / 50); try { localStorage.setItem('km-peka', peka); } catch { } };
+
 for (const [id, k] of Object.entries({ brake: 'Spasi', krtX: 'E', flX: 'E', spk: 'F', gbg: 'E', coal: 'Spasi', aksi: 'E', tdg: 'F', str: 'Q', gnt: 'X', isi: 'R', hK: 'H', buy: 'E', roll: 'R', dep: 'Esc', back: 'S' })) $(id).dataset.tuts = k; document.querySelectorAll('#dlg .tny').forEach((b, i) => { b.dataset.tuts = i + 1; }); $('naik').dataset.tuts = 4; $('kedok').dataset.tuts = 5; $('sah').dataset.tuts = 1; $('palsu').dataset.tuts = 2; picks.forEach((b, i) => { b.dataset.tuts = i + 1; }); document.querySelectorAll('.obt').forEach((b, i) => { b.dataset.tuts = i + 1; });
 { const v = matchMedia('(hover:hover) and (pointer:fine)').matches; pc = !v; setPc(v); }
 window.pcUji = { terkunci, bisaKunci, mauKunci, gagal: () => { kunciGagal = 9; }, get pc() { return pc; } };

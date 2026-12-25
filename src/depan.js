@@ -26,5 +26,10 @@ $('awal').onclick = () => { if (!yakinB) { yakinB = 1; $('awal').textContent = '
 $('ljY').onclick = () => { $('blj').hidden = true; mulaiLatihan(); }; $('ljT').onclick = () => { $('blj').hidden = true; mulaiG(); }; $('keLt').onclick = () => mulaiLatihan(); $('kePnd').onclick = () => bukaPnd(segarRumah); $('keCp').onclick = () => { halC = 0; bukaCp(); };
 /* dari layar jeda */
 let yakinK = 0; $('jdP').onclick = () => bukaPnd(null); $('jdK').onclick = () => { if (!yakinK && !latih) { yakinK = 1; $('jdK').textContent = 'Yakin keluar?'; return; } yakinK = 0; jeda(false); latih ? keluarLatihan() : keRumah(); };
-function keRumah() { tutupDialog(); if (panelB) tutupBadan(); $('krc').hidden = $('jd').hidden = true; document.exitPointerLock?.(); bukaRumah(); }
+function keRumah() { tutupDialog(); if (panelB) tutupBadan(); $('krc').hidden = $('jd').hidden = true; document.exitPointerLock?.(); if (cobaan) akhiriCoba(); bukaRumah(); }
 Object.assign(window, { bukaRumah, keRumah, penuhF, siapMasuk });
+/* ---------- setelan kepekaan: 0,2x sampai 3x, tengah = 1x. Layar sentuh dan mouse disimpan sendiri-sendiri ---------- */
+var pekaS = 1; try { pekaS = +localStorage.getItem('ttj-geser') || 1; } catch { }
+{ const keN = (v) => v <= 50 ? .2 + v / 50 * .8 : 1 + (v - 50) / 50 * 2, keV = (n) => Math.round(n <= 1 ? (n - .2) / .8 * 50 : 50 + (n - 1) / 2 * 50), tls = (n) => n.toFixed(1).replace('.', ',') + 'x', gbr = () => { for (const [i, n] of [['pkS', pekaS], ['pkM', peka]]) { $(i).value = keV(n); $(i + 'o').textContent = tls(n); } }, simp = () => { try { localStorage.setItem('ttj-geser', pekaS); localStorage.setItem('km-peka', peka); } catch { } };
+  $('pkS').oninput = (e) => { pekaS = keN(+e.target.value); $('pkSo').textContent = tls(pekaS); simp(); }; $('pkM').oninput = (e) => { peka = keN(+e.target.value); $('pkMo').textContent = tls(peka); simp(); }; $('stlR').onclick = () => { pekaS = peka = 1; simp(); gbr(); }; $('stlX').onclick = () => { $('stl').hidden = true; };
+  const buka = () => { gbr(); const sen = touch.matches || !pc; for (const [i, on2] of [['pkS', sen], ['pkM', pc || !touch.matches]]) { $(i).hidden = $(i + 'o').hidden = !on2; document.querySelector(`label[for=${i}]`).hidden = !on2; } $('stl').hidden = false; klik(900, .5); }; $('keSt').onclick = $('jdS').onclick = buka; }

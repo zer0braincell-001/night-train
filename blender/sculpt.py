@@ -429,6 +429,86 @@ elif which=='maut':
         f=.012*np.sin(U*11+3*np.sin(Vv*9)+2*np.sin(U*3))*ss(0,.2,Vv)+.014*np.sin(Vv*42+1.6*np.sin(U*4)+np.sin(U*7))*ss(.12,.3,Vv)+.040*fbm(B,13)+.012*fbm(B,46); R2=np.maximum(R-f*np.clip(R/.16,0,1),.002); B=np.stack([c*R2,s*R2*.96,Z+f*.5],-1)
         i=np.arange(nu)[:,None]*nv+np.arange(nv-1)[None]; j=((np.arange(nu)+1)%nu)[:,None]*nv+np.arange(nv-1)[None]; T=np.concatenate([np.stack([i,j,j+1],-1).reshape(-1,3),np.stack([i,j+1,i+1],-1).reshape(-1,3)]); return B.reshape(-1,3),T,f.reshape(-1),Vv.reshape(-1)
     v,t,f,q=cor(520,360); lv_,lt_,_,_=cor(40,27); k=np.tile(C('#a02a22'),(len(v),1)); k=mixc(k,np.tile(C('#d8695a'),(len(v),1)),ss(.004,.026,f)*.85); k=mixc(k,np.tile(C('#4a0a12'),(len(v),1)),ss(.004,-.022,f)*.9); k=mixc(k,np.tile(C('#6b2a4a'),(len(v),1)),ss(.05,0,np.abs(noise(v,30)))*.55); k=mixc(k,np.tile(C('#8d7a68'),(len(v),1)),ss(.13,.03,q)*.9); k=k*(1-.82*ss(.45,1.,q))[:,None]; parts['corong']=(v,t,k,lv_,lt_,0)
+elif which=='ferrox':
+    # Bos: daging hangus yang tumbuh di bangkai lokomotif. Tiap bagian punya titik nol di sendinya sendiri; +z = arah hadapnya, lengan menjuntai ke -y. Satuan meter.
+    V1=lambda *a: np.array(a,float); DG,JL,DR,AB,AR=[C(c) for c in ('#5a463e','#211917','#8a2c1e','#93806c','#d0581e')]
+    def daging(v,cel=5.,ar=None):
+        n1=fbm(v,1.3); k=np.tile(DG,(len(v),1)); k=mixc(k,np.tile(JL,(len(v),1)),ss(-.05,.4,n1)); k=mixc(k,np.tile(AB,(len(v),1)),ss(.1,.55,-n1)*.7); k=mixc(k,np.tile(DR,(len(v),1)),ss(.05,.0,np.abs(noise(v*np.array([1.4,.6,1.4]),cel*.8)))*.85); return mixc(k,np.tile(JL*.5,(len(v),1)),ss(.03,0,np.abs(noise(v+4.1,cel*2.2)))*.6)
+    kasar=lambda P: .07*fbm(P,1.7)-.13*np.clip(.15-np.abs(noise(P*np.array([1.4,.5,1.4]),3.2)),0,1)-.07*np.clip(.12-np.abs(noise(P+2.2,6.)),0,1)+.016*fbm(P,9)
+    TG=V1(0,-.2,1.02); TR=(.60,.74,.62)
+    def badan(P):
+        W=.12*np.stack([noise(P+k,1.1) for k in (1.3,4.1,8.7)],-1)*2; Q=P+W; d=ell(Q,(0,.05,-.05),(1.45,1.35,1.02)); d=smin(d,ell(Q,(0,.95,-.35),(1.5,.72,.85)),.3)
+        for s_ in (-1,1):
+            d=smin(d,ell(Q,(s_*1.45,.85,-.05),(.72,.68,.66)),.28); d=smin(d,cap(Q,(s_*.25,1.35,.35),(s_*1.5,1.05,.25),.16,.2),.12)
+            for i in range(5): y=.62-i*.36; d=smin(d,cap(Q,(s_*1.32,y+.12,.15),(s_*.60,y-.10,.98-.05*i),.13,.085),.055)          # rusuk memeluk tungku
+            for i in range(4): d=smin(d,cap(Q,(s_*(.2+.1*i),1.3-.1*i,-.7),(s_*(.42+.14*i),-1.5,-.62),.1,.07),.07)
+        d=smin(d,cap(Q,(0,1.1,.1),(0,1.75,.62),.62,.44),.25); d=smin(d,cap(Q,(0,-1.1,-.15),(.06,-3.3,-.55),.92,.40),.4)
+        for i in range(10): y=1.5-i*.46; d=smin(d,ell(Q,(.05*math.sin(i*2),y,-1.05+.05*abs(i-3)),(.13,.17,.24)),.08)                           # tulang punggung
+        for i in range(6): d=smin(d,cap(Q,(-.6+.2*i,-.9,.62),(-.42+.17*i,-3.0,-.05),.085,.05),.05)
+        cv=ell(Q,TG,TR); lip=np.exp(-(cv/.12)**2); return smax(d-lip*.10+kasar(P),-cv,.06)
+    v,t=mesh(badan,(-2.5,-3.75,-1.6),(2.5,2.4,1.6),.036); cv=ell(v,TG,TR); k=daging(v); k=mixc(k,np.tile(AR,(len(v),1)),ss(.30,.03,cv)*.85); k=mixc(k,np.tile(C('#2a0b05'),(len(v),1)),ss(.03,-.04,cv)); k=mixc(k,np.tile(JL,(len(v),1)),ss(-1.4,-3.0,v[:,1])*.8); parts['badan']=(v,t,k,None,None,2600)
+    def leher(P):
+        d=cap(P,(0,0,0),(0,.72,.72),.46,.32); d=smin(d,ell(P,(0,.0,.0),(.5,.46,.5)),.15)
+        for s_ in (-1,1): d=smin(d,cap(P,(s_*.30,-.1,.18),(s_*.16,.62,.92),.14,.09),.06); d=smin(d,cap(P,(s_*.2,.1,-.3),(s_*.12,.95,.5),.12,.09),.06)
+        for i in range(5): d=smin(d,ell(P,(0,.18+.19*i,-.40+.24*i),(.09,.15,.12)),.06)
+        return d+kasar(P)*.8
+    v,t=mesh(leher,(-.8,-.7,-.8),(.8,1.5,1.4),.024); parts['leher']=(v,t,daging(v,7),None,None,620)
+    LM=V1(0,.33,.50); LD=V1(0,.35,.94)/np.linalg.norm([.35,.94])
+    def kepala(P):
+        d=ell(P,(0,.12,.05),(.47,.43,.56)); d=smin(d,cap(P,(0,.12,.35),(0,-.02,1.28),.34,.20),.16); d=smin(d,ell(P,(0,.02,1.30),(.25,.17,.20)),.08)
+        for s_ in (-1,1):
+            d=smin(d,cap(P,(s_*.36,.16,.62),(s_*.42,-.02,-.05),.11,.15),.07); d=smin(d,cap(P,(s_*.22,.36,.72),(s_*.40,.40,.18),.09,.12),.07); d=smin(d,cap(P,(s_*.17,.10,.7),(s_*.13,.08,1.3),.09,.07),.05)
+            d=smax(d,-ell(P,(s_*.40,.13,.56),(.12,.10,.15)),.03); d=smax(d,-ell(P,(s_*.10,.10,1.47),(.05,.06,.09)),.02)
+        q=P-LM; h=q@LD; r=np.linalg.norm(q-h[...,None]*LD,axis=-1); d=smin(d,np.maximum(r-.33,np.abs(h-.02)-.17),.06); d=smax(d,-np.maximum(r-.235,-(h-.02)),.02)          # rumah lampu di dahi
+        d=smax(d,-ell(P,(0,-.26,.95),(.17,.14,.62)),.04); return d+kasar(P)*.42-.012*(.25-np.abs(noise(P,11)))
+    v,t=mesh(kepala,(-.75,-.55,-.65),(.75,.85,1.7),.019); k=daging(v,8); k=mixc(k,np.tile(C('#b9a88a'),(len(v),1)),ss(-.05,.35,fbm(v,3)+.25)*.62); r=np.linalg.norm((v-LM)-((v-LM)@LD)[:,None]*LD,axis=1); k=mixc(k,np.tile(C('#5b3a20'),(len(v),1)),((r<.36)&(((v-LM)@LD)>-.12))*.9)
+    for s_ in (-1,1): k=mixc(k,np.tile(C('#080303'),(len(v),1)),ss(.05,-.01,ell(v,(s_*.40,.13,.56),(.12,.10,.15))))
+    k=mixc(k,np.tile(C('#3a0c08'),(len(v),1)),ss(.06,-.01,ell(v,(0,-.26,.95),(.17,.14,.62)))); parts['kepala']=(v,t,k,None,None,1300)
+    def rahang(P):
+        d=smin(cap(P,(0,-.06,.1),(0,-.14,1.0),.16,.11),ell(P,(0,-.12,1.08),(.17,.10,.13)),.07)
+        for s_ in (-1,1): d=smin(d,cap(P,(s_*.36,.06,-.02),(s_*.30,-.10,.45),.12,.10),.06); d=smin(d,cap(P,(s_*.30,-.10,.45),(s_*.08,-.13,1.12),.10,.08),.06)
+        return d+kasar(P)*.4
+    v,t=mesh(rahang,(-.62,-.45,-.3),(.62,.35,1.4),.018); parts['rahang']=(v,t,mixc(daging(v,8),np.tile(DR,(len(v),1)),ss(-.08,.05,v[:,1])*.6),None,None,520)
+    def pipa(a,b,ra,rb,n=9,tutup=True):
+        a,b=V1(*a),V1(*b); d=(b-a)/np.linalg.norm(b-a); u=np.cross(d,V1(0,1,.01) if abs(d[1])<.9 else V1(1,0,0)); u/=np.linalg.norm(u); w=np.cross(d,u); V=[p+(u*math.cos(i/n*2*math.pi)+w*math.sin(i/n*2*math.pi))*r for p,r in ((a,ra),(b,rb)) for i in range(n)]; T=[]
+        for i in range(n): j=(i+1)%n; T+=[[i,j,n+j],[i,n+j,n+i]]
+        if tutup: V+=[a,b]; T+=[[2*n,(i+1)%n,i] for i in range(n)]+[[2*n+1,n+i,n+(i+1)%n] for i in range(n)]
+        return np.array(V),np.array(T)
+    def besi(nama,L,w=('#6d3a20','#4a4442','#5a4334')): v,t=cat(L); q=np.concatenate([np.repeat([C(w[i%len(w)])],len(l[0]),0) for i,l in enumerate(L)]); parts[nama]=(v,t,q,v,t,0)
+    L=[]                                                     # besi di badan: cincin tungku, cerobong, pelat ketel, rel patah
+    for i in range(14): a,b=i/14*2*math.pi,(i+1)/14*2*math.pi; L.append(pipa((.70*math.cos(a),-.2+.84*math.sin(a),1.06-.12*math.cos(a)**2),(.70*math.cos(b),-.2+.84*math.sin(b),1.06-.12*math.cos(b)**2),.075,.075,6,False))
+    L+=[pipa((.62,1.0,-.72),(.86,2.55,-1.02),.25,.23,11),pipa((.86,2.55,-1.02),(.92,2.95,-1.10),.24,.46,11,False),pipa((.84,2.42,-1.0),(.85,2.50,-1.01),.31,.31,11),pipa((-.72,.9,-.8),(-.95,1.75,-1.05),.17,.16,9),pipa((-.95,1.75,-1.05),(-.97,1.85,-1.07),.23,.23,9)]
+    for x,y,z,rx,ry,rz,l in ((-.25,1.6,-1.0,-.7,.1,.25,2.6),(.2,.7,-1.2,-.95,-.2,-.35,2.2),(-1.2,.7,-.9,-.6,.5,.8,1.9),(1.35,.55,-.85,-.75,-.4,-.75,1.7),(0,-.4,-1.2,-1.1,.2,.1,1.6)): R=rot(rx,ry,rz); c=V1(x,y,z)+R@V1(0,l/2-.3,0); L+=[box(c,(.05,l,.17),R),box(c+R@V1(0,0,.09),(.13,l,.045),R),box(c+R@V1(0,0,-.09),(.19,l,.03),R)]
+    for s_,y in ((-1,.95),(1,.55),(-1,-.55),(1,-1.1)): L.append(box((s_*1.12,y,-.72),(.75,.62,.05),rot(.1,s_*.75,.2*s_)))
+    besi('besi',L); hornpart('gigi',[((s_*(.22-.10*(i/6)),-.12-.02*(i/6),.52+i*.13),(s_*.10,-1,.12),(0,0,1),.20+.09*(i%3==1),.034,.15) for s_ in (-1,1) for i in range(7)]+[((x,-.13,1.44),(0,-1,.25),(0,0,1),.30,.036,.1) for x in (-.09,.09)])
+    L=[]                                                     # rahang bawah = penyapu rel lokomotif
+    for s_ in (-1,1):
+        for i in range(6): q=i/5; x=s_*(.40-.36*q); z=.20+1.12*q; L.append(pipa((x,-.06,z-.06),(x*1.55,-.46,z+.22),.030,.034,6))
+        L.append(pipa((s_*.62,-.46,.42),(s_*.06,-.46,1.54),.040,.040,6)); L.append(pipa((s_*.42,-.05,.12),(s_*.04,-.05,1.28),.036,.036,6))
+    besi('pilot',L,('#5a4334','#7a3a1c','#4a4442'))
+    L=[]
+    for s_ in (-1,1): p=[V1(s_*.30,.38,.10),V1(s_*.62,.78,-.18),V1(s_*.86,1.30,-.20),V1(s_*.80,1.78,.06)]; L+=[pipa(p[i],p[i+1],.085-.018*i,.067-.018*i,7) for i in range(3)]
+    besi('tanduk',L,('#6d3a20','#5a4334'))
+    def lenA(P):
+        d=cap(P,(0,.05,0),(0,-2.0,0),.46,.30); d=smin(d,ell(P,(.05,-.55,.14),(.42,.62,.40)),.14); d=smin(d,ell(P,(-.02,-1.15,-.18),(.32,.55,.32)),.12); d=smin(d,ell(P,(0,-2.02,-.02),(.36,.34,.38)),.1)
+        for s_ in (-1,1): d=smin(d,cap(P,(s_*.3,-.2,.2),(s_*.18,-1.8,.22),.09,.06),.05)
+        return d+kasar(P)
+    v,t=mesh(lenA,(-.85,-2.6,-.85),(.85,.75,.85),.028); parts['lenA']=(v,t,daging(v),None,None,640)
+    def lenB(P):
+        d=cap(P,(0,0,0),(0,-2.05,.0),.34,.20); d=smin(d,ell(P,(.04,-.55,.06),(.38,.62,.34)),.12); d=smin(d,cap(P,(0,.05,-.2),(0,.42,-.42),.17,.04),.08)
+        for s_ in (-1,0,1): d=smin(d,cap(P,(s_*.2,-.3,.2),(s_*.10,-2.0,.12),.075,.05),.04)
+        return d+kasar(P)*.8
+    v,t=mesh(lenB,(-.7,-2.45,-.75),(.7,.75,.7),.024); parts['lenB']=(v,t,mixc(daging(v,6),np.tile(JL,(len(v),1)),ss(-.9,-2.0,v[:,1])*.75),None,None,560)
+    besi('gelang',[pipa((0,-1.05,0),(0,-1.30,0),.34,.33,10,False),pipa((0,-1.62,0),(0,-1.80,0),.29,.28,10,False),box((.36,-1.18,.1),(.10,.5,.14),rot(0,.2,.1))])
+    JR=[((-.30,-.22,.10),(-.46,-.52,.46),(-.52,-.60,1.02)),((-.10,-.26,.14),(-.16,-.56,.62),(-.18,-.62,1.26)),((.11,-.26,.14),(.18,-.56,.60),(.20,-.62,1.22)),((.31,-.22,.08),(.48,-.52,.42),(.56,-.60,.94)),((.34,-.12,-.10),(.60,-.44,-.16),(.80,-.60,.12))]
+    def tangan(P):
+        d=smin(cap(P,(0,.05,0),(0,-.22,.05),.22,.30),ell(P,(0,-.30,.12),(.42,.22,.40)),.1)
+        for a,b,c in JR: d=smin(d,cap(P,a,b,.14,.10),.06); d=smin(d,cap(P,b,c,.105,.07),.03); d=smin(d,ell(P,b,(.125,)*3),.03)
+        return d+kasar(P)*.55
+    v,t=mesh(tangan,(-.85,-.85,-.5),(1.05,.4,1.5),.020); parts['tangan']=(v,t,mixc(daging(v,8),np.tile(JL,(len(v),1)),ss(.3,1.1,v[:,2])*.8),None,None,900)
+    hornpart('cakar',[(np.array(c)+[0,.02,-.05],(c[0]*.12,-.10,1),(0,-1,0),.52,.075,.55) for _,_,c in JR])
+    def inti(P): d=ell(P,(0,0,0),(.40,.46,.38)); d=smin(d,cap(P,(.05,.3,0),(.16,.66,-.1),.13,.08),.08); d=smin(d,cap(P,(-.12,.28,.05),(-.3,.6,-.05),.10,.06),.07); return d+.05*fbm(P,3.2)-.12*np.clip(.16-np.abs(noise(P,5.)),0,1)
+    v,t=mesh(inti,(-.65,-.7,-.6),(.65,.9,.6),.016); q=np.abs(noise(v,5.)); k=np.tile(C('#e06a1c'),(len(v),1)); k=mixc(k,np.tile(C('#ffd58a'),(len(v),1)),ss(.05,0,q)); k=mixc(k,np.tile(C('#8a1c0c'),(len(v),1)),ss(.0,.45,fbm(v,3.2))*.8); parts['inti']=(v,t,k,None,None,420)
 else:
     lum=[(math.cos(a)*r,math.sin(a)*r*.92,-.03+.03*math.sin(a*3),R) for a,r,R in [(i*.62+.2*math.sin(i*4),.155+.05*math.sin(i*2.3),.1+.035*math.sin(i*5.1)) for i in range(10)]]
     eyes=[(math.cos(a)*r,math.sin(a)*r,.075+.02*math.sin(a*5),R) for a,r,R in [(.5,.235,.03),(.85,.25,.021),(1.9,.24,.034),(2.7,.25,.02),(3.05,.225,.027),(4.1,.24,.024),(5.0,.245,.032),(5.35,.26,.018)]]
@@ -457,26 +537,26 @@ def obj(n,v,t,c=None):
     m=bpy.data.meshes.new(n); m.from_pydata(v.tolist(),[],t.tolist()); m.update(); o=bpy.data.objects.new(n,m); col.objects.link(o)
     if c is not None: a=m.color_attributes.new('Col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.concatenate([c,np.ones((len(c),1))],1).astype('f4').ravel())
     b=bmesh.new(); b.from_mesh(m); bmesh.ops.recalc_face_normals(b,faces=b.faces); b.to_mesh(m); b.free(); return o
-GESER={n:np.array([3.*(i+1),0,0]) for i,n in enumerate(parts)} if which in ('maut','darat','orang','seruduk','kelelawar','tungkai','jubah') else {n:np.array([3.,0,0]) for n in ('karung','lengan')}
+GESER={n:np.array([(8. if which=='ferrox' else 3.)*(i+1),0,0]) for i,n in enumerate(parts)} if which in ('maut','darat','orang','seruduk','kelelawar','tungkai','jubah','ferrox') else {n:np.array([3.,0,0]) for n in ('karung','lengan')}
 mh=bpy.data.materials.new('hi'); mh.use_nodes=True; N=mh.node_tree.nodes; Lk=mh.node_tree.links; N.clear()
-A=N.new('ShaderNodeVertexColor'); A.layer_name='Col'; ao=N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.45 if which=='palang' else .09 if which=='gumpal' else .014 if which=='tangan' else .05 if which in ('maut','kelelawar') else .09 if which in ('darat','orang','seruduk','tungkai','jubah') else .16; ao.samples=24; geo=N.new('ShaderNodeNewGeometry')
+A=N.new('ShaderNodeVertexColor'); A.layer_name='Col'; ao=N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.45 if which in ('palang','ferrox') else .09 if which=='gumpal' else .014 if which=='tangan' else .05 if which in ('maut','kelelawar') else .09 if which in ('darat','orang','seruduk','tungkai','jubah') else .16; ao.samples=24; geo=N.new('ShaderNodeNewGeometry')
 cr=N.new('ShaderNodeMapRange'); cr.inputs[1].default_value=.44; cr.inputs[2].default_value=.56; cr.inputs[3].default_value=.45; cr.inputs[4].default_value=1.65
 m1=N.new('ShaderNodeVectorMath'); m1.operation='SCALE'; m2=N.new('ShaderNodeVectorMath'); m2.operation='SCALE'; pw=N.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=1.35; em=N.new('ShaderNodeEmission'); ou=N.new('ShaderNodeOutputMaterial')
 Lk.new(A.outputs[0],m1.inputs[0]); Lk.new(geo.outputs['Pointiness'],cr.inputs[0]); Lk.new(cr.outputs[0],m1.inputs['Scale']); Lk.new(m1.outputs[0],m2.inputs[0]); Lk.new(ao.outputs['AO'],pw.inputs[0]); Lk.new(pw.outputs[0],m2.inputs['Scale']); Lk.new(m2.outputs[0],em.inputs[0]); Lk.new(em.outputs[0],ou.inputs[0])
 hi=[];lo=[];names=list(parts)
 for i,n in enumerate(names):
     v,t,c,lv,lt,tg=parts[n]
-    if which in ('maut','darat','orang','seruduk','kelelawar','tungkai','jubah'): v=v+GESER[n]; lv=lv if lv is None else lv+GESER[n]
-    h=obj(n+'_h',v,t,c); h.data.materials.append(mh); h.data.polygons.foreach_set('use_smooth',[n!='besi']*len(h.data.polygons)); hi.append(h); print(n,'hi',len(t),end=' ')
+    if which in ('maut','darat','orang','seruduk','kelelawar','tungkai','jubah','ferrox'): v=v+GESER[n]; lv=lv if lv is None else lv+GESER[n]
+    h=obj(n+'_h',v,t,c); h.data.materials.append(mh); h.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang')]*len(h.data.polygons)); hi.append(h); print(n,'hi',len(t),end=' ')
     if lv is not None: l=obj(n,lv,lt)
     else:
         l=obj(n,v,t); d=l.modifiers.new('d','DECIMATE'); d.ratio=tg/len(t); d.use_collapse_triangulate=True; bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(l.evaluated_get(bpy.context.evaluated_depsgraph_get())); l.modifiers.clear(); l.data=me
-    l.data.polygons.foreach_set('use_smooth',[n!='besi']*len(l.data.polygons)); a=l.data.attributes.new('part','INT','FACE'); a.data.foreach_set('value',[i]*len(l.data.polygons)); print('lo',len(l.data.polygons)); lo.append(l)
+    l.data.polygons.foreach_set('use_smooth',[n not in ('besi','pilot','tanduk','gelang')]*len(l.data.polygons)); a=l.data.attributes.new('part','INT','FACE'); a.data.foreach_set('value',[i]*len(l.data.polygons)); print('lo',len(l.data.polygons)); lo.append(l)
 def sel(L,act): 
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active=act
 sel(lo,lo[0]); bpy.ops.object.join(); L=lo[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=.006,area_weight=.2,scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
 SZ=int(sys.argv[-2]); img=bpy.data.images.new('b',SZ*2,SZ*2); ml=bpy.data.materials.new('lo'); ml.use_nodes=True; ti=ml.node_tree.nodes.new('ShaderNodeTexImage'); ti.image=img; ml.node_tree.nodes.active=ti; L.data.materials.clear(); L.data.materials.append(ml)
-sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=6; sel(hi+[L],L); ce=.06 if which=='palang' else .012 if which=='gumpal' else .0035 if which=='tangan' else .016 if which=='maut' else .009 if which in ('kelelawar','tungkai') else .024 if which=='jubah' else .013 if which=='seruduk' else .011 if which=='darat' else .009 if which=='orang' else .02
+sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=6; sel(hi+[L],L); ce=.075 if which=='ferrox' else .06 if which=='palang' else .012 if which=='gumpal' else .0035 if which=='tangan' else .016 if which=='maut' else .009 if which in ('kelelawar','tungkai') else .024 if which=='jubah' else .013 if which=='seruduk' else .011 if which=='darat' else .009 if which=='orang' else .02
 bpy.ops.object.bake(type='EMIT',use_selected_to_active=True,cage_extrusion=ce,max_ray_distance=ce*2.4,margin=6,use_clear=True)
 px=np.array(img.pixels[:],'f4').reshape(SZ*2,SZ*2,4)[::-1,:,:3]; px=px.reshape(SZ,2,SZ,2,3).mean((1,3)); 
 if which=='jubah':      # texel yang luput dari sorotan (hitam pekat) diisi warna kain terdekat

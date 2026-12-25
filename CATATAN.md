@@ -36,11 +36,30 @@ Perbarui halaman itu, jangan membuat halaman baru.
 ## Layar depan, latihan, buku, pencapaian (permintaan pemilik, 25 Des 2026)
 - **Alur**: pembuka (ketuk = layar penuh, kunci mendatar, suara) -> layar depan -> main. Layar penuh boleh ditolak peramban (iPhone tidak punya); permainan tetap jalan. Latar layar depan adalah peron sungguhan: `S.mode` tetap `intro`, `S.rumah = 1`. Lampunya berkedip tiap 13 detik dan orang di peron sudah pindah tempat.
 - Huruf "Jebres" hanya untuk judul dan nama; kalimat tetap Jersey 15. Huruf O di logo = lampu lokomotif bermata. Sosok di cahayanya sengaja ragu, orang atau monster.
-- **Buku panduan** (31 isi: makhluk, barang, tanda). Isi terbuka hanya kalau benar-benar ditemui: makhluk terlihat di depan mata, barang diambil atau dibeli, tanda saat kedoknya dibuka. Tambah isi di `BUKU`, gambarnya di `POTRET`, pencatatannya `catatB(id)`. Nama "Gumpal" (monster merah) dan "Perangkak" (monster darat) usulan Claude, belum ditanyakan.
-- **Pencapaian** (27, `CAPAI`, dicatat `capai(id)`). Yang membocorkan cerita bertanda rahasia. `G.st` menghitung kelewatan peron dan tembakan sepanjang satu cerita; simpanan lama tidak punya, jadi tiga pencapaian tamat tertentu butuh mulai dari awal.
+- **Buku panduan** (32 isi: makhluk, barang, tanda). Isi terbuka hanya kalau benar-benar ditemui: makhluk terlihat di depan mata, barang diambil atau dibeli, tanda saat kedoknya dibuka. Tambah isi di `BUKU`, gambarnya di `POTRET`, pencatatannya `catatB(id)`.
+- **Pencapaian** (29, `CAPAI`, dicatat `capai(id)`). Yang membocorkan cerita bertanda rahasia. `G.st` menghitung kelewatan peron dan tembakan sepanjang satu cerita; simpanan lama tidak punya, jadi tiga pencapaian tamat tertentu butuh mulai dari awal.
 - Buku (`ttj-buku`) dan pencapaian (`ttj-capai`) disimpan terpisah, jadi tidak hilang saat mulai dari awal.
 - **Latihan** (`TAHAP`, 18 tahap): permainan sungguhan yang urutannya diatur. Tidak bisa mati, tidak menyimpan, tidak mengisi buku. Ditawarkan sekali saat pertama menekan Mulai.
 - Uji: `uji/depan.py folder [lebar tinggi]`, `uji/buku.js` (pakai `CERITA=1`).
+
+## Nama monster (dari pemilik, 25 Des 2026)
+Di layar selalu pakai nama ini; id di kode tetap yang lama.
+Devouris = `darat` (menggigit), Bashor = `seruduk`, Vitracore = `gumpal` (jendela), Voltex = `asam` (menabrakkan diri, racun), Ruptor = `tukik` (menukik lalu naik), Resonix = `sonar`, Tharvok = `palang` (harus direm). Di catatan ini nama lama masih dipakai untuk menunjuk kodenya.
+
+## Bos: Ferrox (permintaan pemilik, 26 Des 2026)
+Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta dan peron), mekaniknya tidak bergantung senjata api. **Nama "Ferrox" dan wujudnya (daging hangus di bangkai lokomotif, lampu bermata seperti logo) pilihan Claude, belum dikonfirmasi.** Dia bukan makhluk yang tertabrak di pembuka; keraguan itu tetap dibiarkan.
+- `src/bos_main.js` aturan dan suara (angka di `BO_`), `src/bos_gambar.js` rangka (`BOS`), uap dan api (`KABUT`), katup, gerak kedua fase. Model: `python3 sculpt.py 512 ferrox`. `G.bos`: 0 belum, 1 fase 1 lewat, 2 mati.
+- **Fase 1, jalur 7** (`S.bos`, mulai di 30% jalur): matanya mengunci lalu melompat -> rem setelah aba-aba (rem yang sudah ditahan dari tadi tidak dihitung). Lalu meraung -> samakan corong. Pening -> dua lemparan batu bara tepat -> ditabrak. Tiga kali, makin cepat, nada raungnya makin bergeser. Tidak ada senjata sama sekali.
+- **Cutscene `runtuh`**: Jebres utuh, lalu ditimpa bos. Setelah itu Jebres memakai denah runtuh (2), juga di keempat akhir. Pembuka tetap memakai Jebres utuh.
+- **Fase 2, peron** (`S.pr.bos`, kejadian `bos`): cahaya matanya mengikuti lalu mengunci -> menghindar. Tangannya tersangkut di lantai; kalau dekat katup uap yang terisi, buka katupnya -> dia tersungkur -> empat tendangan ke inti. Tiga kali. Setelah inti pertama pecah dia menyembur api: berlindung di balik tembok, tiang, atau puing. Senapan cuma melukai inti yang terbuka; alat kejut memperpanjang waktu.
+- Kalah = ulang fase yang sama, nyawa bos tidak kembali. Setelah mati, ibu (atau penyamarnya) muncul di bangku.
+- Seng kanopi utara Jebres disembunyikan (`mKrB`) supaya bos kelihatan dari peron.
+- Uji: `CERITA=1`, `uji/bos.js`: menang tanpa satu peluru pun, kalah dan ulang di kedua fase.
+
+## Setelan dan menu Coba
+- **Setelan** (layar depan dan jeda): kepekaan geser (`ttj-geser`) dan mouse (`km-peka`), 0,2x sampai 3x.
+- **Menu Coba, hanya di halaman artifact** (permintaan pemilik): tombol untuk bos, tiap cutscene, kejadian stasiun, kejadian di rel, dan monster (`COBA` di `src/tonton.js`). Dibuat dengan `python3 build.py /folder/lain/index.html`; berkas itulah yang diunggah ke artifact. `index.html` di repo (Vercel) tidak punya tombolnya. Simpanan, buku, dan pencapaian tidak tersentuh. Uji: `BERKAS=... python3 uji/coba.py folder [lebar tinggi]`.
+- **Palang perlintasan** di rel sekarang melintang menutup jalan desa (dulu sejajar jalannya), dan pohon tidak lagi tumbuh di jalan itu.
 
 ## Yang sudah jalan
 - **Palang** (monster rel): cuma menyeberang. Kilat + raungan, lalu berjalan. Rem supaya dia lewat; menyerang hanya kalau tertabrak. Dua kilat susulan (118 m dan 62 m) memperlihatkan dia makin dekat. Suara: bass lurus tanpa getaran, tanpa kresek. Raungan boleh keras.
@@ -107,7 +126,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
 4. ~~Tiga kelelawar~~ (selesai).
 5. ~~Health per anggota tubuh~~ (selesai).
 6. **Respect**: menyembuhkan NPC, diskon toko sampai 25%.
-7. **Bossfight**: pemilik masih memikirkannya. Usulan Claude (belum diputuskan): kereta di jalur sebelah yang dikemudikan masinis lain, antara stasiun 7 dan 8. Jangan jadikan makhluk yang tertabrak di pembuka sebagai bos, karena itu menjawab keraguan yang sengaja dibiarkan.
+7. ~~Bossfight~~ (selesai, lihat bagian Ferrox).
 
 ## Cerita (diputuskan pemilik)
 - **Judul: Train To Jebres. Latar: perjalanan ke Jebres, tahun 1900-an**, jadi semua bentuk harus kuno.
@@ -162,6 +181,7 @@ https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi fol
 Tayang di https://train-to-jebres.vercel.app (proyek `train-to-jebres`, akun Vercel zer0braincell-001, terpasang 25 Des 2026). Setiap push ke `main` langsung tayang ke umum. `index.html` sudah jadi, jadi tidak ada proses build di sana (`vercel.json`); `.vercelignore` menahan sumber dan catatan supaya jalan cerita tidak ikut terbuka. Selalu jalankan `build.py` sebelum push, karena yang ditayangkan adalah `index.html` di repo.
 
 ## Belum diperiksa
+- Kesulitan Ferrox oleh orang sungguhan. Baru dimainkan bot: fase 1 sekitar satu menit, fase 2 sekitar 75 detik.
 - **Mayat stasiun 1 masih ada di stasiun 2** (laporan pemilik, 25 Des 2026): tidak berhasil diulang lewat berangkat biasa, dari gerbong, mati lalu bangun, dan muat simpanan. `siapkan` di `peron.js` sekarang menyembunyikan semua badan lama secara tegas, dan pose tidur diganti. Kalau masih muncul, tanya makhluk apa dan di mana.
 - Kesulitan seluruh delapan stasiun oleh orang sungguhan, terutama 60 detik di `wajah` dan bilah Bising dengan analog ponsel.
 - Peron sekarang menggambar sekitar 13% lebih banyak segitiga daripada versi sebelumnya.

@@ -19,7 +19,7 @@ with sync_playwright() as p:
         q=g.locator('#lgo').bounding_box()
         J("(()=>{const e=document.getElementById('lgo');for(let i=0;i<5;i++)e.click()})()")
     g.tap('#lgo'); w(100); print('1 ketuk', J("document.getElementById('ctn').hidden")); w(1200); buka(); w(400); g.screenshot(path=o+'/1.png')
-    for i in range(7):
+    for i in range(8):
         g.tap(f'#ctnL button >> nth={i}'); w(1500); print(J("[S.mode,S.film&&S.film.nama,document.getElementById('flT').textContent]")); 
         if i in(1,2): w(2500); g.screenshot(path=f'{o}/f{i}.png')
         if i==1: 
@@ -30,6 +30,6 @@ with sync_playwright() as p:
         else: g.tap('#flX',force=True); w(300)
         assert J("S.mode")=='intro' and not J("document.getElementById('ctn').hidden")
     print('simpanan utuh',sv==J("localStorage.getItem('ttj-simpan')"),'G utuh',g0==J("JSON.stringify(G)"),'akhir',J("localStorage.getItem('ttj-akhir')"))
-    g.tap('#ctnL button >> nth=7'); L=[]
-    for i in range(7): w(500); L.append(J("S.film&&S.film.nama")); g.tap('#flX',force=True)
+    g.tap('#ctnL button >> nth=8'); L=[]
+    for i in range(8): w(500); L.append(J("S.film&&S.film.nama")); g.tap('#flX',force=True)
     w(500); print(L,J("S.mode")); g.tap('#ctnX'); w(500); g.screenshot(path=o+'/2.png'); g.tap('#mulai'); w(1200); print('lanjut',J("[S.mode,G.leg,G.coin,S.pr.nama]")); g.screenshot(path=o+'/3.png'); b.close()

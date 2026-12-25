@@ -10,21 +10,21 @@ const C_ = {
   panggil: 6, panggilLagi: 34,               // kejadian padam: detik sampai suara mesin memanggil monster, lalu jeda berikutnya
   bising: .75, redam: .16, dengar: 7.5, pelan: 1.9   // kejadian tidur: laju naik dan turunnya bising, jarak dengar, batas laju langkah yang dianggap pelan
 };
-const ACARA0 = ['padam', 'kembar', 'tidur', 'wajah'], ANEH_N = { biasa: 0, padam: 1, kembar: 1, tidur: 1 };
+const ACARA0 = ['padam', 'kembar', 'tidur', 'wajah'], ANEH_N = { bos: 0, biasa: 0, padam: 1, kembar: 1, tidur: 1 };
 const PANGGIL = ['Nang', 'Tole', 'Gus'], POHON = ['sawo', 'mangga', 'jambu'], BAWA_I = { koper: 'satu koper', karung: 'satu karung', kosong: 'tangan kosong' };
 const NAMA_L = ['Karto', 'Wagiyo', 'Sastro', 'Paimin', 'Darmo', 'Atmo', 'Sukir'], NAMA_P = ['Painem', 'Sarinah', 'Tukinem', 'Ngatmi', 'Marsiyah'];
 function ceritaBaru() {
   const a = ['padam', ...kocok(ACARA0.slice(1))];   // stasiun 2 selalu padam: di sanalah penyamar diperkenalkan
   const u = [0, 1, 2]; while (u.length < 7) u.push(sembarang([0, 1, 2].filter((k) => k !== u.at(-1) && !(u.length === 6 && k === 0)))); u.push(0);   // stasiun 8, Jebres: stasiun besar
-  return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], st: { lewat: 0, tembak: 0 }, tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
+  return { acara: a, urutan: u, dinDi: [2, sembarang([5, 6])], st: { lewat: 0, tembak: 0 }, bos: 0, tahu: {}, utang: 0, ambilG: 0, antar: 0, total: 0,
     ibu: { asli: Math.random() < .5, panggil: sembarang(PANGGIL), bawa: sembarang(['koper', 'karung', 'kosong']), pohon: sembarang(POHON), ganjil: sembarang(['panggil', 'bawa', 'pohon']), lupa: Math.random() < .4 ? sembarang(['panggil', 'pohon']) : '' } };
 }
-const acaraDi = (n) => window.ACARA?.[n] ?? (G.ibu ? ['biasa', G.acara[0], 'kosong', G.acara[1], G.acara[2], 'tagih', G.acara[3], 'ibu'][n] : '');
+const acaraDi = (n) => window.ACARA?.[n] ?? (G.ibu ? ['biasa', G.acara[0], 'kosong', G.acara[1], G.acara[2], 'tagih', G.acara[3], (G.bos || 0) < 2 ? 'bos' : 'ibu'][n] : '');
 /* ---------- simpanan: ditulis setiap tiba di stasiun ---------- */
 const KUNCI = 'ttj-simpan', KUNCI2 = 'ttj-akhir'; let simpanRam = null;
-function simpan() { if (!G.ibu || tontonan || latih) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
+function simpan() { if (!G.ibu || tontonan || latih || cobaan) return; simpanRam = JSON.stringify({ v: 1, G }); try { localStorage.setItem(KUNCI, simpanRam); } catch { } }
 function simpanan() { let s = simpanRam; try { s = localStorage.getItem(KUNCI) || s; } catch { } try { const d = JSON.parse(s); return d?.v === 1 && d.G?.ibu && d.G.urutan?.length === 8 && KOTA[d.G.leg] ? d : null; } catch { return null; } }
-function hapusSimpanan() { simpanRam = null; try { localStorage.removeItem(KUNCI); } catch { } }
+function hapusSimpanan() { if (cobaan) return; simpanRam = null; try { localStorage.removeItem(KUNCI); } catch { } }
 function siapMain() { audio(); tutupRumah(); S.akhir = 0; $('baru').hidden = false; S.kalah = ''; S.dead = null; S.pr = null; S.gb = null; $('blk').style.opacity = 0; Object.assign(G, JSON.parse(AWAL)); }
 function muat(d) { siapMain(); Object.assign(G, d.G); G.urutan[7] = 0; urutan = [...G.urutan]; whistle(); mulaiPeron('Stasiun ' + KOTA[G.leg] + '.', 'Kamu kembali ke sini.'); bukaAcara(); }
 const bukaAcara = () => { if (S.pr.acara === 'wajah') film('wajah'); };   // cutscene saat tiba
@@ -67,6 +67,7 @@ function siapAcara() {
   if (a === 'kosong') { P.gratis = 1; surat('buku', () => { G.tahu.bawa = 1; film('buku', () => baca(() => gambarBuku(8), () => baca(halamanTakut, () => say('Itu tulisan tanganku.', 3.5)), 'Balik')); }, 'Baca buku dinas'); }
   if (a === 'tagih') { P.tagih = 1; }
   if (a === 'wajah') { P.mon = []; P.kl = []; P.lagi = 1; P.batas = C_.batas; const [x, z] = WAJAH[j]; P.npc.push({ x, z, ry: 0, duduk: 0, omong: 0, kepala: 0, warna: 7, bawa: 'kosong', masinis: 1, monster: true, wajah: 1, tanda: 'tatap', jawab: ['', '', ''], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: 1.02 }); }
+  if (a === 'bos') { G.bos = 1; siapBos2(G.bosH || 3); }
   if (a === 'ibu') {
     const q = G.ibu, lain = (k, A) => sembarang(A.filter((v) => v !== q[k])), v = { panggil: q.panggil, bawa: q.bawa, pohon: q.pohon }; if (!q.asli) v[q.ganjil] = lain(q.ganjil, { panggil: PANGGIL, bawa: Object.keys(BAWA_I), pohon: POHON }[q.ganjil]); const lupa = q.lupa && (q.asli || q.lupa !== q.ganjil) ? q.lupa : '';
     P.mon = []; P.kl = []; P.lagi = 1; P.tutupToko = 1; P.dering = 1e9; P.loot = P.loot.filter((l) => l.k !== 'koin'); const [x, z, ry] = j ? B0().POS.find((q) => q[3]) : IBU_D;
@@ -75,9 +76,9 @@ function siapAcara() {
   }
 }
 const B0 = () => K.w.PR.STN[S.pr.jenis];
-const SAPA_A = { padam: 'Listriknya padam.', kembar: 'Dua orang itu sama persis.', tidur: 'Ssst. Ada yang tidur.', kosong: 'Tidak ada penjualnya.', tagih: 'Penjualnya menunggumu.', ibu: 'Cuma satu orang di sini.' };
+const SAPA_A = { padam: 'Listriknya padam.', kembar: 'Dua orang itu sama persis.', tidur: 'Ssst. Ada yang tidur.', kosong: 'Tidak ada penjualnya.', tagih: 'Penjualnya menunggumu.', bos: '', ibu: 'Cuma satu orang di sini.' };
 function petunjukAcara() {
-  const P = S.pr, a = P.acara, awal = P.t < 26; if (!a) return '';
+  const P = S.pr, a = P.acara, awal = P.t < 26; if (!a) return ''; if (a === 'bos') return tipBos2();
   if (a === 'biasa' && !P.sudahBaca && P.t > 10) return P.t < 40 || P.aksi?.k === 'lok' ? 'Ada surat untukmu di kantor.' : ''; if (a === 'kosong' && !P.sudahBaca) return awal || P.aksi?.k === 'lok' ? 'Buku dinasmu tertinggal di kantor.' : '';
   if (a === 'padam') return P.angkat && !P.urai && P.npc.some((n) => n.monster && ['tunggu', 'takut'].includes(n.st)) ? 'Buka kedok yang namanya tidak disebut.' : P.gs.on ? P.angkat ? '' : P.gs.t > 3 ? 'Teleponnya berdering.' : '' : !P.angkat && awal ? 'Cari mesin listriknya.' : '';
   if (a === 'tidur' && P.mon[0]?.st === 'tidur' && awal) return pc ? 'Jalan pelan. Tahan Shift.' : 'Jalan pelan. Geser sedikit saja.'; if (a === 'tagih' && P.tagih && (awal || P.aksi?.k === 'lok')) return 'Penjualnya menunggumu.'; if (a === 'ibu') return P.npc[0].st === 'tunggu' ? P.npc[0].ditanya.length ? '' : 'Tanyai dia dulu.' : 'Saatnya pulang.'; return '';
@@ -86,7 +87,7 @@ function petunjukAcara() {
 const bangunkan = () => { const m = S.pr?.mon.find((q) => q.st === 'tidur'); if (!m) return; m.st = 'bangkit'; m.t = 0; S.pr.bising = 0; arah(m.x, m.z, sfx.lenguh, 34); say('Dia bangun!', 2.5); };
 const deringTelp = (x, z) => arah(x, z, () => { for (let i = 0; i < 16; i++) setTimeout(() => sweep('triangle', [[0, i % 2 ? 1480 : 1240], [.05, i % 2 ? 1470 : 1230]], .07, .16, 1, 5200, .002, .02, .3), i * 58); }, 26);
 function langkahAcara(dt) {
-  const P = S.pr, a = P.acara; if (P.urai) { const u = P.urai; if ((u.t -= dt) < 0) { if (u.i >= u.s.length) P.urai = null; else { say(u.s[u.i++], 3.4); u.t = 3; for (let i = 0; i < 9; i++) setTimeout(() => sweep('square', [[0, 210 + (i * 37) % 60], [.05, 180]], .07, .05, 3, 900, .002, .01, .3), i * 95); } } }
+  const P = S.pr, a = P.acara; if (a === 'bos') { langkahBos2(dt); return; } if (P.urai) { const u = P.urai; if ((u.t -= dt) < 0) { if (u.i >= u.s.length) P.urai = null; else { say(u.s[u.i++], 3.4); u.t = 3; for (let i = 0; i < 9; i++) setTimeout(() => sweep('square', [[0, 210 + (i * 37) % 60], [.05, 180]], .07, .05, 3, 900, .002, .01, .3), i * 95); } } }
   if (a === 'padam' && P.gs.on) {
     const g2 = P.gs; g2.t += dt; if ((g2.b -= dt) < 0) { g2.b = .19; arah(g2.x, g2.z, () => { burst(115, .11, .8, 'lowpass', .8); burst(760, .03, .16); }, 34); } if (!P.angkat && g2.t > 3 && (P.drg = (P.drg || 0) - dt) < 0) { P.drg = 2.6; deringTelp(...TELP[P.jenis]); }
     if (g2.t > g2.pang) { g2.pang = g2.t + C_.panggilLagi; if (P.mon.filter(hidupM).length < 2) { const [x, z] = B0().MUNCUL.reduce((p, q) => Math.hypot(q[0] - P.x, q[1] - P.z) > Math.hypot(p[0] - P.x, p[1] - P.z) ? q : p); tambahMon(buatMon(x, z, 'd', 'kejar')); arah(x, z, sfx.raung, 60); say('Suara mesinnya didengar.', 3); } }
@@ -113,7 +114,7 @@ function hasilIbu() { const n = S.pr.npc[0], ikut = S.pr.naik.includes(n); retur
 const AKHIR = { pulang: ['Pulang', 'Kamu berhenti. Ibu pulang.'], jebres: ['Ditunggu', 'Yang di bangku bukan ibu. Ibu menunggu di dalam.'], tertipu: ['Bukan ibu', 'Yang duduk di gerbong bukan ibumu.'], tinggal: ['Tertinggal', 'Itu ibumu. Kamu meninggalkannya lagi.'] };
 function tamat() {
   const h = hasilIbu(); whistle(); film('akhir_' + h, () => {
-    hapusSimpanan(); let A = {}; try { A = JSON.parse(localStorage.getItem(KUNCI2)) || {}; } catch { } A[h] = 1; try { localStorage.setItem(KUNCI2, JSON.stringify(A)); } catch { }
+    hapusSimpanan(); let A = {}; try { A = JSON.parse(localStorage.getItem(KUNCI2)) || {}; } catch { } if (!cobaan) A[h] = 1; try { localStorage.setItem(KUNCI2, JSON.stringify(A)); } catch { }
     S.mode = 'intro'; hush(); $('blk').style.opacity = 1; $('ct').textContent = AKHIR[h][0]; $('cp').textContent = `${AKHIR[h][1]} ${G.antar} dari ${G.total} orang lain sampai.`; $('cs').textContent = `Akhir yang sudah kamu lihat: ${Object.keys(A).length} dari 4.`; S.akhir = 1; tamatCapai(h); $('baru').hidden = true; $('go').textContent = 'Ke layar depan'; $('card').hidden = false; });
 }
 /* tampilan: penghitung waktu, bising, kertas, dan bilah film */
