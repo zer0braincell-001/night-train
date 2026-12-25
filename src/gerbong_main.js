@@ -19,14 +19,15 @@ function buatKarcis(n, no, ke) {
 }
 function isiGerbong(naik) {
   const kursi = kocok(K.w.PR.STN[3].KURSI), ke = KOTA[G.leg % KOTA.length], pilih = []; for (const q of kursi) if (pilih.length < naik.length && !pilih.some((p) => Math.abs(p.z - q.z) < 1.2)) pilih.push(q);
-  naik.forEach((n, i) => { const q = pilih[i]; Object.assign(n, { x: q.x, z: q.z, ry: q.ry, duduk: 1, st: 'tunggu', t: 0, laju: 0, step: 0, omong: 0, hilang: false, rute: null, karung: 0, cap: 0, kursi: q.no, karcis: buatKarcis(n, q.no, ke), asal: null, balik: 0, lama: 0 }); }); S.gb = { npc: naik, mon: [], ke }; S.amuk = null; S.hangus = 0;
+  naik.forEach((n, i) => { const q = pilih[i]; Object.assign(n, { x: q.x, z: q.z, ry: q.ry, duduk: 1, st: 'tunggu', t: 0, laju: 0, step: 0, omong: 0, hilang: false, rute: null, karung: 0, cap: 0, kursi: q.no, karcis: buatKarcis(n, q.no, ke), asal: null, balik: 0, lama: 0 }); });
+  // kejadian kembar: karcis penyamar salinan persis milik kembarannya, jadi hanya nomor kursinya yang tidak cocok dengan tempat duduknya
+  for (const n of naik) if (n.kembar) { const a = n.kembar, ada = naik.includes(a); if (ada && a.karcis.pudar === 'kursi') a.karcis.pudar = ''; n.karcis = { ...(ada ? a.karcis : { ...buatKarcis({ ...a, monster: false }, n.kursi > 8 ? n.kursi - 5 : n.kursi + 5, ke), pudar: '' }) }; } S.gb = { npc: naik, mon: [], ke }; S.amuk = null; S.hangus = 0; S.listrik = true; S.dinSudah = 0; S.din = null;
 }
 /* ---------- masuk dan keluar ---------- */
 const bunyiGB = { pintu: () => { klik(620, .9); burst(300, .3, .5, 'bandpass', .8, .1); setTimeout(() => { burst(150, .16, .9, 'lowpass'); klik(900, .6); }, 260); }, cap: () => { burst(190, .09, 1.1, 'lowpass'); klik(1100, .8); }, angin: () => burst(700, .5, .5, 'bandpass', .5, .3) };
 function keGerbong() {
   if (S.mode !== 'run' || S.dead || !S.gb || S.gelap > .4) return; if (S.stand?.on) { say('Ada yang di rel. Jangan ditinggal.', 3); return; } S.view = 'front'; S.lean = 0; if (K) K.tyaw = K.tpitch = 0;
-  tutup = null; K.w.PR.pakai(3); S.pr = { id: ++prId, jenis: 3, gerbong: true, nama: S.gb.ke, dering: 1e9, t: 0, x: XL, z: -7.05, yaw: Math.PI, pitch: -.08, step: 0, laju: 0, jx: 0, jy: 0, npc: S.gb.npc, mon: S.gb.mon, loot: [], guncang: 0, luka: 0, naik: [], kedip: 1, padam: -1, kl: [], son: [], gen: [], tamu: 0, lagi: 1, senter: .75, sapa: 1 };
-  S.mode = 'peron'; peta(); S.bid = 0; S.gun = { sj: G.sj, bat: G.bat, gn: -1, lw: 0, zm: 0, mag: G.mag, rl: -1, t0: 9, rc: 0, n: S.gun?.n || 0, ambil: 0 }; bicara = -1; $('blk').style.opacity = 1; S.gelap = 1; bunyiGB.pintu(); for (const m of S.pr.mon) if (hidupM(m)) { m.st = 'kejar'; m.t = 0; m.mangsa = null; m.x = XL; if (m.z < -3.6) m.z = -3.6; } sayT = 0; put('');
+  masukRuang(prGerbong(3, S.gb.npc, S.gb.mon, -7.05, Math.PI)); S.bid = 0; S.gun = { sj: G.sj, bat: G.bat, gn: -1, lw: 0, zm: 0, mag: G.mag, rl: -1, t0: 9, rc: 0, n: S.gun?.n || 0, ambil: 0 }; for (const m of S.pr.mon) if (hidupM(m)) { m.st = 'kejar'; m.t = 0; m.mangsa = null; m.x = XL; if (m.z < -3.6) m.z = -3.6; } sayT = 0; put('');
   if (S.amuk && !G.kenalA) { G.kenalA = 1; say('Tendang dia keluar pintu!', 4); } else if (S.amuk) say('Dia di sini.', 2.5);
 }
 function keKabin() {
@@ -39,13 +40,13 @@ function mulaiAmuk() {
   S.selundup = 0; if (!ada) return; S.amuk ??= { t: 0, next: GB_.amukAwal, suara: 0 }; if (di) say('Dia bukan orang!', 3); else { S.shake = calm ? 0 : .5; roarFly(.45); for (let i = 0; i < 4; i++) setTimeout(() => manusia(.5, (Math.random() - .5) * .8, i % 2 ? 'tolong' : 'a', true), 300 + i * 260); say('Ada yang mengamuk di gerbong!', 6); }
 }
 function langkahAmuk(dt) {
-  const B = S.gb; if (!B) return; if (S.selundup && S.dist > S.selAt) mulaiAmuk(); const A = S.amuk; if (!A) return; const di = S.mode === 'peron'; if (!B.mon.some(hidupM) && !B.npc.some((n) => n.st === 'buka')) { S.amuk = null; hitungPax(); if (di) say('Gerbongnya aman.', 3); return; } if (di) return;
+  const B = S.gb; if (!B) return; if (S.selundup && S.dist > S.selAt && S.listrik !== false) mulaiAmuk(); const A = S.amuk; if (!A) return; const di = S.mode === 'peron'; if (!B.mon.some(hidupM) && !B.npc.some((n) => n.st === 'buka')) { S.amuk = null; hitungPax(); if (di) say('Gerbongnya aman.', 3); return; } if (di) return;
   A.t += dt; if ((A.suara -= dt) < 0) { A.suara = pick(3, 5.5); Math.random() < .5 ? roarFly(.22) : manusia(.35, (Math.random() - .5) * .8, 'tolong', true); }
   if (A.t > A.next) { A.next = A.t + GB_.amukLagi; const n = sembarang(B.npc.filter(orangHidup)); if (!n) return; Object.assign(n, { st: 'mati', t: 9, lama: 1, duduk: 0, x: XL, ry: Math.random() < .5 ? 0 : Math.PI }); hitungPax(); manusia(.6, 0, 'a', true); say(S.pax ? 'Satu orang dimakan.' : 'Gerbongnya sunyi.', 4); }
 }
 /* satu orang hilang karena masinisnya sendiri yang celaka (aturan lama) */
 function hilangSatu() { const n = S.gb && sembarang(S.gb.npc.filter(orangHidup)); if (n) n.hilang = true; hitungPax(); }
-function bangunG() { const gl = S.glass, co = S.coal; for (const q of Object.values(G.badan)) { q.l = Math.min(1, q.l); q.g = 0; } G.hp = 60; S.gb.mon.forEach((m) => { m.hilang = true; }); S.gb.npc.forEach((n) => { if (n.monster && n.st !== 'kulit') { n.hilang = n.st === 'buka'; } if (n.st === 'dicengkam' || n.st === 'takut') { n.st = 'tunggu'; if (n.asal) [n.x, n.z, n.ry] = n.asal; n.duduk = 1; } }); S.amuk = null; S.kalah = ''; lanjut(); S.glass = Math.max(1, gl); S.coal = co; S.gelap = 1; say('Dia sudah pergi.', 4); }
+function bangunG() { const gl = S.glass, co = S.coal; for (const q of Object.values(G.badan)) { q.l = Math.min(1, q.l); q.g = 0; } G.hp = 60; S.gb.mon.forEach((m) => { m.hilang = true; }); S.din?.mon.forEach((m) => { m.hilang = true; }); S.gb.npc.forEach((n) => { if (n.monster && n.st !== 'kulit') { n.hilang = n.st === 'buka'; } if (n.st === 'dicengkam' || n.st === 'takut') { n.st = 'tunggu'; if (n.asal) [n.x, n.z, n.ry] = n.asal; n.duduk = 1; } }); S.amuk = null; S.kalah = ''; lanjut(); S.glass = Math.max(1, gl); S.coal = co; S.gelap = 1; say('Dia sudah pergi.', 4); }
 /* ---------- karcis ---------- */
 const kcX = $('krc').getContext('2d');
 function gambarKarcis(k) {
@@ -63,7 +64,7 @@ $('sah').onclick = () => { const n = S.pr?.npc[bicara]; if (!n) return; n.cap = 
 $('palsu').onclick = () => { const n = S.pr?.npc[bicara]; if (!n) return; tutupDialog(); if (n.monster) { n.st = 'buka'; n.t = 0; sfx.sobek(); S.selundup = Math.max(0, S.selundup - 1); S.amuk ??= { t: 0, next: GB_.amukAwal, suara: 3 }; say(G.kenalA ? 'Mundur!' : 'Tendang dia keluar pintu!', 3.5); G.kenalA = 1; } else { n.cap = 1; S.hangus = (S.hangus || 0) + 1; say('Dia manusia. Ongkosnya hangus.', 4); arah(n.x, n.z, () => manusia(.35, 0, 'a')); } };
 $('gbg').onclick = keGerbong;
 function petunjukG() {
-  const P = S.pr, left = S.len - S.dist; if (left < 330 && left > -14 && !S.brake) return left > 185 ? 'Stasiun di depan. Balik ke kabin!' : 'Remnya belum ditarik!'; if (S.fly?.ph === 'on') return 'Kaca kabin digerogoti!'; if (S.F < .25) return 'Api mengecil. Balik ke kabin.'; if (tarung()) return ''; const s = P.npc.filter((n) => n.st === 'tunggu' && !n.cap).length; return s ? (P.t < 9 ? 'Cocokkan karcis dengan orangnya.' : '') : P.npc.some((n) => n.st === 'tunggu') ? 'Semua sudah diperiksa.' : '';
+  const P = S.pr, left = S.len - S.dist; if (left < 330 && left > -14 && !S.brake) return left > 185 ? 'Stasiun di depan. Balik ke kabin!' : 'Remnya belum ditarik!'; if (S.fly?.ph === 'on') return 'Kaca kabin digerogoti!'; if (S.F < .25) return 'Api mengecil. Balik ke kabin.'; if (tarung()) return ''; if (S.listrik === false) return P.jenis === 4 ? P.t < 9 || S.din.putar ? 'Putar engkol dinamonya.' : '' : 'Dinamonya di gerbong belakang.'; if (P.jenis === 4) return 'Balik ke depan.'; const s = P.npc.filter((n) => n.st === 'tunggu' && !n.cap).length; return s ? (P.t < 9 ? 'Cocokkan karcis dengan orangnya.' : '') : P.npc.some((n) => n.st === 'tunggu') ? 'Semua sudah diperiksa.' : '';
 }
 /* ---------- monster memangsa penumpang (peron dan gerbong) ---------- */
 function pilihMangsa(m, d, dt) {

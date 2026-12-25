@@ -9,7 +9,7 @@ const L_ = {
   kaki: [0, .10, .22], isi: [1, 1.25, 1.6], oleng: [0, .45, 1], maks: [0, 15, 30], pulih: 12   // jalan melambat, isi peluru melambat, bidikan goyang, darah penuh berkurang, pulih di jalan berkurang per luka berat
 };
 const BAGIAN = { kepala: ['Kepala', 'Pandangan kabur.'], badan: ['Badan', 'Darah tidak bisa penuh.'], tanganL: ['Tangan kiri', 'Isi peluru lambat.'], tanganR: ['Tangan kanan', 'Bidikan goyang.'], kakiL: ['Kaki kiri', 'Jalan pincang.'], kakiR: ['Kaki kanan', 'Jalan pincang.'] };
-const ALAT = { perban: 'Perban', medkit: 'Medkit', pinset: 'Pinset' };
+const ALAT = { perban: 'Perban', medkit: 'Kotak obat', pinset: 'Pinset' };
 const bdn = (b) => G.badan[b], maksDarah = () => 100 - L_.maks[bdn('badan').l], jmlBerat = () => Object.values(G.badan).filter((q) => q.l === 2).length, adaLuka = () => Object.values(G.badan).some((q) => q.l || q.g), perlu = (b) => { const q = bdn(b); return q.g ? 'pinset' : q.l === 2 ? 'medkit' : q.l === 1 ? 'perban' : ''; };
 const lajuKaki = () => Math.max(.55, 1 - L_.kaki[bdn('kakiL').l] - L_.kaki[bdn('kakiR').l]);
 const undi = (o) => { let r = Math.random() * Object.values(o).reduce((a, b) => a + b, 0); for (const k in o) if ((r -= o[k]) < 0) return k; return Object.keys(o)[0]; };

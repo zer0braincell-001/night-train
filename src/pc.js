@@ -26,12 +26,13 @@ addEventListener('click', (e) => { if (pc && e.detail) { const b = e.target.clos
 function mouseTurun(e) { if (!pc || jedaOn || S.mode !== 'peron') return; if (mauKunci() && !terkunci() && bisaKunci()) { kunci(); return; } if (!mauKunci()) { if (bicara >= 0) tutupDialog(); else if (panelB) tutupBadan(); return; } if (e.button === 2) setrum(); else if (e.button === 0) S.pr.gerbong ? S.pr.aksi ? aksi() : tendang() : tembak(); }
 cv.addEventListener('mousedown', mouseTurun); addEventListener('contextmenu', (e) => { if (pc && S.mode !== 'intro') e.preventDefault(); });
 addEventListener('wheel', (e) => { if (!pc || jedaOn) return; const t = performance.now(); if (S.mode === 'peron' && mauKunci() && t > rodaT) { rodaT = t + 260; ganti(); } if (S.mode === 'run' && S.view === 'spk' && S.spk) { const el = $('freq'); el.value = +el.value + (e.deltaY > 0 ? -2 : 2); el.dispatchEvent(new Event('input')); } }, { passive: true });
-const JALAN = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright' }, pencet = (id) => { const b = $(id); if (!b.hidden && !b.disabled) b.click(); };
+const JALAN = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright', ShiftLeft: 'shift', ShiftRight: 'shift' }, pencet = (id) => { const b = $(id); if (!b.hidden && !b.disabled) b.click(); };
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return; const c = e.code, enter = c === 'Enter' || c === 'NumpadEnter', spasi = c === 'Space', n = /^(Digit|Numpad)[1-5]$/.test(c) ? +c.at(-1) : 0; if ((enter || spasi) && e.target.closest?.('button')?.matches(':focus-visible')) return;
   setPc(true); if (spasi || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return; const esc = c === 'Escape';
   if (jedaOn) { if (esc || enter || c === 'KeyP') lanjutMain(); return; }
   if (!$('card').hidden) { if ((enter || spasi || c === 'KeyE') && !$('go').disabled) $('go').click(); return; }
+  if (S.mode === 'film') { if (spasi || enter || esc || c === 'KeyE') usaiFilm(); return; } if (S.mode === 'baca') { if (spasi || enter || esc || c === 'KeyE') tutupBaca(); return; }
   if (c === 'KeyP') { jeda(true); return; }
   if (S.mode === 'shop') { if (n && n < 4) picks[n - 1].click(); if (c === 'KeyE' || enter || spasi) pencet('buy'); if (c === 'KeyR') pencet('roll'); if (esc || c === 'KeyQ') pencet('dep'); return; }
   if (S.mode === 'peron') {
@@ -49,6 +50,6 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => { if (JALAN[e.code]) tuts[JALAN[e.code]] = 0; if (e.code === 'Space' && !e.target.closest?.('button')?.matches(':focus-visible')) e.preventDefault(); }, true); addEventListener('blur', () => tuts0());
 function lanjutMain() { jeda(false); kunciMinta = 0; kunci(); } $('jdL').onclick = lanjutMain; $('go').addEventListener('click', () => { kunciMinta = 0; kunci(); });
 $('peka').value = Math.round(peka * 50); $('peka').oninput = (e) => { peka = Math.max(.2, e.target.value / 50); try { localStorage.setItem('km-peka', peka); } catch { } };
-for (const [id, k] of Object.entries({ brake: 'Spasi', spk: 'F', gbg: 'E', coal: 'Spasi', aksi: 'E', tdg: 'F', str: 'Q', gnt: 'X', isi: 'R', hK: 'H', buy: 'E', roll: 'R', dep: 'Esc', back: 'S' })) $(id).dataset.tuts = k; document.querySelectorAll('#dlg .tny').forEach((b, i) => { b.dataset.tuts = i + 1; }); $('naik').dataset.tuts = 4; $('kedok').dataset.tuts = 5; $('sah').dataset.tuts = 1; $('palsu').dataset.tuts = 2; picks.forEach((b, i) => { b.dataset.tuts = i + 1; }); document.querySelectorAll('.obt').forEach((b, i) => { b.dataset.tuts = i + 1; });
+for (const [id, k] of Object.entries({ brake: 'Spasi', krtX: 'E', flX: 'E', spk: 'F', gbg: 'E', coal: 'Spasi', aksi: 'E', tdg: 'F', str: 'Q', gnt: 'X', isi: 'R', hK: 'H', buy: 'E', roll: 'R', dep: 'Esc', back: 'S' })) $(id).dataset.tuts = k; document.querySelectorAll('#dlg .tny').forEach((b, i) => { b.dataset.tuts = i + 1; }); $('naik').dataset.tuts = 4; $('kedok').dataset.tuts = 5; $('sah').dataset.tuts = 1; $('palsu').dataset.tuts = 2; picks.forEach((b, i) => { b.dataset.tuts = i + 1; }); document.querySelectorAll('.obt').forEach((b, i) => { b.dataset.tuts = i + 1; });
 { const v = matchMedia('(hover:hover) and (pointer:fine)').matches; pc = !v; setPc(v); }
 window.pcUji = { terkunci, bisaKunci, mauKunci, gagal: () => { kunciGagal = 9; }, get pc() { return pc; } };
