@@ -147,7 +147,7 @@ https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi fol
 
 ## Vercel
 
-Pemilik ingin menghosting di Vercel. `index.html` sudah jadi, jadi tidak ada proses build di sana (`vercel.json`); `.vercelignore` menahan sumber dan catatan supaya jalan cerita tidak ikut terbuka. Selalu jalankan `build.py` sebelum push, karena yang ditayangkan adalah `index.html` di repo.
+Tayang di https://train-to-jebres.vercel.app (proyek `train-to-jebres`, akun Vercel zer0braincell-001, terpasang 25 Des 2026). Setiap push ke `main` langsung tayang ke umum. `index.html` sudah jadi, jadi tidak ada proses build di sana (`vercel.json`); `.vercelignore` menahan sumber dan catatan supaya jalan cerita tidak ikut terbuka. Selalu jalankan `build.py` sebelum push, karena yang ditayangkan adalah `index.html` di repo.
 
 ## Belum diperiksa
 - **Mayat stasiun 1 masih ada di stasiun 2** (laporan pemilik, 25 Des 2026): tidak berhasil diulang lewat berangkat biasa, dari gerbong, mati lalu bangun, dan muat simpanan. `siapkan` di `peron.js` sekarang menyembunyikan semua badan lama secara tegas, dan pose tidur diganti. Kalau masih muncul, tanya makhluk apa dan di mana.
