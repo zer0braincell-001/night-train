@@ -12,6 +12,8 @@ const jalanF = (n, tx, tz, v, dt) => { const dx = tx - n.x, dz = tz - n.z, d = M
 const KJ = -11.4;   // pintu lokomotif
 const jebres = (npc, teks, o = {}) => ({ d: o.d || 7, di: 'peron', a: lihat(4.4, 1.65, -2.9, 2.0, 1.25, 2.6), b: lihat(4.0, 1.5, -2.0, 2.0, 1.25, 2.4), teks, mulai() { panggung(0, 'Djebres', npc(), { fajar: 1 }); }, tiap: o.tiap });
 const kabinF = () => { S.pr = null; Object.assign(S, { len: 1000, dist: 900, v: 11.5, F: .7, P: 8, glass: 100, stand: null, fly: null, tr: null, trAt: 1e9, ev: [], turn: 0, lean: 0, flash: 0, shake: 0, lamp: 1, dead: null, sh: -1, brake: false, listrik: true, depan: { jenis: 1, nama: 'Kalipucang', id: 8 } }); K.yaw = K.tyaw = -.05; K.pitch = K.tpitch = 0; };
+/* melaju melewati peron, dilihat dari sisi kereta: kamera bergerak rata dari z0 ke z1, semua orang menoleh mengikutinya */
+const lewatF = (jenis, nama, d, z0, z1, teks, npc) => ({ d, di: 'peron', rata: 1, cepat: .16, a: [-.25, 1.62, z0, -Math.PI / 2 + .42, -.05], b: [-.25, 1.62, z1, -Math.PI / 2 - .30, -.05], teks, mulai() { panggung(jenis, nama, npc().map((n) => ({ ...n, ry: -Math.PI / 2, tanda: 'tatap' })), { sepur: 300, senter: 2.4, z: z0, x: -.25 }); if (jenis === 1) whistle(); }, tiap(dt, t) { S.pr.z = z0 + (z1 - z0) * t / d; S.pr.x = -.25; S.pr.sorot = S.pr.npc.reduce((p, q) => Math.abs(q.z + 1.2 - S.pr.z) < Math.abs(p.z + 1.2 - S.pr.z) ? q : p); for (const n of S.pr.npc) n.ry = putar(n.ry, -Math.PI / 2 + Math.max(-.7, Math.min(.7, -(S.pr.z - n.z) * .16)), dt * 2); derap(S.film, dt * 1.2); } });
 const FILM = {
   pembuka: [
     // kemarin: menabrak sesuatu di rel, orang atau monster (pemilik: dibuat ragu). Lampu sorot rusak, sosoknya hanya terlihat dalam dua kedipan
@@ -22,7 +24,9 @@ const FILM = {
         if (f.kena && (f.jt = (f.jt || .7) - dt) < 0) { f.jt = .62; sweep('sine', [[0, 74], [.05, 48], [.16, 34]], .2, .9, 1.6, 170, .008, .03, 0); } } },
     { d: 5.8, di: 'peron', a: lihat(4.5, 1.75, 8.2, 1.0, 1.35, -3), b: lihat(4.2, 1.6, 6.6, .9, 1.35, -3), teks: [[.4, 'Kamu ketakutan.'], [2.2, 'Kamu tidak berani berhenti.']], mulai() { panggung(0, 'Kedungrejo', [orangF({ x: 2.5, z: 3.4, ry: -1.5, kepala: 0, warna: 1, bawa: 'karung' }), orangF({ x: 2.7, z: .9, ry: -1.4, kepala: 1, warna: 2 }), orangF({ x: 2.6, z: -2.0, ry: -1.6, kepala: 2, warna: 4, bawa: 'koper' })], { sepur: 70, senter: .25 }); whistle(); },
       tiap(dt, t) { const P = S.pr; P.sepur = 70 - t * 23; derap(S.film, dt, 1.2); if (t > 1.6) P.npc.forEach((n, i) => { if (t < 2.6 + i * .2) jalanF(n, 1.35, n.z - .1, 1.1, dt); else { n.laju = 0; n.ry = putar(n.ry, Math.PI + .35, dt * 2.5); } }); } },
-    { d: 5.2, di: 'kabin', teks: [[.4, 'Delapan stasiun kamu lewati.'], [2.8, 'Di tiap peron ada yang menunggu.']], mulai() { kabinF(); S.film.darah = 1; S.glass = 62; S.lamp = .7; }, tiap(dt, t) { S.dist += 21 * dt; S.t += dt; K.tyaw = -.05 - Math.max(0, t - 2) * .16; derap(S.film, dt); } },
+    lewatF(0, 'Wanasari', 2.5, 9, -11, [[.2, 'Delapan stasiun kamu lewati.']], () => [orangF({ x: 1.7, z: 5.2, kepala: 0, warna: 1, lambai: 1 }), orangF({ x: 1.35, z: 1.2, kepala: 2, warna: 3, bawa: 'karung' }), orangF({ x: 1.6, z: -4.6, kepala: 1, warna: 2, bawa: 'koper' })]),
+    lewatF(2, 'Karangjati', 2.3, 7, -11, [[0, 'Di tiap peron ada yang menunggu.']], () => [orangF({ x: 1.4, z: 3.0, kepala: 1, warna: 5, lambai: 1 }), orangF({ x: 1.7, z: -1.6, kepala: 0, warna: 6, bawa: 'koper' }), orangF({ x: 1.35, z: -5.8, kepala: 2, warna: 0, lambai: 1 })]),
+    lewatF(1, 'Kalipucang', 4.4, 6.5, -7.5, [[.7, 'Yang terakhir melambai kepadamu.']], () => [ibuF(1.7, -1.2, 0, { lambai: 1 })]),
     { d: 5.2, di: 'peron', a: lihat(3.3, 1.15, -7.6, 1.2, 1.35, -10.6), b: lihat(2.7, 1.45, -8.5, 1.2, 1.55, -10.6), teks: [[.4, 'Malam ini kamu kembali.'], [2.7, 'Kali ini, berhenti.']], mulai() { panggung(0, 'Kedungrejo', [masinisF(1.2, -10.6, -1.5)], { senter: .5 }); }, tiap(dt, t) { const n = S.pr.npc[0]; if (t > .8) n.ry = putar(n.ry, .75, dt * 1.6); } },
     { d: 3.6, di: 'peron', judul: 1, a: lihat(2.6, 1.3, -20.6, -1.2, 2.7, -11), b: lihat(2.2, 1.2, -19.4, -1.2, 2.8, -11), teks: [[.6, 'Sampai di Jebres sebelum pagi.']], mulai() { panggung(0, 'Kedungrejo', [], { senter: .2 }); burst(420, 1.4, .3, 'lowpass', .7, .8); } }
   ],
@@ -58,8 +62,8 @@ function potongan() {
   const f = S.film, p = f.p = f.L[++f.i]; if (!p) { usaiFilm(); return; } f.t = 0; f.di = p.di; f.kertas = 0; f.kt = ''; $('flT').textContent = ''; p.mulai?.(); $('flJ').hidden = !p.judul; if (p.di === 'peron') { S.bid = 0; S.pr.kam = [...p.a]; }
 }
 function langkahFilm(dt) {
-  const f = S.film, p = f.p; f.t += dt; const t = f.t, u = halus(t / p.d); p.tiap?.(dt, t); if (S.pr && p.di === 'peron') { S.pr.t += dt; S.pr.kam = p.a.map((v, i) => v + (p.b[i] - v) * u); for (const n of S.pr.npc) n.t += dt; } f.kertas = p.kertas && t > .5;
-  const k = p.teks.filter(([q]) => t >= q).at(-1)?.[1] || ''; if (k !== f.kt) { f.kt = k; $('flT').textContent = k; } $('blk').style.opacity = p.kertas ? 0 : Math.max(0, 1 - t / .6, (t - p.d + .4) / .4, f.hitam || 0); if (t >= p.d) potongan();
+  const f = S.film, p = f.p; f.t += dt; const t = f.t, u = p.rata ? Math.min(1, t / p.d) : halus(t / p.d), cp = p.cepat || .6; p.tiap?.(dt, t); if (S.pr && p.di === 'peron') { S.pr.t += dt; S.pr.kam = p.a.map((v, i) => v + (p.b[i] - v) * u); for (const n of S.pr.npc) n.t += dt; } f.kertas = p.kertas && t > .5;
+  const k = p.teks.filter(([q]) => t >= q).at(-1)?.[1] || ''; if (k !== f.kt) { f.kt = k; $('flT').textContent = k; } $('blk').style.opacity = p.kertas ? 0 : Math.max(0, 1 - t / cp, (t - p.d + cp * .66) / (cp * .66), f.hitam || 0); if (t >= p.d) potongan();
 }
 function usaiFilm() {
   const f = S.film; S.film = null; S.stand = null; S.shake = 0; hush(); if (f.asal?.pr) { const P = S.pr = f.asal.pr; K.w.PR.pakai(P.jenis); P.id = ++prId; P.kam = null; JSON.parse(f.asal.npc).forEach((q, i) => { const n = P.npc[i]; if (n) [n.x, n.z, n.ry, n.laju, n.tanda] = q; }); S.mode = 'peron'; S.bid = 0; if (f.nama !== 'buku') { S.gelap = 1; $('blk').style.opacity = 1; } if (P.t < 3) { P.t = 0; sayT = 6; } } f.selesai?.();
