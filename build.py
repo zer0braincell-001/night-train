@@ -1,0 +1,12 @@
+"""Gabungkan src/ + model/ menjadi satu berkas index.html. Jalankan dari folder ini: python3 build.py"""
+import json, base64, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+JPG = ('kabin', 'kereta', 'senapan', 'senjata', 'barang')
+def gambar(n):
+    e = 'jpg' if n in JPG else 'png'
+    return f"data:image/{'jpeg' if e == 'jpg' else 'png'};base64," + base64.b64encode(open(f'model/{n}.{e}', 'rb').read()).decode()
+s = open('src/scene.js').read().replace('/*RANGKA*/', open('src/rangka.js').read()).replace('/*PERON*/', open('src/stasiun.js').read().replace('/*HALTE*/', open('src/halte.js').read()).replace('/*RUNTUH*/', open('src/runtuh.js').read() + open('src/gerbong.js').read()) + open('src/kelelawar.js').read() + open('src/peron.js').read()).replace('/*GERBONG_GAMBAR*/', open('src/gerbong_gambar.js').read()).replace('/*SENJATA*/', open('src/senjata.js').read())
+for a in ('export const', 'export async function', 'export function', 'export class'): s = s.replace(a, a[7:])
+M = {n: {'parts': json.load(open(f'model/{n}.json')), 'png': gambar(n)} for n in ('palang', 'gumpal', 'toko', 'kabin', 'tangan', 'kereta', 'senapan', 'senjata', 'maut', 'darat', 'seruduk', 'orang', 'barang', 'kelelawar', 'tungkai', 'jubah')}
+h = open('src/page.html').read().replace('/*IKON*/', open('src/ikon.css').read()).replace('/*SCENE*/', s).replace('/*PERON_MAIN*/', open('src/luka.js').read() + open('src/kelelawar_main.js').read() + open('src/senjata_main.js').read() + open('src/gerbong_main.js').read() + open('src/peron_main.js').read() + open('src/pc.js').read()).replace('/*MODELS*/{}', json.dumps(M))
+open('index.html', 'w').write(h); print('index.html', len(h), 'byte')

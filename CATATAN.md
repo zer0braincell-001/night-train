@@ -1,0 +1,117 @@
+# Kereta malam (proyek "Jalur Kemarin"): catatan serah terima
+
+Game horor masinis, gaya PS1, landscape, satu halaman HTML dengan three.js r170.
+Halaman yang sedang dipakai: https://claude.ai/artifact/3YLhb963sWsZu133nGHsdB
+Perbarui halaman itu, jangan membuat halaman baru.
+
+## Cara kerja berkas
+- `src/scene.js`: dunia 3D, model, tangan, kereta lain, kios, pasca-proses.
+- `src/stasiun.js` (alat bangun + stasiun besar), `src/halte.js`, `src/runtuh.js`: tiga stasiun. `src/rangka.js`, `src/peron.js`, `src/peron_main.js`: rangka badan, gambar peron, aturan peron. `src/luka.js`: luka per anggota badan, panel badan, mengobati. `src/gerbong.js` bangunan dalam gerbong, `src/gerbong_gambar.js` yang bergerak di sana, `src/gerbong_main.js` aturan gerbong dan monster memangsa penumpang. `src/kelelawar.js` gambar kelelawar, `src/kelelawar_main.js` aturan kelelawar dan tendangan. Urutan muat ada di build.py.
+- `src/page.html`: UI, simulasi kereta, suara. Angka yang boleh disetel ada di objek `T` dan `ITEMS`.
+- `model/`: hasil Blender (geometri JSON + tekstur). `blender/`: skrip pembuatnya.
+- `python3 build.py` menggabungkan semuanya jadi `index.html`, yang diterbitkan.
+- Model dibuat ulang dengan `pip install bpy scikit-image`, lalu dari folder `blender/`:
+  `python3 sculpt.py 256 palang` (juga `256 gumpal`, `384 toko`, `512 tangan`, `512 maut`, `512 darat`, `512 seruduk`, `512 orang`, `384 kelelawar`, `256 tungkai`), `python3 kabin.py`, `python3 kereta.py`, `python3 senapan.py`, `python3 senjata.py` (butuh senapan.py di folder yang sama), `python3 barang.py`. Salin hasilnya ke `model/`.
+- `uji/uji.py`: uji cepat tanpa layar.
+
+## Aturan yang sudah diputuskan
+- Selalu landscape. Ponsel tegak: layar diputar 90 derajat otomatis.
+- Tanpa aset unduhan. Semua geometri, tekstur, dan suara dari kode atau skrip Blender.
+- Tidak ada malam yang diulang. Ide hantu rekaman sudah ditinggalkan.
+- UI bergaya PS1: font Jersey 15, bingkai timbul, pola bintik. Bilah atas hanya uang (logo koin emas), batu bara, kaca (di peron: darah). Jarak ada di dasbor, status speaker di alatnya.
+- Tombol Tembak dan Tendang punya logo piksel di atas tulisannya (`src/ikon.css`, dibuat `blender/ikon.py` dari model senapan dan tungkai sendiri; jalankan ulang dengan `THREE_LOKAL=/folder/three python3 ikon.py`, lalu build). Saat tombol mati, logonya ikut abu-abu. Jangan kembali ke teks saja.
+- Tombol Suara diganti tombol jeda (kanan atas, `jeda()` di page.html). Suara dinyalakan atau dimatikan di layar jeda. Keluar dari halaman saat bermain juga menjeda.
+- Peluru dan baterai ditampilkan sebagai angka saja.
+- Rem dan speaker dipencet langsung di kabin, dengan bingkai penanda.
+- Senapan hanya untuk monster di peron. Di gerbong hanya alat kejut dan tendangan (keputusan Claude, belum ditanyakan). Lawan monster rel adalah rem, lawan monster kaca adalah speaker.
+- Batu bara di belakang, minigame jarum di busur merah.
+- Ukuran tangan sudah disetujui dan jadi patokan semua alat.
+- Tulisan harus kecil, pendek, dan seimbang: pesan 21px paling panjang satu kalimat, tombol 18 sampai 23px. Jangan menambah kalimat penjelasan di layar.
+- Permukaan yang ditempel di permukaan lain (kaca, papan, gambar, plat) harus sejajar dengan alasnya dan memakai `tempel(bahan)`; kalau tidak, berkedip saat kamera bergerak. Cek dengan `uji/kedip.js` (piksel merah muda = berkedip; garis tepi tipis itu wajar, bidang penuh berarti rusak).
+- Bentuk jangan kotak-kotak: pakai lengkung, sudut tumpul, dan bayangan halus. Gerak jangan kaku.
+
+## Yang sudah jalan
+- **Palang** (monster rel): cuma menyeberang. Kilat + raungan, lalu berjalan. Rem supaya dia lewat; menyerang hanya kalau tertabrak. Dua kilat susulan (118 m dan 62 m) memperlihatkan dia makin dekat. Suara: bass lurus tanpa getaran, tanpa kresek. Raungan boleh keras.
+- **Jumpscare Palang** (fungsi `jumpscare` di scene.js, `maut` di page.html), 2,45 detik: hantaman di kaca, lampu mati dan hening, wajahnya turun pelan, lalu menyambar pada detik 1,0. Tenggorokan bergigi dan tangan penumpang yang tertelan menutup seluruh layar, lalu pemain ditelan. Semua menempel ke kamera; kabin disembunyikan sejak detik 1,055. Suaranya memakai aturan nada lurus yang sama. Mode "kurangi gerakan" memperkecil guncangan.
+- **Tiga stasiun** (permintaan pemilik). Pemberhentian pertama selalu besar, lalu halte, lalu terbengkalai; setelah itu acak, tidak pernah sama dua kali berturut-turut (`jenisDi` di peron_main.js). Stasiun berikutnya sudah terlihat dari kabin (`S.depan`).
+  - **0 besar**: gaya Hindia Belanda, banyak ruangan (sinyal, kantor, aula dengan loket, kios, gudang). Takutnya: siapa yang manusia.
+  - **1 halte**: satu ruang tunggu, satu lampu emper yang sekarat, gerobak penjual berlentera. Selebihnya alang-alang setinggi dada yang bergoyang; barang dan monster ada di sana. Bunyi gesekan rumput memberi tahu arah monster (`semak`). Ada orang-orangan sawah. Telepon di ruang tunggu berdering sekali.
+  - **2 terbengkalai**: atap ambruk, dinding bolong, beringin di aula, api drum di lapak penjual. Selalu ada satu monster sejak awal. Puing memotong jalan. Bangunan menggeretak.
+  - Menambah stasiun: salin `halte.js`, isi datanya (`TEMPAT`, `POS`, `MUNCUL`, `toko`, `jauh`, dan lainnya, dijelaskan di awal stasiun.js), daftarkan di build.py, dan masukkan nomornya ke `jenisDi`. Semua benda memakai satu daftar tabrakan `KOT` per stasiun; pencarian jalan membacanya sendiri.
+  - Untuk uji: `window.PAKSA = [1,1,1]` memaksa jenis stasiun.
+- **Barang kecil** (`blender/barang.py`, model `barang`, 21 benda): telepon putar, lampu meja, mesin tik, telegraf, jam gantung, genta, lemari, stoples, botol, radio, pigura, buku, alat tulis, lentera, timbangan, ember, koper, cangkir, tuas sinyal, kendi. Dipasang dengan `brs(nama, x, y, z, putar, skala)`. Gambar di pigura adalah bidang terpisah di depan alasnya (`lukis2`); jangan sejajarkan dua bidang, nanti berkedip.
+- **Rangka lentur** (`src/rangka.js`): kulit utuh dengan bobot otomatis, IK untuk kaki, telapak menapak sesuai laju. `gerakM` monster, `gerakO` penumpang. Semua target pose dilunakkan dengan fungsi `L`. Gerak baru cukup menambah target sudut.
+- **Peron** (`src/peron.js` gambarnya, `src/peron_main.js` aturannya, angka di objek `P_`): kereta berhenti, pemain turun dan jalan bebas. Alurnya: cari barang, periksa penumpang, belanja di kios, naik lokomotif.
+  - **Kontrol**: analog kiri DIAM di tempat (permintaan pemilik; `pusatStik`), sentuhan di luar sekitarnya menengok. Setrum tepat di atas analog (permintaan pemilik, supaya jempol kanan tetap membidik). Kanan bawah: Tembak, Tendang, dan tombol isi berbentuk panah memutar berisi angka peluru (di laras/cadangan). Kanan atas: ganti senapan, lalu jeda. Satu tombol aksi berganti sesuai yang di depan pemain. Komputer: lihat **Keyboard dan mouse**.
+  - **Barang**: batu bara, koin, peluru, perban, medkit, pinset, lakban. Hanya 2 sampai 3 per stasiun (keputusan pemilik: jangan banyak): satu karung batu bara isi 3, satu kotak koin, dan kadang satu lagi. Kalau peluru tinggal di bawah 4, yang ketiga pasti peluru. Batu bara tidak lagi gratis saat tiba.
+  - **Penumpang: 3 orang** (keputusan pemilik, tadinya 5), sebagian duduk. Tiga pertanyaan, lalu Naik atau Kedok. **Peron memberi curiga, karcis memberi bukti** (permintaan pemilik; angka di `TIPU`). Penyamar ceroboh menjawab satu hal yang jelas salah dan punya gerak yang salah: tatapan terus mengikuti, leher miring, badan tersentak, tidak bernapas, atau kaki terbalik. Penyamar licik (45% di pemberhentian kedua, naik sampai 65%) semua jawabannya wajar dan hanya 35% punya gerak yang salah. Orang asli 24% per jawaban mengucapkan sesuatu yang mencurigakan (`KECOH`, juga dipakai penyamar), dan 22% menatap atau tersentak karena gugup. Leher, napas, dan kaki terbalik tetap hanya milik penyamar. Pemberhentian pertama masih mudah. Menuduh orang asli membuatnya kabur. Penyamar yang lolos mengamuk di gerbong saat kereta jalan (lihat **Gerbong**).
+  - **Monster darat**: kurus, lengan dan kaki panjang, bercakar, rusuk menonjol, mulut penuh gigi tajam (referensi pemilik: Demons di Sons of the Forest; desainnya sendiri, jangan meniru persis). Berjalan bungkuk saat mengintai, berlari merangkak saat mengejar, membentangkan lengan sebelum menerkam. Punya pencarian jalan. Muncul dari kedok yang dibuka (meninggalkan jas kempis dan kulit wajah) atau berkeliaran.
+  - Monster yang terjepit benda lebih dari 2,5 detik dipindah ke petak bebas terdekat (`bebaskan`), supaya lokomotif tidak terkunci selamanya.
+  - **Penyeruduk** (`seruduk`, angka di `Z_`, langkahnya `langkahS_`, geraknya `gerakS`): permintaan pemilik, menggantikan monster lama tanpa lengan. Dua kaki tebal, lengan tinggal puntung, dahinya gumpalan tengkorak korban. Buta: sadar dari langkah kaki (10 m), kalau pemain diam hanya 3 m. Mengais tanah dua kali, mengunci arah di akhir ancang-ancang, lalu melesat lurus 9,6 m/s. Kena pemain: terpental, rebah, dan dia terus lewat. Kena tembok, tiang, peti, atau kereta: pusing 3 detik. Dahinya hampir kebal (peluru x0,38); saat pusing peluru x1,6. Setelah tiga seruduk tanpa menabrak apa pun dia kehabisan napas 2,2 detik, jadi di tempat terbuka tetap ada celah. Saat tergelincir dahinya tidak kebal. Muncul sejak stasiun pertama (pemilik sempat tidak menemukannya), di halte selalu, di tempat lain 45%. Kedok yang dibuka tetap jadi monster darat.
+  - **Peron kelewatan**: permainan tetap lanjut dan bayaran mengecil, bukan nol. Lewat 14 meter dari peron, rem menarik sendiri dan tidak bisa dilepas sampai berhenti (dulu bisa dilepas, lalu kereta jalan terus tanpa stasiun). Bayaran = penuh dikali (1 - lebih / `T.jauh` 240 m), paling kecil `T.sisa` 30%. Tanpa mengerem sama sekali kereta berhenti sekitar 180 m lewat: 22 koin, dibanding 71 kalau pas. Kabar bayaran tampil di ketiga stasiun; kalimat suasana halte dan stasiun terbengkalai (`SAPA`) menyusul sesudahnya.
+  - **Tendang** (`tendang`, angka di `D_`): permintaan pemilik supaya tidak tak berdaya saat peluru habis. Tombol sendiri, selalu bisa (tombol F atau Q di komputer). Luka 2,1, mendorong dan membuat monster darat goyah; ditendang berulang dia makin cepat pulih. Bisa mengalahkan monster tanpa peluru, tapi darah terkuras. Dahi penyeruduk kebal tendangan. Kakinya model `tungkai`, geraknya `kakiTendang` di peron.js.
+  - **Tiga kelelawar** (keputusan pemilik: tiga ini saja; angka di `KL_`). Tidur tergantung di `GANTUNG` tiap stasiun, bangun kalau pemain dekat atau ada tembakan. Tidak mengunci lokomotif. Selagi monster darat mengejar, mereka jauh lebih jarang menyerang.
+    - **Sonar**: mulut corong bergigi, meniup gelombang lambat yang melebar. Kena: darah 5, pusing 3 detik. Empat tiupan lalu pulang tidur.
+    - **Asam**: kantung penuh bisul, mendekat lalu meledak jadi genangan darah asam 9 detik (4 darah per detik, melukai kaki, juga melukai monster). Ditembak pun meledak. Ditendang: terpental dulu baru meledak.
+    - **Tukik**: paruh tulang, membidik 0,8 detik lalu menukik lurus. Meleset = terkapar di lantai 1,9 detik, enak ditendang.
+    - Jadwal: stasiun 2 tukik, stasiun 3 asam dan sonar, setelahnya acak 1 sampai 3.
+  - **Luka per anggota badan** (`src/luka.js`, angka di `L_`): bar darah tetap satu (dibuka dengan memencetnya). Enam bagian, masing-masing sehat, ringan, atau berat, dan bisa ada gigi menancap (35% saat digigit).
+    - Tangan yang luka juga mempersempit busur merah saat melempar batu bara, 15% per tingkat luka (disetujui pemilik).
+    - Perban untuk ringan, medkit untuk berat, pinset untuk gigi (3 kali pakai, harus dicabut dulu sebelum dibalut).
+    - Akibat: tangan kiri isi peluru lambat, tangan kanan bidikan goyang, kaki pincang, kepala pandangan kabur, badan darah tidak bisa penuh. Luka berat mengalirkan darah pelan sampai batas 15 (tidak membunuh sendiri).
+    - Mengobati makan 1,7 sampai 3,4 detik, permainan tidak berhenti, dan batal kalau kena serang. Ada animasi tangannya (`mengobati` di peron.js). Darah dan balutan tetap terlihat di lengan saat memegang senapan.
+    - Perban, medkit, dan pinset ada di toko (kios cenderung menjual yang sedang dibutuhkan) dan kadang ditemukan. Mulai dengan 1 perban. Luka terbawa ke stasiun berikutnya.
+  - **Darah pemain**: menggantikan bar kaca selama di peron. Gigitan 18, seruduk 20. Pulih 35 tiap perjalanan, berkurang 12 per luka berat. Di bawah sekitar 60: warna memudar, darah meleleh di tepi layar, detak jantung (shader `luka` di scene.js). Kalah: 1 orang hilang, barang utuh, luka berat turun jadi ringan.
+- **Shotgun dua laras**: HANYA di peron, dilarang dipakai di kereta (keputusan pemilik). Dimiliki sejak awal, peluru dari toko (isi 4) atau ditemukan. Sembilan butir dihitung satu per satu, kuat di bawah 4 m, lemah dari jauh. Bisa mengenai orang asli.
+- **Tiga senjata peron** (aturan `src/senjata_main.js`, angka di `SJ_`; gambar `src/senjata.js`; model `blender/senjata.py`, memakai alat dan bahan dari senapan.py). Ketiganya dimiliki sejak awal, pelurunya terpisah. Senapan yang dipegang disimpan di `G.sj`: `sg` atau `rf`.
+  - **Senapan panjang** (`rf`): satu peluru, isi 1,25 detik dengan kokang tangan kanan. Luka 9 sama rata di jarak berapa pun, menembus 80% dahi penyeruduk. Diam sebentar: pandangan menyempit (62 jadi 44 derajat); batal kalau berjalan atau ada monster di bawah 3,5 m. Mulai 1+3 butir, toko isi 4.
+  - **Alat kejut** (`ts`): TIDAK perlu dipilih dulu (permintaan pemilik). Satu tombol, dicabut tangan kiri (`setrum` lalu `lepasSetrum` pada detik 0,18), senapan tetap di tangan kanan dan boleh menembak lagi setelah 0,6 detik. Bisa di tengah mengisi peluru; isinya batal tanpa kehilangan peluru. Tombolnya diberi bingkai kalau ada monster yang bisa kena (`P.bisaS`). Lumpuh 5 detik, kena pakai 2 baterai, luput pakai 1, isi 6. Jangkauan 6,5 m. Sisa 1 baterai: lumpuh setengahnya. Hampir tanpa luka; yang lumpuh menerima luka x1,25 dan dahinya tidak kebal. Keadaan `lumpuh` tidak dihitung bertarung, jadi pemain bisa kabur ke lokomotif. Menghentikan seruduk di tengah lari, menjatuhkan kelelawar sonar dan tukik, meledakkan kelelawar asam. Penyamar langsung terbuka, orang asli kabur. Gambarnya `kejutKiri` di senjata.js.
+  - **Ganti**: tombol di kanan atas, sebelah jeda; gambarnya senapan satunya.  Mengganti di tengah mengisi tidak menghilangkan peluru. Menekan Tembak saat kosong otomatis mengambil senapan yang masih berisi.
+  - Toko: `pelor` (peluru panjang) dan `baterai`; 70% toko dipastikan menjual salah satu amunisi, yang paling sedikit dulu. Bisa juga jadi barang ketiga di peron.
+  - Uji: `uji/aturan_senjata.js`.
+- **Keyboard dan mouse** (permintaan pemilik; `src/pc.js`). `pc` mengikuti alat terakhir: mouse atau keyboard = komputer, sentuhan = ponsel; keduanya bisa bergantian. Di komputer tombol besar mengecil dan diberi label tuts (`data-tuts`), analog dan tombol Tembak disembunyikan. Tampilan ponsel tidak berubah.
+  - Peron dan gerbong: penunjuk dikunci (pointer lock), dilepas saat bicara, belanja, atau membuka panel badan, lalu dikunci lagi. Esc melepas kunci dan menjeda. Kalau peramban menolak kunci, mouse tetap menengok dan tepi layar memutar badan.
+  - WASD jalan, klik tembak, klik kanan atau Q setrum, F tendang, R isi, roda atau X ganti (1 dan 2 memilih), E pakai, H badan, P atau Esc jeda, angka untuk pilihan. Di gerbong klik kiri = pakai, atau menendang kalau tidak ada yang bisa dipakai.
+  - Kabin: penunjuk bebas, kepala mengikuti penunjuk. Spasi rem atau lempar, S tungku, F speaker (A D frekuensi, W S volume), E gerbong.
+  - Kecepatan mouse disetel di layar jeda, disimpan di peramban. Uji: `uji/pc.py` (`tolak` = tanpa pointer lock).
+- **Gerbong** (permintaan pemilik; angka di `GB_`): masinis bisa masuk gerbong selagi kereta jalan. Tombolnya di pandangan tungku; saat ada yang mengamuk juga muncul merah berkedip di pandangan depan. Rel, api, dan jarak tetap dihitung oleh `step`, jadi kelewatan stasiun atau api padam bisa terjadi. Palang ditunda sampai masinis kembali; monster kaca tetap bisa datang kalau tidak ada amukan.
+  - Gerbong adalah bangunan nomor 3 di `STN` dan memakai mesin peron (`S.pr.gerbong = true`), tapi tidak masuk `jenisDi`. 16 kursi bernomor (`KURSI`), lorong di x = 6,35, pintu samping di tengah selalu terbuka. Isi gerbong selama satu jalur ada di `S.gb`.
+  - **Karcis** (`buatKarcis`): tujuan, nomor kursi, bawaan. Karcis penyamar salah tepat di satu baris. Karcis orang asli selalu benar, tapi 22% punya satu baris luntur: tidak terbaca bukan berarti palsu. Sah: +3 koin, berlaku juga untuk penyamar supaya koinnya tidak membocorkan. Salah menuduh: ongkos orang itu hangus.
+  - **Mengamuk**: penyamar yang belum ketahuan mulai mengamuk di 42 sampai 60% jalur, supaya sempat memeriksa tiga karcis. Kalau dibiarkan, korban pertama sekitar 17 detik, lalu tiap 14 detik. Masih hidup saat tiba: dia ikut turun ke peron.
+  - Lawannya tendangan dan alat kejut. Ditendang ke arah pintu samping, dia jatuh ke rel dan langsung selesai (`keluarPintu`), berapa pun darahnya. Tangan kanan membawa lentera.
+  - Mati di gerbong: aturan sama dengan peron, bangun di kabin.
+- **Monster memangsa penumpang** (`MG_`, `pilihMangsa`, `langkahMangsa`): monster darat menerkam penumpang yang lebih dekat daripada pemain, di peron dan di gerbong. Korban meronta 3,4 detik; tembak, tendang, atau setrum monsternya dan korban kembali ke tempatnya. Monster yang dilukai mengejar pemain 4 detik. Monster tidak pernah menyerang penyamar, jadi itu juga petunjuk. Penyeruduk dan kelelawar belum menyerang penumpang.
+  - Uji: `uji/aturan_gerbong.js`.
+- **Monster merah** (tentakel di kaca): samakan frekuensi, volume minimal 60, tahan 0,9 detik. Speaker rusak setelahnya dan hanya bisa diganti saat kereta berhenti.
+- **Kereta lain** di jalur kiri: malam, barang, mati, dan jebol (dijebol monster merah, penumpang menjerit).
+- **Toko**: 3 barang dari 10 jenis, pencet barangnya lalu Beli. Acak naik 5% tiap kali, harga naik 25% per stasiun, maksimal 2 per barang. Penjual bertudung, tangannya tidak terlihat, lampu hanya menyorot barang. Jubahnya panjang sampai lantai (permintaan pemilik; tadinya badannya melayang tanpa kaki): bagian bawahnya model `jubah` dari sculpt.py, ukuran texture 256, dipasang di bawah `penjual` di peron.js.
+- **Gagal**: kereta lanjut dari titik yang sama, uang utuh, 1 dari 3 penumpang hilang. Habis = mulai dari awal.
+- **Tangan**: kelas `Hand` di scene.js, 16 tulang. `pose('rileks' | 'buka' | 'kepal' | 'tunjuk')`, `pinch()`, dan `grip({ r, p, a, trigger })` yang melilitkan jari ke gagang apa pun. Lengan memakai IK dua tulang (fungsi `hands`).
+
+## Belum dikerjakan, dari permintaan pemilik
+1. **Senjata**: ~~shotgun~~, ~~rifle~~ dan ~~taser~~ (selesai).
+2. ~~Turun di stasiun~~ dan ~~memilah penumpang~~ (versi pertama selesai).
+3. ~~Gigi menancap~~ (selesai).
+4. ~~Tiga kelelawar~~ (selesai).
+5. ~~Health per anggota tubuh~~ (selesai).
+6. **Respect**: menyembuhkan NPC, diskon toko sampai 25%.
+
+## Sedang dibahas: terasa berulang setelah 3 sampai 4 peron (keluhan pemilik)
+Dugaan sebabnya, dari membaca kode: urutan tugas di tiap peron selalu sama, tiga denah dan tempat bendanya tetap, tidak ada tujuan akhir, dan setelah stasiun ketiga yang naik terutama angka (darah monster, harga, bayaran).
+- **Disetujui pemilik**: ada cerita utama dengan akhir.
+- **Masih dibahas, jangan dibangun dulu**: isi ceritanya, dan satu kejadian per peron yang mengubah aturan. Usul Claude: kemarin masinis melewati semua stasiun tanpa berhenti, malam ini dia kembali menjemput yang tertinggal; berakhir di stasiun kedelapan (Kalipucang). Tetap satu malam, tidak ada malam yang diulang.
+- Kalau jadi, perlu simpanan per stasiun.
+
+## GitHub
+https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
+
+## Usul Claude, belum disetujui
+- Berikutnya: respect.
+- Berhenti di kereta yang dijebol untuk menolong penumpangnya.
+- Tanda menyeberang diganti lonceng dan langkah; raungan hanya saat ditabrak.
+
+## Masih perlu dijawab pemilik
+- Pesan tentang monster jendela terpotong di kata "Kayak".
+
+## Belum diperiksa
+Kelancaran dan suara di ponsel asli, terutama jalan dan membidik dengan dua jempol. Pengembang hanya mengukur, tidak bisa mendengar.
