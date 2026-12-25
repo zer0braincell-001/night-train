@@ -1,4 +1,4 @@
-# Kereta malam (proyek "Jalur Kemarin"): catatan serah terima
+# Train To Jebres (dulu "Kereta malam" / "Jalur Kemarin"): catatan serah terima
 
 Game horor masinis, gaya PS1, landscape, satu halaman HTML dengan three.js r170.
 Halaman yang sedang dipakai: https://claude.ai/artifact/3YLhb963sWsZu133nGHsdB
@@ -96,11 +96,11 @@ Perbarui halaman itu, jangan membuat halaman baru.
 5. ~~Health per anggota tubuh~~ (selesai).
 6. **Respect**: menyembuhkan NPC, diskon toko sampai 25%.
 
-## Sedang dibahas: terasa berulang setelah 3 sampai 4 peron (keluhan pemilik)
-Dugaan sebabnya, dari membaca kode: urutan tugas di tiap peron selalu sama, tiga denah dan tempat bendanya tetap, tidak ada tujuan akhir, dan setelah stasiun ketiga yang naik terutama angka (darah monster, harga, bayaran).
-- **Disetujui pemilik**: ada cerita utama dengan akhir.
-- **Masih dibahas, jangan dibangun dulu**: isi ceritanya, dan satu kejadian per peron yang mengubah aturan. Usul Claude: kemarin masinis melewati semua stasiun tanpa berhenti, malam ini dia kembali menjemput yang tertinggal; berakhir di stasiun kedelapan (Kalipucang). Tetap satu malam, tidak ada malam yang diulang.
-- Kalau jadi, perlu simpanan per stasiun.
+## Cerita (diputuskan pemilik)
+- **Judul: Train To Jebres. Latar: perjalanan ke Jebres, tahun 1900-an**, jadi semua bentuk harus kuno.
+- Kemarin masinis melewati semua stasiun tanpa berhenti. Malam ini dia kembali menjemput yang tertinggal. **Tamat di stasiun 8, Kalipucang.** Tetap satu malam, tidak ada malam yang diulang.
+- Orang terakhir di Kalipucang adalah ibunya.
+- Ada cutscene.
 
 ## GitHub
 https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
