@@ -127,7 +127,7 @@ Perbarui halaman itu, jangan membuat halaman baru.
 - Belum disesuaikan: model kedua senapan, peluru, dan alat kejut; kotak listrik di kabin; mesin tik dan lampu meja; ikon tombol gerbong.
 
 ## GitHub
-https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. Pekerjaan cerita ada di cabang `train-to-jebres`; pastikan sudah digabung ke `main` sebelum melanjutkan. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
+https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi folder ini). Setiap kali halaman diperbarui, unggah juga ke sana. Pekerjaan cerita (cabang `train-to-jebres`) sudah digabung ke `main`; lanjutkan dari `main`. index.html berdiri sendiri; dari luar hanya mengambil three.js (jsdelivr) dan huruf (Google Fonts).
 
 ## Usul Claude, belum disetujui
 - Berikutnya: respect.
