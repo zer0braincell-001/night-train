@@ -10,7 +10,7 @@ const SJ_ = {
 };
 const URUT = ['sg', 'rf'], sisaSJ = (k) => k === 'sg' ? G.mag + G.ammo : k === 'rf' ? G.rmag + G.rammo : G.bat, isiSJ = (k = G.sj) => k === 'sg' ? G.mag : k === 'rf' ? G.rmag : G.bat, cadSJ = (k = G.sj) => k === 'sg' ? G.ammo : k === 'rf' ? G.rammo : 0;
 const berikutSJ = () => { const k = G.sj === 'sg' ? 'rf' : 'sg'; return sisaSJ(k) > 0 ? k : null; }, senjataKosong = () => URUT.every((k) => !sisaSJ(k));
-function ganti(k = berikutSJ()) { const g = S.gun, P = S.pr; if (S.mode !== 'peron' || P.gerbong || P.mati || P.rawat || bicara >= 0 || g.gn >= 0 || !k || k === G.sj) return; g.rl = -1; g.ambil = 0; g.gn = 0; g.ke = k; klik(700, .5); burst(240, .12, .3, 'lowpass'); }
+function ganti(k = berikutSJ()) { if (!izin('ganti')) return; const g = S.gun, P = S.pr; if (S.mode !== 'peron' || P.gerbong || P.mati || P.rawat || bicara >= 0 || g.gn >= 0 || !k || k === G.sj) return; g.rl = -1; g.ambil = 0; g.gn = 0; g.ke = k; klik(700, .5); burst(240, .12, .3, 'lowpass'); }
 /* tiap bingkai simulasi: menukar, dan menyempitkan pandangan saat pemain diam memegang senapan panjang */
 function langkahSJ(dt) {
   const g = S.gun, P = S.pr; if (g.gn >= 0) { const a = g.gn; g.gn += dt / SJ_.ganti; if (a < .5 && g.gn >= .5) { G.sj = g.ke; g.t0 = 9; g.rc = 0; g.kj = null; klik(1100, .7); } if (g.gn >= 1) g.gn = -1; }
@@ -28,7 +28,7 @@ const bunyiSJ = {
 };
 /* melumpuhkan: dipakai alat kejut. Yang lumpuh tidak mengejar, jadi pemain juga bisa kabur ke lokomotif. */
 function lumpuhkan(m, lama) { m.st = 'lumpuh'; m.t = 0; m.lama2 = lama; m.laju = 0; m.gigit = 1; m.dor = null; m.seri = 0; m.klik = 0; m.kena = Math.max(m.kena, .6); arah(m.x, m.z, m.jenis === 's' ? sfx.dengus : sfx.sakit, 24); }
-function setrum() { const g = S.gun, P = S.pr; if (S.mode !== 'peron' || P.mati || P.rawat || bicara >= 0 || S.bid < .8 || P.str || (P.rebah || 0) > .25) return; if (!G.bat) { say('Baterai habis.', 2.5); klik(2400, .4); return; } if (g.rl >= 0) { g.rl = -1; g.ambil = 0; } P.str = { t: 0 }; bunyiSJ.hidup(); }
+function setrum() { if (!izin('setrum')) return; const g = S.gun, P = S.pr; if (S.mode !== 'peron' || P.mati || P.rawat || bicara >= 0 || S.bid < .8 || P.str || (P.rebah || 0) > .25) return; if (!G.bat) { say('Baterai habis.', 2.5); klik(2400, .4); return; } if (g.rl >= 0) { g.rl = -1; g.ambil = 0; } P.str = { t: 0 }; bunyiSJ.hidup(); }
 /* saat tombolnya benar-benar menyala: arah dihitung di sini, jadi pemain sempat memutar badan */
 function lepasSetrum() { bosSetrum();
   const g = S.gun, P = S.pr, A = SJ_.ts; if (!G.bat) return; const h = K.w.tembak(S, A.W), i = h.mon.findIndex((v) => v), j = h.kl.findIndex((v) => v), n = h.npc.findIndex((v) => v), kena = i >= 0 || j >= 0 || n >= 0, kuat = G.bat >= A.kena || !kena ? 1 : .5;

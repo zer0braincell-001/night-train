@@ -161,15 +161,15 @@ function whistle() { for (const f of [311, 370, 466, 554]) sweep('sawtooth', [[0
 const hz = (f) => 110 + f * 5.2;
 /* ---------- masukan ---------- */
 function setBrake(b) { if (S.late && S.mode === 'run') b = true; S.brake = b; $('brake').setAttribute('aria-pressed', b); $('brake').classList.toggle('on', b); }
-$('brake').onclick = () => { if (S.mode !== 'run' || S.dead) return; setBrake(!S.brake); burst(S.brake ? 3800 : 5200, .6, .2, 'highpass'); thud(.25); };
-$('spk').onclick = () => { if (S.mode === 'run' && !S.dead) { S.view = 'spk'; if (S.spk) $('freq').focus({ preventScroll: true }); } }; $('ampX').onclick = () => { S.view = 'front'; };
-$('back').onclick = () => { if (S.mode === 'run' && !S.dead) S.view = S.view === 'rear' ? 'front' : 'rear'; };
+$('brake').onclick = () => { if (S.mode !== 'run' || S.dead || !izin('rem')) return; setBrake(!S.brake); burst(S.brake ? 3800 : 5200, .6, .2, 'highpass'); thud(.25); };
+$('spk').onclick = () => { if (S.mode === 'run' && !S.dead && izin('spk')) { S.view = 'spk'; if (S.spk) $('freq').focus({ preventScroll: true }); } }; $('ampX').onclick = () => { if (izin('ampX')) S.view = 'front'; };
+$('back').onclick = () => { if (S.mode === 'run' && !S.dead && izin('back')) S.view = S.view === 'rear' ? 'front' : 'rear'; };
 $('freq').oninput = (e) => { S.freq = +e.target.value; }; $('vol').oninput = (e) => { S.vol = +e.target.value; };
 const newArc = () => { S.arc = (S.arc + pick(90, 270)) % 360; S.arcW = pick(38, 54) * sempit(); };
 /* tangan yang luka dan belum diobati mempersempit busur merah: tiap tingkat luka 15% */
 const sempit = () => 1 - .15 * (G.badan.tanganL.l + G.badan.tanganR.l);
 $('coal').addEventListener('pointerdown', (e) => { e.preventDefault(); shovel(); }); $('coal').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) shovel(); } });
-function shovel() { if (S.mode !== 'run' || S.sh >= 0 || S.turn < .8) return; if (S.coal <= 0) { say('Batu bara habis.', 2); return; } const o = Math.abs(((S.ang - S.arc + 540) % 360) - 180); S.shOk = o <= S.arcW / 2 + 3; S.sh = 0; S.coal--; if (!S.shOk) { say('Meleset. Batu baranya tumpah.', 1.6); burst(1100, .5, .4); } }
+function shovel() { if (!izin('coal') || S.mode !== 'run' || S.sh >= 0 || S.turn < .8) return; if (S.coal <= 0) { say('Batu bara habis.', 2); return; } const o = Math.abs(((S.ang - S.arc + 540) % 360) - 180); S.shOk = o <= S.arcW / 2 + 3; S.sh = 0; S.coal--; if (!S.shOk) { say('Meleset. Batu baranya tumpah.', 1.6); burst(1100, .5, .4); } }
 /* jeda: simulasi dan suara berhenti. Keluar dari halaman saat bermain juga menjeda. */
 let jedaOn = false; const bisaJeda = () => !S.rumah && !window.MUAT && ['run', 'peron', 'shop'].includes(S.mode) && !S.dead && !S.pr?.mati; function jeda(v) { if (v && !bisaJeda()) return; jedaOn = v; $('jd').hidden = !v; if (v) { $('ctt').innerHTML = ''; for (const c of catatan()) $('ctt').append(Object.assign(document.createElement('li'), { textContent: c })); tuts0(); document.exitPointerLock?.(); $('jdL').focus({ preventScroll: true }); yakinK = 0; $('jdK').textContent = latih ? 'Keluar latihan' : 'Layar depan'; $('jdP').hidden = !!latih; } if (ac) v ? ac.suspend() : ac.resume(); }
 $('jdB').onclick = () => jeda(true); 
@@ -275,6 +275,7 @@ function ui() {
   if (rear) { const c = rc, A = (d) => (d - 90) * Math.PI / 180; c.clearRect(0, 0, 68, 68); c.fillStyle = '#0a0f0ecc'; c.beginPath(); c.arc(34, 34, 33, 0, 7); c.fill(); const ar = (r, w, a, b, k) => { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.arc(34, 34, r, A(a), A(b)); c.stroke(); }; ar(32, 2, 0, 360, '#8ea398'); ar(27, 6, 0, 360, '#33413c'); for (let k = 0; k < 24; k++) ar(27, 6, k * 15, k * 15 + 1.6, '#1b2623'); ar(27, 8, S.arc - S.arcW / 2, S.arc + S.arcW / 2, '#d8301c'); ar(30, 2, S.arc - S.arcW / 2, S.arc + S.arcW / 2, '#ff8a68'); const q = A(S.ang); c.strokeStyle = '#ffe9a8'; c.lineWidth = 3; c.beginPath(); c.moveTo(34 + Math.cos(q) * 18, 34 + Math.sin(q) * 18); c.lineTo(34 + Math.cos(q) * 32, 34 + Math.sin(q) * 32); c.stroke(); $('coalT').textContent = S.coal ? 'Lempar' : 'Habis'; }
   if (!$('amp').hidden) { wc.fillStyle = '#d8c79a'; wc.fillRect(0, 0, 150, 34); wc.fillStyle = '#b9a577'; for (let k = 0; k < 150; k += 15) wc.fillRect(k, 0, 1, 34); wc.fillRect(0, 17, 150, 1); const w = (f, a, c, l) => { wc.fillStyle = c; for (let x = 0; x < 150; x++) wc.fillRect(x, 17 + Math.sin((x - 75) * (.058 + f * .0035) + S.t * 5) * a - l / 2 | 0, 1, l); }; const f = S.fly?.ph === 'on' ? S.fly : null; if (f) w(f.f, 12, '#a3231a', 4); if (corong()) w(S.freq, 1 + S.vol * .12, '#1f4a63', 2);
     $('freq').disabled = $('vol').disabled = !corong(); $('push').style.clipPath = `inset(0 ${100 - S.push * 100}% 0 0)`; $('ampM').textContent = S.listrik === false ? 'Listrik mati. Nyalakan dinamo.' : !S.spk ? (G.spare ? (S.v < .05 ? 'Memasang corong cadangan…' : 'Rusak. Berhenti dulu.') : 'Rusak. Tidak ada cadangan.') : !f ? 'Tidak ada yang mendengar.' : S.fit >= T.tol ? 'Samakan biru dengan merah.' : S.vol < T.loud ? 'Cocok! Keraskan volumenya.' : 'Tahan!'; }
+  kunciLatihan();
 }
 window.step = step; window.ui = ui;
 let K; const cv = $('cv'), g = $('g');

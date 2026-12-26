@@ -34,8 +34,8 @@ with sync_playwright() as p:
             J("S.ang=S.arc"); g.dispatch_event('#coal','pointerdown'); w(900)
     def tembakB():
         w(1800); foto('tembak'); hadap("S.pr.mon[0]",1.2); J("S.pr.mon[0].hp=.1"); w(60)
-        for _ in range(6):
-            if J("latihUji.id")=='tembak': J("window.tembak()"); w(500)
+        for _ in range(14):
+            if J("latihUji.id")=='tembak': J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);if(!m)return;S.pr.x=Math.max(.6,m.x);S.pr.z=m.z-1.5;S.pr.yaw=Math.atan2(-(m.x-S.pr.x),-(m.z-S.pr.z));S.pr.pitch=-.1})()"); w(40); J("window.tembak()"); w(500)
     def tendangB(poto):
         w(900); foto(poto)
         if poto=='usir':  # pancing sungguhan: berdiri di seberang pintu, tendang waktu dia sampai
@@ -43,12 +43,12 @@ with sync_playwright() as p:
             for _ in range(60):
                 if J("latihUji.id")!=poto: return
                 J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);if(m)S.pr.yaw=Math.atan2(-(m.x-S.pr.x),-(m.z-S.pr.z))})()")
-                if J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);return m&&Math.hypot(m.x-S.pr.x,m.z-S.pr.z)<1.95&&Math.abs(m.z)<1})()"): foto('usir2'); ketuk('#tdg')
+                if J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);return m&&Math.hypot(m.x-S.pr.x,m.z-S.pr.z)<1.95&&Math.abs(m.z)<1})()"): foto('usir2'); ada('#tdg') and ketuk('#tdg')
                 w(250)
             return
         for _ in range(14):
             if J("latihUji.id")!=poto: return
-            J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);if(!m)return;S.pr.x=latihUji.XL;S.pr.z=m.z-1;S.pr.yaw=Math.PI})()"); w(50); ketuk('#tdg'); w(800)
+            J("(()=>{const m=S.pr.mon.find(latihUji.hidupM);if(!m)return;S.pr.x=latihUji.XL;S.pr.z=m.z-1;S.pr.yaw=Math.PI})()"); w(50); ada('#tdg') and ketuk('#tdg'); w(800)
     def engkolB():
         J("(()=>{const o=S.pr.benda[0];S.pr.x=latihUji.XL;S.pr.z=o.z;S.pr.yaw=-Math.PI/2*Math.sign(o.x-latihUji.XL);S.pr.pitch=-.3})()"); w(500); foto('engkol')
         for _ in range(4): ketuk('#aksi'); w(1000)
@@ -65,11 +65,24 @@ with sync_playwright() as p:
       'gerbong':lambda:(w(500),foto('gerbong'),ketuk('#back'),w(1300),foto('gerbong2'),ketuk('#gbg')),'dekati':lambda:(w(500),foto('dekati'),orang("S.gb.npc.find(n=>!n.monster)",0)),'cocok':lambda:(w(500),foto('cocok')),'sah':lambda:(foto('sah'),ketuk('#sah')),
       'palsu':lambda:(w(400),orang("S.gb.npc.find(n=>n.monster)",0),foto('palsu'),ketuk('#palsu')),'usir':lambda:tendangB('usir'),'pulang':lambda:(foto('pulang'),aksi('latihUji.XL',-7.4,0)),
       'padam':lambda:(w(600),foto('padam')),'masuk':lambda:(ada('#gbg') or (ketuk('#back'),w(1300)),foto('masuk'),ketuk('#gbg')),'belakang':lambda:(w(600),foto('belakang'),aksi('latihUji.XL',7.4,3.1416)),'penjaga':lambda:tendangB('penjaga'),'engkol':engkolB,'kabin':lambda:(foto('kabin'),aksi('latihUji.XL',-10.4,0),w(900),aksi('latihUji.XL',-7.4,0))}
+    # pemain bandel: di tiap langkah semua tombol lain dan semua tombol keyboard dipencet dulu; keadaannya tidak boleh berubah
+    KEAD="(()=>{const P=S.pr,G2=G;return JSON.stringify([latihUji.id,S.mode,S.view,S.brake,S.sh>=0,G2.mag,G2.ammo,G2.coin,G2.sj,G2.bat,G2.rolls,G2.spare,S.sel,JSON.stringify(G2.obat),P?[P.npc.map(n=>[n.st,n.cap||0,n.ditanya.length]),!!P.tdg,!!P.str,!!P.rawat,!document.getElementById('dlg').hidden,!document.getElementById('bd').hidden]:0])})()"
+    TB={'fire':'tembak','tdg':'tendang','isi':'isi','str':'setrum','gnt':'ganti','naik':'naik','kedok':'kedok','sah':'sah','palsu':'palsu','dlgX':'dlgX','bdX':'bdX','brake':'rem','spk':'spk','ampX':'ampX','back':'back','coal':'coal','gbg':'gbg','aksi':'aksi','buy':'buy','roll':'roll','dep':'dep','hK':'badan'}
+    TK={'KeyF':['tendang','spk','ampX'],'KeyR':['isi','roll'],'KeyQ':['setrum','dep'],'KeyT':['setrum'],'KeyX':['ganti'],'KeyH':['badan','bdX'],'KeyE':['aksi','buy','gbg','dlgX','bdX'],'KeyG':['gbg'],'Space':['tembak','tendang','rem','coal','buy','ampX'],'KeyS':['back'],'Digit1':['perban','pick','tny','sah'],'Digit2':['medkit','pick','naik','tny','palsu'],'Digit3':['pinset','pick','tny'],'Digit4':['naik'],'Digit5':['kedok']}
+    def bandel(id_):
+        boleh=J(f"latihUji.IZIN['{id_}']"); a=J(KEAD); mj=J("JSON.stringify([S.pr&&S.pr.x,S.pr&&S.pr.z])")
+        J("(()=>{const b=%s,T=%s;for(const i in T)if(!b.includes(T[i])){const e=document.getElementById(i);if(!e.getClientRects().length)continue;for(const t of ['pointerdown','click'])t==='click'?e.click():e.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:9}))}for(const e of document.querySelectorAll('.tny'))b.includes('tny')||!e.getClientRects().length||e.click();for(const e of document.querySelectorAll('.obt'))b.includes(e.dataset.a)||!e.getClientRects().length||e.click();b.includes('pick')||document.querySelectorAll('.pick').forEach(e=>e.getClientRects().length&&e.click())})()"%(__import__('json').dumps(boleh),__import__('json').dumps(TB)))
+        if not HP:
+            for k,v in TK.items():
+                if not set(v)&set(boleh): J(f"['keydown','keyup'].forEach(t=>dispatchEvent(new KeyboardEvent(t,{{code:'{k}',bubbles:true,cancelable:true}})))")
+        w(120); b2=J(KEAD); C(f'  {id_}: tombol lain tidak berpengaruh',a==b2 or id_ in ('tahan','padam','cocok') and J('latihUji.id')!=id_)
+        if a!=b2: print('    ',a,'->',b2)
     semua=J("latihUji.BAB.map(b=>[b[0],b[2].map(q=>[q.id,q.t[0]])])"); macet=False
     for nb,isi in semua:
         for id_,kal in isi:
             w(300)
             if J("latihUji.id")!=id_: print('SALAH urutan: harusnya',id_,'ternyata',J('latihUji.id')); macet=True; break
+            bandel(id_)
             if id_ in aks: aks[id_]()
             ok=False
             for _ in range(5*(70 if id_ in('tahan','stasiun','hancur') else 25)):

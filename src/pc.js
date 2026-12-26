@@ -24,7 +24,7 @@ addEventListener('pointermove', (e) => {
 addEventListener('pointerdown', (e) => { setPc(e.pointerType === 'mouse'); }, true);
 addEventListener('click', (e) => { if (pc && e.detail) { const b = e.target.closest?.('button'); if (b) b.blur(); } });
 /* klik di kanvas: yang pertama mengunci penunjuk, berikutnya menembak; klik kanan menyetrum */
-function mouseTurun(e) { if (!pc || jedaOn || S.mode !== 'peron') return; if (mauKunci() && !terkunci() && bisaKunci()) { kunci(); return; } if (!mauKunci()) { if (bicara >= 0) tutupDialog(); else if (panelB) tutupBadan(); return; } if (e.button === 2) setrum(); else if (e.button === 0) S.pr.gerbong ? S.pr.aksi ? aksi() : tendang() : tembak(); }
+function mouseTurun(e) { if (!pc || jedaOn || S.mode !== 'peron') return; if (mauKunci() && !terkunci() && bisaKunci()) { kunci(); return; } if (!mauKunci()) { if (bicara >= 0) { if (izin('dlgX')) tutupDialog(); } else if (panelB) tutupPakai(); return; } if (e.button === 2) setrum(); else if (e.button === 0) S.pr.gerbong ? S.pr.aksi ? aksi() : tendang() : tembak(); }
 cv.addEventListener('mousedown', mouseTurun); addEventListener('contextmenu', (e) => { if (pc && S.mode !== 'intro') e.preventDefault(); });
 addEventListener('wheel', (e) => { if (!pc || jedaOn) return; const t = performance.now(); if (S.mode === 'peron' && mauKunci() && t > rodaT) { rodaT = t + 260; ganti(); } if (S.mode === 'run' && S.view === 'spk' && S.spk) { const el = $('freq'); el.value = +el.value + (e.deltaY > 0 ? -2 : 2); el.dispatchEvent(new Event('input')); } }, { passive: true });
 const JALAN = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright', ShiftLeft: 'shift', ShiftRight: 'shift' }, pencet = (id) => { const b = $(id); if (!b.hidden && !b.disabled) b.click(); };
@@ -39,15 +39,15 @@ addEventListener('keydown', (e) => {
   if (c === 'KeyP') { jeda(true); return; }
   if (S.mode === 'shop') { if (n && n < 4) picks[n - 1].click(); if (c === 'KeyE' || enter || spasi) pencet('buy'); if (c === 'KeyR') pencet('roll'); if (esc || c === 'KeyQ') pencet('dep'); return; }
   if (S.mode === 'peron') {
-    if (bicara >= 0) { const L = [...document.querySelectorAll('#dlg div button')].filter((b) => b.offsetParent); if (n && L[n - 1]) { L[n - 1].click(); return; } if (esc || c === 'KeyE') { tutupDialog(); return; } if (JALAN[c]) tuts[JALAN[c]] = 1; return; }
-    if (panelB && (esc || c === 'KeyH')) { tutupBadan(); return; } if (panelB && n && n < 4) { document.querySelectorAll('.obt')[n - 1].click(); if (S.pr.rawat) tutupBadan(); return; } if (panelB && c === 'KeyE') tutupBadan();
-    if (JALAN[c]) { tuts[JALAN[c]] = 1; return; } if (esc) { jeda(true); return; } if (c === 'KeyH') { panelB ? tutupBadan() : bukaBadan(); return; } if (panelB) return;
+    if (bicara >= 0) { const L = [...document.querySelectorAll('#dlg div button')].filter((b) => b.offsetParent); if (n && L[n - 1]) { L[n - 1].click(); return; } if (esc || c === 'KeyE') { if (izin('dlgX')) tutupDialog(); return; } if (JALAN[c]) tuts[JALAN[c]] = 1; return; }
+    if (panelB && (esc || c === 'KeyH')) { tutupPakai(); return; } if (panelB && n && n < 4) { document.querySelectorAll('.obt')[n - 1].click(); if (S.pr.rawat) tutupBadan(); return; } if (panelB && c === 'KeyE') tutupPakai();
+    if (JALAN[c]) { tuts[JALAN[c]] = 1; return; } if (esc) { jeda(true); return; } if (c === 'KeyH') { panelB ? tutupPakai() : bukaBadan(); return; } if (panelB) return;
     if (c === 'KeyE' || enter) { const m0 = S.mode; aksi(); if (bicara >= 0 || S.mode !== m0) tuts0(); } if (c === 'KeyR') isi(); if (c === 'KeyQ' || c === 'KeyT') setrum(); if (c === 'KeyF') tendang(); if (spasi) S.pr.gerbong ? tendang() : tembak(); if (c === 'KeyX') ganti(); if (n && n < 3 && sisaSJ(URUT[n - 1])) ganti(URUT[n - 1]); return;
   }
   if (S.mode === 'run' && !S.dead) {
-    if (S.view === 'spk') { if (JALAN[c]) { tuts[JALAN[c]] = 1; if (e.target.type === 'range') e.preventDefault(); return; } if (esc || c === 'KeyF' || spasi) { tuts0(); S.view = 'front'; if (spasi) $('brake').onclick(); } return; }
-    if (esc) { jeda(true); return; } if (c === 'KeyE' || c === 'KeyG') { pencet('gbg'); return; } if (S.view === 'rear') { if (spasi || enter) shovel(); if (c === 'KeyS' || c === 'KeyW' || c === 'ArrowUp' || c === 'ArrowDown') S.view = 'front'; return; }
-    if (spasi) $('brake').onclick(); if (c === 'KeyF') pencet('spk'); if (c === 'KeyS' || c === 'ArrowDown') S.view = 'rear';
+    if (S.view === 'spk') { if (JALAN[c]) { tuts[JALAN[c]] = 1; if (e.target.type === 'range') e.preventDefault(); return; } if ((esc || c === 'KeyF' || spasi) && izin('ampX')) { tuts0(); S.view = 'front'; if (spasi) $('brake').onclick(); } return; }
+    if (esc) { jeda(true); return; } if (c === 'KeyE' || c === 'KeyG') { pencet('gbg'); return; } if (S.view === 'rear') { if (spasi || enter) shovel(); if ((c === 'KeyS' || c === 'KeyW' || c === 'ArrowUp' || c === 'ArrowDown') && izin('back')) S.view = 'front'; return; }
+    if (spasi) $('brake').onclick(); if (c === 'KeyF') pencet('spk'); if ((c === 'KeyS' || c === 'ArrowDown') && izin('back')) S.view = 'rear';
   }
 }, true);
 addEventListener('keyup', (e) => { if (JALAN[e.code]) tuts[JALAN[e.code]] = 0; if (e.code === 'Space' && !e.target.closest?.('button')?.matches(':focus-visible')) e.preventDefault(); }, true); addEventListener('blur', () => tuts0());

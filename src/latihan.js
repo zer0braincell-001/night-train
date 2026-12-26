@@ -1,6 +1,6 @@
 /* ================= latihan =================
    Permainan sungguhan dengan aturan yang sama, tapi urutannya diatur: satu kalimat, satu tugas. Tidak bisa mati, tidak menyentuh simpanan, dan tidak mengisi buku.
-   Tahap: t = kalimat (ponsel, komputer), tj = tombol yang ditunjuk (nama, atau fungsi), atas = tampilkan bar atas, gb = tombol gerbong boleh terlihat, mulai(), tuju() = penanda arah, cek() */
+   Tahap: t = kalimat (ponsel, komputer), tj = tombol yang ditunjuk (nama, atau fungsi), atas = tampilkan bar atas, mulai(), tuju() = penanda arah, cek() */
 let latih = null;
 const dkt = (x, z) => Object.assign(S.pr, { x, z }), orangL = (o) => ({ duduk: 0, omong: 0, kepala: 0, warna: 1, bawa: 'koper', monster: false, tanda: '', ceroboh: false, jawab: ['Ke Jebres.', 'Koper ini saja.', 'Dari kemarin malam.'], ditanya: [], st: 'tunggu', t: 0, step: 0, laju: 0, tinggi: 1, ...o });
 /* lima bagian, masing-masing menyiapkan panggungnya sendiri; bisa dipilih satu-satu atau dijalankan berurutan */
@@ -21,7 +21,7 @@ const BAB = [
   { id: 'naik', t: ['Jawabannya wajar. Pencet Naik.'], tj: 'naik', mulai: () => { }, tuju: () => S.pr.npc[0], cek: () => { const n = S.pr.npc[0]; if (n.st === 'pergi') { n.st = 'tunggu'; n.t = 0; say('', 0); } return n.st === 'naik'; } },
   { id: 'kedok', t: ['Yang ini lehernya miring. Buka kedoknya.'], tj: 'kedok', mulai: () => { const P = S.pr; P.npc.push(orangL({ x: 3.0, z: P.z + (P.z > 4 ? -6 : 6), ry: -1.4, kepala: 2, warna: 3, bawa: 'karung', monster: true, ceroboh: true, tanda: 'leher', jawab: ['Ke mana saja.', 'Ini berisi daging.', 'Selalu di sini.'] })); P.id = ++prId; }, tuju: () => S.pr.npc[1], cek: () => { const n = S.pr.npc[1]; if (n.st === 'naik') { n.st = 'tunggu'; n.t = 0; S.pr.naik = S.pr.naik.filter((q) => q !== n); } return !['tunggu', 'takut', 'naik'].includes(n.st); } },
   { id: 'tembak', t: ['Tembak! Tendang kalau dia menempel.', 'Klik untuk menembak, F untuk menendang.'], tj: 'fire', mulai: (L) => { G.ammo = Math.max(G.ammo, 8); L.w = 0; }, tuju: () => S.pr.mon.find(hidupM), cek: (L) => { G.ammo = Math.max(G.ammo, 4); L.w += .016; return L.w > 1 && S.pr.mon.length > 0 && !S.pr.mon.some(hidupM); } },
-  { id: 'isi', t: ['Isi lagi pelurumu.', 'Isi peluru dengan R.'], tj: 'isi', mulai: () => { G.sj = 'sg'; if (G.mag > 1) G.mag = 0; G.ammo = Math.max(G.ammo, 6); }, cek: () => G.mag >= 2 && S.gun.rl < 0 },
+  { id: 'isi', t: ['Isi lagi pelurumu.', 'Isi peluru dengan R.'], tj: 'isi', mulai: () => { G.sj = 'sg'; S.gun.rl = -1; S.gun.ambil = 0; G.mag = 1; G.ammo = Math.max(G.ammo, 6); }, cek: () => G.mag >= 2 && S.gun.rl < 0 },
   { id: 'loko', t: ['Naik ke lokomotif.'], tj: 'aksi', mulai: () => { }, tuju: () => ({ x: .4, z: -10.6 }), cek: () => S.mode === 'run' }
  ]],
  ['Luka dan kios', () => { diPeron(2.6, 1.5); G.hp = 62; G.coin = 120; G.up = 1; G.rolls = 0; G.spk = true; G.spare = 0; G.bought = {}; G.glass = 80; G.shop = ['speaker', 'perban', 'peluru']; G.kenalL = 1; for (const a of ['perban', 'medkit', 'pinset']) adaObat(a); }, [
@@ -51,17 +51,17 @@ const BAB = [
   { id: 'stasiun', t: ['Stasiun di depan. Rem sampai berhenti.', 'Stasiun di depan. Rem dengan Spasi.'], tj: 'brake', mulai: () => { S.view = 'front'; S.v = Math.max(S.v, 9); S.len = S.dist + S.v * S.v / (2 * T.brake) + 60; }, cek: () => { if (S.brake && S.v < .05 && S.len - S.dist >= 72) S.len = S.dist + 60; return false; } }
  ]],
  ['Karcis', () => diKereta([{ kepala: 1, bawa: 'karung', dz: -5 }, { kepala: 2, warna: 3, bawa: 'koper', monster: true, ceroboh: true, dz: -1.5 }]), [
-  { id: 'gerbong', gb: 1, t: ['Karcis ada di gerbong. Lewat tungku.', 'Karcis ada di gerbong. S, lalu E.'], tj: () => S.view === 'rear' ? $('gbg') : $('back'), mulai: () => { }, cek: () => diGb(3) },
+  { id: 'gerbong', t: ['Karcis ada di gerbong. Lewat tungku.', 'Karcis ada di gerbong. S, lalu E.'], tj: () => S.view === 'rear' ? $('gbg') : $('back'), mulai: () => { }, cek: () => diGb(3) },
   { id: 'dekati', t: ['Dekati penumpang, minta karcisnya.', 'Dekati penumpang, minta karcisnya dengan E.'], tj: 'aksi', mulai: () => { }, tuju: () => asliL(), cek: () => bicara >= 0 && !S.pr.npc[bicara].monster },
-  { id: 'cocok', t: ['Cocokkan tujuan, kursi, dan bawaannya.'], mulai: () => { }, cek: (L) => { const n = S.gb.npc.find((q) => !q.monster); if (n.cap && S.hangus) { n.cap = 0; S.hangus = 0; } return n.cap || (bicara >= 0 && latih.t > 4.5); } },
+  { id: 'cocok', t: ['Cocokkan tujuan, kursi, dan bawaannya.'], mulai: () => { }, tuju: () => bicara < 0 && asliL(), cek: (L) => { const n = S.gb.npc.find((q) => !q.monster); if (n.cap && S.hangus) { n.cap = 0; S.hangus = 0; } return n.cap || (bicara >= 0 && latih.t > 4.5); } },
   { id: 'sah', atas: 1, t: ['Semua cocok. Sahkan, dapat 3 koin.'], tj: () => bicara >= 0 ? $('sah') : $('aksi'), mulai: () => { }, tuju: () => bicara < 0 && asliL(), cek: () => { const n = S.gb.npc.find((q) => !q.monster); if (n.cap && S.hangus) { n.cap = 0; S.hangus = 0; } return !!n.cap; } },
   { id: 'palsu', t: ['Nomor kursinya tidak cocok. Pencet Kedok.'], tj: () => bicara >= 0 ? $('palsu') : $('aksi'), mulai: () => { }, tuju: () => bicara < 0 && palsuL(), cek: () => { const n = palsuL(); if (n?.cap) { n.cap = 0; G.coin -= GB_.cap; } return n?.st !== 'tunggu'; } },
   { id: 'usir', t: ['Berdiri di seberang pintu, tendang dia keluar!', 'Berdiri di seberang pintu, tendang dengan F!'], tj: 'tdg', mulai: () => { }, tuju: () => Math.hypot(S.pr.x - 5.35, S.pr.z) > .6 ? { x: 5.35, z: 0 } : S.pr.mon?.find(hidupM), cek: () => { if (S.amuk) S.amuk.next = 1e9; return palsuL()?.st !== 'buka' && !S.gb.mon.some(hidupM); } },
   { id: 'pulang', t: ['Penumpang selamat = koin. Balik ke kabin.'], tj: 'aksi', mulai: () => { }, tuju: () => ({ x: XL, z: -8.1 }), cek: () => S.mode === 'run' }
  ]],
  ['Listrik mati', () => diKereta([{ kepala: 1, bawa: 'karung', dz: -5 }]), [
-  { id: 'padam', gb: 1, t: ['Listrik mati. Lampu dan corong ikut mati.'], mulai: () => { S.dinSudah = 1; S.listrik = false; S.din = { mon: [], putar: 0 }; sweep('sawtooth', [[0, 120], [1.2, 30]], 1.4, .3, 3, 500, .02, .2, .4); klik(500, 1); }, cek: () => latih.t > 3.6 || diGb(3) },
-  { id: 'masuk', gb: 1, t: ['Pencet Ke gerbong.', 'Masuk gerbong dengan E.'], tj: 'gbg', mulai: () => { }, cek: () => S.mode === 'peron' },
+  { id: 'padam', t: ['Listrik mati. Lampu dan corong ikut mati.'], mulai: () => { S.dinSudah = 1; S.listrik = false; S.din = { mon: [], putar: 0 }; sweep('sawtooth', [[0, 120], [1.2, 30]], 1.4, .3, 3, 500, .02, .2, .4); klik(500, 1); }, cek: () => latih.t > 3.6 || diGb(3) },
+  { id: 'masuk', t: ['Pencet Ke gerbong.', 'Masuk gerbong dengan E.'], tj: 'gbg', mulai: () => { }, cek: () => S.mode === 'peron' },
   { id: 'belakang', t: ['Dinamonya di ujung belakang. Buka pintunya.'], tj: 'aksi', mulai: () => { }, tuju: () => ({ x: XL, z: 8.1 }), cek: () => diGb(4) },
   { id: 'penjaga', t: ['Selalu ada yang menjaga. Tendang dia.', 'Selalu ada yang menjaga. Tendang dengan F.'], tj: 'tdg', mulai: () => { S.din.mon.forEach((m) => { m.hp = Math.min(m.hp, 2); }); }, tuju: () => S.pr.mon?.find(hidupM), cek: () => diGb(4) && !S.din.mon.some(hidupM) },
   { id: 'engkol', t: ['Putar engkolnya empat kali.'], tj: 'aksi', mulai: () => { }, tuju: () => diGb(4) ? S.pr.benda[0] : { x: XL, z: 8.1 }, cek: () => S.listrik !== false },
@@ -75,21 +75,40 @@ function mulaiLatihan(satu) {
 function mulaiBab(b) {
   bersihL(); latih.b = b; siapMain(); for (const k of ['ibu', 'acara', 'dinDi', 'st', 'urutan', 'bos']) delete G[k]; BAB[b][1](); S.gelap = 1; $('blk').style.opacity = 1; tahapL(0); kunciMinta = 0; kunci();
 }
-function bersihL() { document.querySelectorAll('.tunjuk').forEach((e) => e.classList.remove('tunjuk')); tutupDialog(); if (panelB) tutupBadan(); $('shop').hidden = true; clearInterval(tk); setBrake(false); Object.assign(S, { stand: null, fly: null, view: 'front', turn: 0, lean: 0, shake: 0, flash: 0, gb: null, amuk: null, late: false, listrik: true, din: null, dinSudah: 0 }); }
+function bersihL() { lepasKunci(); document.querySelectorAll('.tunjuk').forEach((e) => e.classList.remove('tunjuk')); tutupDialog(); if (panelB) tutupBadan(); $('shop').hidden = true; clearInterval(tk); setBrake(false); Object.assign(S, { stand: null, fly: null, view: 'front', turn: 0, lean: 0, shake: 0, flash: 0, gb: null, amuk: null, late: false, listrik: true, din: null, dinSudah: 0 }); }
 function tahapL(i) { const q = latih; if (i >= BAB[q.b][2].length) { selesaiBab(); return; } q.i = i; q.ok = 0; q.L = {}; q.t = 0; document.querySelectorAll('.tunjuk').forEach((e) => e.classList.remove('tunjuk')); BAB[q.b][2][i].mulai(q.L); }
 function langkahLatihan(dt) {
   const q = latih, A = BAB[q.b][2][q.i]; q.t += dt; if (S.mode === 'peron') { G.hp = Math.max(48, G.hp); S.pr.lagi = 1; } if (S.mode === 'run' || S.gb) { S.glass = Math.max(45, S.glass); S.F = Math.max(.28, S.F); S.P = Math.max(5.5, S.P); S.pax = Math.max(1, S.pax); if (S.amuk && BAB[q.b][0] !== 'Karcis') S.amuk = null; if (S.coal < 1) S.coal = 2; if (S.len - S.dist < 2000 && A.id !== 'stasiun') S.len += 1000; }
   if (q.b === 3 && S.gb) for (const n of S.gb.npc) if (!n.monster && !['tunggu', 'takut'].includes(n.st)) { n.st = 'tunggu'; n.hilang = false; n.t = 0; }
-  if (q.b === 3 && S.gb) S.gb.mon.forEach((m) => { m.marah = 5; });
+  if (q.b === 3 && S.gb) S.gb.mon.forEach((m) => { m.marah = 5; if (m.st === 'pulih' || m.st === 'siap') m.t -= dt * .62; });   // setelah menerkam dia lama terdiam: ada waktu untuk menendang
   if (A.toko) { G.coin = Math.max(G.coin, 60); if (S.mode === 'shop' && !G.spare && !G.shop.includes('speaker')) { G.shop[0] = 'speaker'; shop(); } }
   if (q.ok > 0) { if ((q.ok -= dt) <= 0) tahapL(q.i + 1); } else if (A.cek(q.L)) { q.ok = .7; klik(1700, .5); }
 }
+/* yang boleh dipakai di tiap langkah (permintaan pemilik: fokus ke yang dilatih). Yang tidak disebut terkunci, dan selama "Bagus." semuanya terkunci. Jalan, menengok, jeda, dan Keluar selalu boleh. */
+const IZIN = { jalan: '', tengok: '', ambil: 'aksi', tanya: 'aksi tny', naik: 'aksi naik', kedok: 'aksi kedok', tembak: 'tembak tendang isi', isi: 'isi', loko: 'aksi',
+  badan: 'badan', perban: 'badan perban', medkit: 'badan medkit', pinset: 'badan pinset', balut: 'badan perban', kios: 'bdX aksi', pilih: 'aksi pick', beli: 'aksi pick buy', acak: 'aksi roll', pergi: 'dep',
+  tungku: 'back', lempar: 'coal', depan: 'back', palang: 'rem', tahan: '', lepas: 'rem', kaca: 'spk', nada: 'amp', hancur: 'rem', pasang: 'spk', lanjut: 'rem', stasiun: 'rem',
+  gerbong: 'back gbg', dekati: 'aksi', cocok: 'aksi', sah: 'aksi sah', palsu: 'aksi palsu', usir: 'tendang', pulang: 'aksi', padam: '', masuk: 'gbg', belakang: 'aksi', penjaga: 'tendang', engkol: 'aksi', kabin: 'aksi' };
+for (const k in IZIN) IZIN[k] = IZIN[k].split(' ');
+function izin(k) {
+  if (!latih) return true; const A = BAB[latih.b][2][latih.i]; if (!A || latih.ok > 0 || !IZIN[A.id].includes(k)) return false;
+  if (k === 'rem') return S.brake === ['lepas', 'lanjut'].includes(A.id); if (k === 'back') return A.id !== 'gerbong' || S.view === 'front'; return true;
+}
+const sasaranL = (n) => { if (!latih) return true; const o = BAB[latih.b][2][latih.i]?.tuju?.(); return !o || o === n; };   // orang lain tidak bisa diajak bicara dulu
+const kunciT = (b, v) => { if (v) { b.dataset.lk = 1; b.disabled = true; } else if (b.dataset.lk) { delete b.dataset.lk; b.disabled = false; return true; } };
+function kunciLatihan() {
+  if (!latih) return; for (const [i, k] of [['fire', 'tembak'], ['tdg', 'tendang'], ['isi', 'isi'], ['str', 'setrum'], ['gnt', 'ganti'], ['gbg', 'gbg']]) if (!izin(k)) $(i).hidden = true; if (!izin('tembak') && !S.pr?.gerbong) $('aim').hidden = true;
+  for (const [i, k] of [['naik', 'naik'], ['kedok', 'kedok'], ['sah', 'sah'], ['palsu', 'palsu'], ['dlgX', 'dlgX'], ['bdX', 'bdX'], ['brake', 'rem'], ['spk', 'spk'], ['ampX', 'ampX'], ['back', 'back'], ['coal', 'coal']]) kunciT($(i), !izin(k)); if (!izin('badan') || panelB) $('hK').disabled = true;
+  document.querySelectorAll('.tny').forEach((b) => kunciT(b, !izin('tny'))); document.querySelectorAll('.obt').forEach((b) => { if (!izin(b.dataset.a)) b.disabled = true; });
+  if (S.mode === 'shop') { let u = 0; picks.forEach((b, i) => { u |= kunciT(b, !izin('pick') || G.shop[i] !== 'speaker' || S.sel === i); }); for (const i of ['buy', 'roll', 'dep']) u |= kunciT($(i), !izin(i)); if (u) shop(); }
+}
+function lepasKunci() { document.querySelectorAll('[data-lk]').forEach((b) => kunciT(b, false)); }
 /* pintu yang belum gilirannya tidak bisa dibuka, supaya tidak ada yang tersesat di tengah pelajaran */
 const bolehL = (k) => !latih || (({ lok: ['loko'], kabin: ['pulang', 'kabin'], belakang: ['belakang', 'penjaga', 'engkol'] })[k].includes(BAB[latih.b][2][latih.i]?.id));
 /* papan tugas di atas layar, tombol yang ditunjuk, dan penanda arah */
 function uiLatihan() {
   const e = $('ltr'), on2 = !!latih && ['run', 'peron', 'shop'].includes(S.mode); e.hidden = !on2; if (!on2) { $('pnh').hidden = true; return; } const q = latih, T1 = BAB[q.b][2], A = T1[q.i], t = q.ok > 0 ? 'Bagus.' : A.t[pc && A.t[1] ? 1 : 0]; if ($('ltrT').textContent !== t) $('ltrT').textContent = t; e.classList.toggle('ok', q.ok > 0); const n = `${q.i + 1}/${T1.length}`; if ($('ltrN').textContent !== n) $('ltrN').textContent = n; e.classList.toggle('turun', S.mode !== 'shop' && !!A.atas);
-  const b = A.id === 'tanya' && bicara >= 0 ? document.querySelector('.tny') : typeof A.tj === 'function' ? A.tj() : A.tj && $(A.tj); document.querySelectorAll('.tunjuk').forEach((x) => { if (x !== b) x.classList.remove('tunjuk'); }); if (b) b.classList.toggle('tunjuk', !(q.ok > 0) && !(b === $('aksi') && $('aksi').hidden)); $('msg').hidden = true; $('top').hidden = !A.atas; if (!A.gb) $('gbg').hidden = true; penandaL(!(q.ok > 0) && S.mode === 'peron' && bicara < 0 && !panelB && (A.toko ? { x: ST().toko.titik[0], z: ST().toko.titik[1] } : A.tuju?.()));
+  const b = A.id === 'tanya' && bicara >= 0 ? document.querySelector('.tny') : typeof A.tj === 'function' ? A.tj() : A.tj && $(A.tj); document.querySelectorAll('.tunjuk').forEach((x) => { if (x !== b) x.classList.remove('tunjuk'); }); if (b) b.classList.toggle('tunjuk', !(q.ok > 0) && !(b === $('aksi') && $('aksi').hidden)); $('msg').hidden = true; $('top').hidden = !A.atas; penandaL(!(q.ok > 0) && S.mode === 'peron' && bicara < 0 && !panelB && (A.toko ? { x: ST().toko.titik[0], z: ST().toko.titik[1] } : A.tuju?.()));
 }
 /* segitiga kuning: di atas tujuan kalau kelihatan, di samping layar kalau harus menengok dulu */
 const vPn = new THREE.Vector3();
@@ -102,4 +121,4 @@ function keluarLatihan() { const q = latih; if (!q) return; bersihL(); latih = n
 /* daftar bagian di layar depan */
 function bukaBab() { const li = $('babL'); li.textContent = ''; BAB.forEach(([n, , T1], i) => { const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; b.textContent = n; s.textContent = babS[n] ? 'Selesai' : `${T1.length} langkah`; b.append(s); b.classList.toggle('sudah', !!babS[n]); b.onclick = () => { $('bab').hidden = true; mulaiLatihan(i); }; li.append(b); }); $('bab').hidden = false; $('babS').focus({ preventScroll: true }); klik(900, .5); }
 $('babS').onclick = () => { $('bab').hidden = true; mulaiLatihan(); }; $('babX').onclick = () => { $('bab').hidden = true; };
-$('ltrX').onclick = keluarLatihan; Object.assign(window, { mulaiLatihan, keluarLatihan, latihUji: { get i() { return latih?.i; }, get id() { return latih && BAB[latih.b][2][latih.i].id; }, ST, hidupM, XL, get l() { return latih; }, BAB, babS } });
+$('ltrX').onclick = keluarLatihan; Object.assign(window, { mulaiLatihan, keluarLatihan, latihUji: { get i() { return latih?.i; }, get id() { return latih && BAB[latih.b][2][latih.i].id; }, ST, hidupM, XL, get l() { return latih; }, BAB, babS, IZIN } });
