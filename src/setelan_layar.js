@@ -2,9 +2,10 @@
    Empat bagian. Tiap baris: k = nama nilai, n = tulisan, a = [terkecil, terbesar] untuk geseran, o = pilihan, ada() = tampil atau tidak, pakai() = langsung diterapkan. */
 var pekaS = 1; try { pekaS = +localStorage.getItem('ttj-geser') || 1; } catch { }
 const sentuhS = () => touch.matches || !pc, tikusS = () => pc || !touch.matches, persenS = (v) => Math.round(v * 100) + '%', kaliS = (v) => v.toFixed(1).replace('.', ',') + 'x';
-const gambarUlang = () => { if (!K) return; K.size(g.clientWidth, g.clientHeight, 1); K.frame(0, S); }, volS = () => { if (outU) outU.gain.value = SET.suara ? SET.vol ** 1.5 : 0; }, kelasS = () => { g.classList.toggle('kidal', !!SET.kidal); g.classList.toggle('bT', SET.bidikan === 1); g.classList.toggle('bM', SET.bidikan === 2); $('fps').hidden = !SET.hitung; layout(); };
+const gambarUlang = () => { if (!K) return; K.size(g.clientWidth, g.clientHeight, 1); K.frame(0, S); }, volS = () => { if (outU) outU.gain.value = SET.suara ? SET.vol ** 1.5 : 0; volMusik(); }, kelasS = () => { g.classList.toggle('kidal', !!SET.kidal); g.classList.toggle('bT', SET.bidikan === 1); g.classList.toggle('bM', SET.bidikan === 2); $('fps').hidden = !SET.hitung; layout(); };
 /* kepekaan: 0,2x sampai 3x, tengah = 1x */
 const pekaN = (v) => v <= 50 ? .2 + v / 50 * .8 : 1 + (v - 50) / 50 * 2, pekaV = (n) => Math.round(n <= 1 ? (n - .2) / .8 * 50 : 50 + (n - 1) / 2 * 50), MATI = ['Mati', 'Nyala'];
+function gantiBahasa() { terapBahasa(); if (S.rumah) segarRumah(); if (S.mode === 'shop') shop(); if (bicara >= 0) tutupDialog(); isiSetelan(); }
 const BARIS = [
   ['Kontrol', [
     { id: 'pkS', n: 'Kepekaan geser', ada: sentuhS, dari: pekaN, ke: pekaV, teks: kaliS, baca: () => pekaS, tulis: (v) => { pekaS = v; localStorage.setItem('ttj-geser', v); }, awal: 1 },
@@ -23,10 +24,12 @@ const BARIS = [
   ['Suara', [
     { k: 'suara', n: 'Suara', o: MATI, pakai: () => { on = !!SET.suara; volS(); segarSnd(); } },
     { k: 'vol', n: 'Semua', a: [0, 1], teks: persenS, pakai: volS },
+    { k: 'musik', n: 'Musik', a: [0, 1], teks: persenS, pakai: volS },
     { k: 'kereta', n: 'Kereta', a: [0, 1], teks: persenS, pakai: () => { if (outK) outK.gain.value = SET.kereta; } },
     { k: 'orang', n: 'Jeritan orang', a: [0, 1], teks: persenS },
     { k: 'seram', n: 'Dengung tegang', a: [0, 1], teks: persenS }]],
   ['Permainan', [
+    { k: 'bahasa', n: 'Bahasa / Language', o: ['Indonesia', 'English'], pakai: gantiBahasa },
     { k: 'sulit', n: 'Kesulitan', o: ['Santai', 'Biasa', 'Sulit'] },
     { k: 'petunjuk', n: 'Petunjuk', o: MATI },
     { k: 'bidikan', n: 'Bidikan', o: ['Silang', 'Titik', 'Mati'], pakai: kelasS },
@@ -46,7 +49,7 @@ function isiSetelan() {
     L.append(r);
   }
 }
-$('stlR').onclick = () => { for (const b of BARIS[babSt][1]) if (b.k !== 'getar' || SET.getar !== 1) tulisSt(b, b.k ? SET0[b.k] : b.awal); isiSetelan(); };
+$('stlR').onclick = () => { for (const b of BARIS[babSt][1]) if (b.k !== 'bahasa' && (b.k !== 'getar' || SET.getar !== 1)) tulisSt(b, b.k ? SET0[b.k] : b.awal); isiSetelan(); };
 $('stlX').onclick = () => { $('stl').hidden = true; g.classList.remove('intip'); };
 $('keSt').onclick = $('jdS').onclick = () => { $('stl').hidden = false; isiSetelan(); $('stlT').children[babSt].focus({ preventScroll: true }); klik(900, .5); };
 /* getar ponsel: hanya di layar sentuh yang mendukung */

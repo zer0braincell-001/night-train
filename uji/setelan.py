@@ -44,6 +44,8 @@ with sync_playwright() as p:
     lebar=[]
     for i in (0,2,1): lewatTombol(1,'halus',i); lebar.append(J("document.getElementById('cv').width"))
     print('titik gambar kasar, halus, biasa',lebar); C('kehalusan berubah',lebar[0]<lebar[2]<lebar[1])
+    lewatTombol(3,'bahasa',1); tek=J("[document.documentElement.lang,document.getElementById('fireT').innerText,document.querySelector('#jdL').innerText,document.getElementById('tdg').innerText]"); print('bahasa',tek); C('bahasa Inggris lewat tombol',tek[0]=='en' and tek[1]=='Shoot'); foto('inggris')
+    lewatTombol(3,'bahasa',0); C('kembali ke bahasa Indonesia',J("document.documentElement.lang==='id'&&document.getElementById('fireT').innerText==='Tembak'&&document.querySelector('#jdK').textContent==='Layar depan'"))
     pesan=[]
     for i in (0,1): lewatTombol(3,'petunjuk',i); J("(()=>{S.pr.t=3;S.pr.sapa=1})()"); w(4500 if i==0 else 1500); pesan.append(J("document.getElementById('msg').textContent"))
     print('petunjuk mati, nyala',pesan); C('petunjuk berubah',pesan[0]=='' and pesan[1]!='')

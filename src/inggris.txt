@@ -1,0 +1,833 @@
+# terjemahan: Indonesia | Inggris. {} = bagian yang berubah. Dirangkai build.py jadi EN di setelan.js.
+# --- kios dan barang
+Corong cadangan | Spare horn
+Rusak sekali pakai. | Breaks after one use.
+Keraskan. Mereka benci itu. | Make it loud. They hate that.
+Jendela baru | New window
+Kaca kembali penuh. | Glass back to full.
+Semoga yang ini lebih awet. | Hope this one lasts longer.
+Karung batu bara | Sack of coal
+Isi 4 lemparan. | Holds 4 shovels.
+Api mati, kamu ikut mati. | Fire dies, you die too.
+Dempul kaca | Glass putty
+Kaca tambah 25%. | Glass +25%.
+Ditambal. Bukan diperbaiki. | Patched. Not fixed.
+Blok rem | Brake block
+Rem lebih pakem 1 jalur. | Stronger brakes for 1 leg.
+Masih hangat. Jangan tanya kenapa. | Still warm. Don't ask why.
+Peluru senapan | Shotgun shells
+Isi 4 butir. | 4 shells.
+Dari dekat saja. Yang jauh jangan ditembak. | Up close only. Leave the far ones.
+Peluru panjang | Rifle rounds
+Satu cukup. Kalau kena. | One is enough. If it hits.
+Baterai basah | Wet battery
+Alat kejut, isi 6. | For the stunner, 6 uses.
+Jangan dijilat. | Don't lick it.
+Perban | Bandage
+Untuk luka ringan. | For light wounds.
+Ikat yang kencang. | Tie it tight.
+Kotak obat | Medkit
+Untuk luka berat. | For bad wounds.
+Pemiliknya sudah tidak perlu. | The owner won't need it.
+Pinset | Tweezers
+Cabut gigi, 3 kali pakai. | Pulls teeth out, 3 uses.
+Tarik lurus. Jangan digoyang. | Pull straight. Don't wiggle.
+Lampu karbit | Carbide lamp
+Lihat lebih jauh 1 jalur. | See farther for 1 leg.
+Kadang lebih enak tidak lihat. | Sometimes it's nicer not to see.
+Kosong | Empty
+Cukup | Enough
+Gratis | Free
+{}, {} koin | {}, {} coins
+Beli | Buy
+Acak | Reroll
+Ambil | Take
+Bayar | Pay
+Tidak | No
+Kembali | Back
+{} Punyamu: {}. {}/{} dibeli. | {} You have: {}. Bought {}/{}.
+Punyamu: terpasang. {}/{} dibeli. | Yours: fitted. Bought {}/{}.
+Punyamu: terpasang, cadangan {}. {}/{} dibeli. | Yours: fitted, {} spare. Bought {}/{}.
+Punyamu: rusak. {}/{} dibeli. | Yours: broken. Bought {}/{}.
+Punyamu: rusak, cadangan {}. {}/{} dibeli. | Yours: broken, {} spare. Bought {}/{}.
+{} {}/{} dibeli. | {} Bought {}/{}.
+Pencet barangnya. | Tap an item.
+Tidak ada yang melihat. | Nobody is watching.
+Barang ini masih hangat. | This one is still warm.
+Ada nama orang di baliknya. | There's a name on the back.
+Barang lain. | Something else.
+Mau beli apa? | What are you buying?
+Titipan ibumu. Sekarang, mau beli apa? | From your mother. Now, what are you buying?
+Tidak ada orang. Barangnya masih di sini. | Nobody here. The goods still are.
+Di Tegalombo kamu tidak mengambil apa-apa. Ini untukmu. | You took nothing in Tegalombo. This is for you.
+Barang di Tegalombo milik mereka yang kamu tinggal. Bayar. | Those goods in Tegalombo belonged to the ones you left. Pay.
+Mereka menunggu semalaman. Yakin tidak mau bayar? | They waited all night. Sure you won't pay?
+Dia mematikan semua lampu. | He put out every light.
+# --- kereta
+Batu bara habis. | Out of coal.
+Meleset. Batu baranya tumpah. | Missed. The coal spilled.
+Keluar latihan | Quit training
+Layar depan | Main menu
+Dia sudah lewat. Lepas rem. | It's gone. Release the brake.
+Dia sudah lewat. | It's gone.
+Dia bosan dan pergi. | It got bored and left.
+Dia kabur, tapi corongnya hancur. | It fled, but the horn is wrecked.
+Corong baru terpasang. | New horn fitted.
+Peronnya kelewatan. Bayaran berkurang. | You overshot the platform. Less pay.
+Ada yang mengamuk di gerbong! | Something is loose in the coach!
+Pelankan. Biarkan dia lewat. | Slow down. Let it pass.
+Ada yang menyeberang di depan! | Something is crossing ahead!
+Ada yang menyeberang. Rem! | Something is crossing. Brake!
+Corongnya mati. Nyalakan dinamo. | The horn is dead. Start the dynamo.
+Listrik mati. Cek dinamonya. | Power's out. Check the dynamo.
+Dia menggerogoti kaca. Pakai corong. | It's gnawing the glass. Use the horn.
+Corong rusak. Berhenti untuk mengganti. | Horn broken. Stop to replace it.
+Tidak ada corong. Tahan saja. | No horn. Just hold on.
+Kereta mati. Nyalakan apinya. | The train died. Light the fire.
+Api mengecil. Isi tungkunya. | The fire is low. Feed it.
+Stasiun di depan. | Station ahead.
+Rem sekarang. | Brake now.
+Lepas rem untuk jalan. | Release the brake to go.
+Karcis diperiksa di gerbong. | Check tickets in the coach.
+Dia ikut turun! | It got off with them!
+Stasiun {}. | {} station.
+Tidak ada penumpang, tidak ada bayaran. | No passengers, no pay.
+Kelewatan {} meter, bayaran cuma {} koin. | Overshot by {} metres, only {} coins.
+Semua selamat | Everyone made it
+{} dari {} selamat | {} of {} made it
+{} dari {} selamat. | {} of {} made it.
+{}. +{} koin. | {}. +{} coins.
+Jalan lagi. | Moving again.
+Ulangi dari stasiun terakhir. | Retry from the last station.
+Mulai lagi dari awal. | Start over.
+Ulangi {} | Retry {}
+Dari awal | Start over
+Apinya padam | The fire went out
+Kamu menabraknya | You hit it
+Kacanya jebol | The glass broke
+Gerbongmu kosong | Your coach is empty
+Stasiun terakhirmu {}. | Your last station: {}.
+Stasiun pertama pun tidak sampai. | Not even the first station.
+Tidak ada lagi yang bisa kamu antar. {} | Nobody left to carry. {}
+Tidak ada lagi yang bisa kamu antar. | Nobody left to carry.
+Kali ini dia tidak mati. | This time it didn't die.
+Sesuatu masuk waktu gelap. | Something came in while it was dark.
+Satu orang hilang. Tersisa {}. | One person is gone. {} left.
+Barangmu utuh. | You keep your things.
+Lanjut jalan | Keep going
+Darah | Blood
+Kaca | Glass
+Batu | Coal
+Ke depan | To the front
+Ke tungku | To the furnace
+Lempar | Shovel
+Habis | Empty
+Listrik mati. Nyalakan dinamo. | Power's out. Start the dynamo.
+Memasang corong cadangan… | Fitting the spare horn…
+Rusak. Berhenti dulu. | Broken. Stop first.
+Rusak. Tidak ada cadangan. | Broken. No spare.
+Tidak ada yang mendengar. | Nobody is listening.
+Samakan biru dengan merah. | Match blue to red.
+Cocok! Keraskan volumenya. | Matched! Turn it up.
+Tahan! | Hold it!
+WebGL tidak aktif di sini | WebGL is off here
+# --- badan
+Kepala | Head
+Pandangan kabur. | Blurry sight.
+Badan | Body
+Darah tidak bisa penuh. | Blood can't be full.
+Tangan kiri | Left arm
+Isi peluru lambat. | Slow reload.
+Tangan kanan | Right arm
+Bidikan goyang. | Shaky aim.
+Kaki kiri | Left leg
+Jalan pincang. | You limp.
+Kaki kanan | Right leg
+Tekan H. | Press H.
+Pencet bar darah. | Tap the blood bar.
+{} luka. {} | {} hurt. {}
+Gigi menancap di {}! | A tooth stuck in your {}!
+Digigit! {} luka. | Bitten! {} hurt.
+Digigit! {} luka berat. | Bitten! {} badly hurt.
+Diseruduk! {} luka. | Rammed! {} hurt.
+Diseruduk! {} luka berat. | Rammed! {} badly hurt.
+Meledak! {} luka. | It blew up! {} hurt.
+Meledak! {} luka berat. | It blew up! {} badly hurt.
+Telingamu pecah! {} luka. | Your ears burst! {} hurt.
+Telingamu pecah! {} luka berat. | Your ears burst! {} badly hurt.
+Asam! {} luka. | Acid! {} hurt.
+Asam! {} luka berat. | Acid! {} badly hurt.
+Dipatuk! {} luka. | Pecked! {} hurt.
+Dipatuk! {} luka berat. | Pecked! {} badly hurt.
+Giginya tercabut. Sekarang balut. | The tooth is out. Now bandage it.
+{} sudah diobati. | {} treated.
+Ada gigi menancap. | A tooth is stuck in it.
+Tidak luka. | Not hurt.
+Luka ringan. | Light wound.
+Luka berat. | Bad wound.
+# --- lawan dan orang
+Dia roboh. | It's down.
+Itu bukan orang! | That's not a person!
+Dia manusia. | That's a human.
+Baterai habis. | Battery empty.
+Dia lumpuh. Habisi atau kabur. | It's stunned. Finish it or run.
+Dia manusia. Ongkosnya hangus. | That's a human. You lose the fare.
+Dia manusia. Sekarang dia kabur. | That's a human. Now they've run off.
+Koper | Suitcase
+Karung | Sack
+Tidak ada | None
+Ada yang di rel. Jangan ditinggal. | Something on the track. Don't leave.
+Tendang dia keluar pintu! | Kick it out the door!
+Dia di sini. | It's in here.
+Dia bukan orang! | That's not a person!
+Gerbongnya aman. | The coach is safe.
+Satu orang dimakan. | One person was eaten.
+Gerbongnya sunyi. | The coach is silent.
+Dia sudah pergi. | It's gone.
+Karcis malam | Night ticket
+Ke | To
+Kursi | Seat
+Bawaan | Luggage
+Kertas ini tadi punya orang. | This paper was someone's.
+Itu yang kamu mau, kan? | That's what you want, right?
+Baunya masih manusia. | It still smells human.
+Saya baca sendiri. Semua hurufnya. | I read it myself. Every letter.
+Ini karcis saya. | Here's my ticket.
+Sebentar. Ini. | One moment. Here.
+Masih jauh, Mas? | Still far, sir?
+Silakan diperiksa. | Go ahead, check it.
+Tadi ada yang jalan di atap. | Someone was walking on the roof.
+Kursi {}. Berikutnya {}. | Seat {}. Next stop {}.
++{} koin. | +{} coins.
+Mundur! | Get back!
+Stasiun di depan. Balik ke kabin! | Station ahead. Back to the cab!
+Remnya belum ditarik! | The brake isn't on!
+Kaca kabin digerogoti! | The cab glass is being gnawed!
+Api mengecil. Balik ke kabin. | The fire is low. Back to the cab.
+Ikuti kabelnya. | Follow the cable.
+Putar engkol dinamonya. | Turn the dynamo crank.
+Dinamonya di ujung lorong belakang. | The dynamo is down the rear corridor.
+Ada yang mengamuk di depan! | Something is loose up front!
+Balik ke depan. | Head back to the front.
+Cocokkan karcis dengan orangnya. | Match each ticket to its owner.
+Semua sudah diperiksa. | Everyone is checked.
+Dia menerkam penumpang! | It's attacking a passenger!
+Dia selamat. | They're safe.
+Dia jatuh ke rel. | It fell onto the track.
+Tujuan? | Where to?
+Bawaan? | Luggage?
+Kenapa malam? | Why at night?
+Ke {}. Adik saya menunggu di sana. | To {}. My brother is waiting there.
+Ke {}. | To {}.
+{}. Kalau masih ada yang jemput. | {}. If anyone still comes to meet me.
+Pulang ke {}. Sudah tiga hari saya di sini. | Home to {}. I've been here three days.
+Asal jangan di peron ini. {} boleh. | Anywhere but this platform. {} is fine.
+{}. Tolong jangan berhenti di tengah sawah lagi. | {}. Please don't stop in the rice fields again.
+Turun di {}. Rumah saya dekat situ. | Off at {}. My house is near there.
+{}. {}. {}. Begitu cara bilangnya? | {}. {}. {}. Is that how you say it?
+Ke {}. Eh, {}. Maaf, saya mengantuk. | To {}. No, {}. Sorry, I'm sleepy.
+{}, kalau tempat itu masih ada. | {}, if that place still exists.
+Koper ini. Isinya baju. | This suitcase. Just clothes.
+Koper. Berat, isinya buku. | A suitcase. Heavy, it's books.
+Koper punya bapak saya. Jangan dibuka. | My father's suitcase. Don't open it.
+Beras sekarung, buat ibu. | A sack of rice, for my mother.
+Karung ini ubi. Mau? | This sack is cassava. Want some?
+Karung. Isinya arang. | A sack. It's charcoal.
+Tidak bawa apa-apa. Tadi buru-buru. | Nothing. I was in a hurry.
+Cuma badan sama karcis. | Just me and my ticket.
+Tas saya ketinggalan. Biar saja. | I left my bag. Never mind it.
+Kereta siang tidak pernah datang. | The day train never comes.
+Saya dengar suara dari gudang. Ayo cepat. | I heard something in the shed. Hurry.
+Anak saya demam. Harus sampai pagi ini. | My child has a fever. I must arrive by morning.
+Saya salah lihat jam. Sekarang menyesal. | I misread the clock. I regret it now.
+Lebih baik di kereta daripada di sini. | Better on the train than here.
+Kemarin keretanya lewat begitu saja. | Yesterday the train went right past.
+Semalam saya melambai. Tidak ada yang berhenti. | I waved last night. Nobody stopped.
+Mereka datang setelah ada yang mati di rel. | They came after something died on the track.
+Semalam adik saya menyusuri rel. Belum pulang. | My brother walked the track last night. He isn't back.
+Semalam ada yang besar di rel. Bukan orang. | Something big was on the track last night. Not a person.
+Saya takut tidur di stasiun. | I'm scared to sleep at the station.
+Ke dalam. | Inside.
+Ke tempat kalian duduk rapat-rapat. | To where you all sit close together.
+Saya ikut yang hangat saja. | I'll go wherever it's warm.
+Rel ini masuk ke mulut siapa? | Whose mouth does this track lead into?
+Tidak bawa apa-apa. | Nothing.
+Karung beras. Lihat, karung. | A rice sack. See, a sack.
+Koper. Ini koper saya. | A suitcase. This is my suitcase.
+Koper ini. Berat sekali. | This suitcase. Very heavy.
+Karung ini isinya ubi. | This sack is cassava.
+Gigi. Banyak. | Teeth. Lots.
+Tangan ini. Tapi cuma pinjam. | This hand. But it's only borrowed.
+Isinya masih bergerak. | It's still moving in there.
+Malam? Saya kira warnanya memang begini. | Night? I thought it was always this color.
+Belum makan orang. Maksud saya, belum makan. | I haven't eaten anyone. I mean, I haven't eaten.
+Jantungmu keras sekali. Enak. | Your heart is so loud. Lovely.
+Yang lain sudah turun. Ke bawah. | The others got off. Down below.
+Mata saya baru. Belum terbiasa. | My eyes are new. I'm not used to them.
+Terserah kereta ini mau ke mana. | Wherever this train is going.
+Pulang. Sudah lama sekali tidak pulang. | Home. I haven't been home in so long.
+Tempat yang ada orangnya. | Somewhere with people.
+Bapak lebih tahu dari saya. | You'd know better than I do, sir.
+Bukan punya saya. Ada yang titip. | Not mine. Someone left it with me.
+Jangan dibuka. Tolong. | Don't open it. Please.
+Lebih berat dari tadi sore. | Heavier than it was this evening.
+Jangan dicium. Sudah agak lama. | Don't smell it. It's been a while.
+Tadi masih bergerak. Ayam, Mas. | It was moving earlier. A chicken, sir.
+Punya suami saya. Dia tidak jadi ikut. | My husband's. He isn't coming after all.
+Sudah saya buang di sawah. | I threw it in the rice field.
+Tadi ada. Sekarang tidak ada. | I had it. Now I don't.
+Tangan saya kosong. Lihat. | My hands are empty. Look.
+Saya tidak ingat jalan ke sini. | I don't remember how I got here.
+Siang saya tidak kuat keluar. | I can't bear going out by day.
+Ada yang mengikuti saya. Mirip saya. | Something is following me. It looks like me.
+Saya sudah menunggu sejak kemarin malam. | I've been waiting since last night.
+Kemarin Mas melihat saya. Mas tidak berhenti. | You saw me yesterday, sir. You didn't stop.
+Dari tadi saya di sini. Bapak saja yang baru lihat. | I've been here all along. You just noticed, sir.
+Lapar, Pak. Di kereta ada makanan? | I'm hungry, sir. Is there food on the train?
+Lampunya hampir mati semua. | Almost every light is out.
+Tempat ini sudah lama ditutup. | This place closed long ago.
+batu bara | coal
+koin | coins
+peluru | shells
+peluru senapan | shotgun shells
+peluru panjang | rifle rounds
+baterai | battery
+perban | bandage
+kotak obat | medkit
+pinset | tweezers
+dempul kaca | glass putty
+{} didapat. | Got: {}.
++{} {}. | +{} {}.
+Dempul. Kaca tambah 25%. | Putty. Glass +25%.
+Tidak bisa. Dia masih mengejar. | Can't. It's still after you.
+Dia masih duduk di sana. Yakin? | She's still sitting there. Sure?
+Belum ada yang naik. Yakin? | Nobody has boarded. Sure?
+Tanganmu luka. Busur apinya menyempit. | Your arm is hurt. The fire arc shrinks.
+Permisi. Ini kereta malam? | Excuse me. Is this the night train?
+Masih ada tempat? | Any room left?
+Akhirnya ada yang datang. | Someone came at last.
+Saya boleh naik? | May I board?
+{} orang naik. | {} aboard.
+Itu ibumu. Dia lari darimu. | That's your mother. She ran from you.
+Peluru habis. | Out of ammo.
+Dahinya kebal. Buat dia menabrak. | Its forehead is armored. Make it crash.
+Itu ibumu. | That was your mother.
+Itu orang. | That was a person.
+Dia buta. Dia mengejar langkahmu. | It's blind. It follows your steps.
+Dia pusing. Tembak! | It's dazed. Shoot!
+Peluru habis. Tendang! | Out of ammo. Kick!
+Ragu? Naikkan dulu, karcisnya bisa diperiksa. | Unsure? Let them on, check the ticket later.
+Cari batu bara dan periksa penumpang. | Find coal and check the passengers.
+Sisa {} orang belum diperiksa. | {} people left to check.
+Batu bara menipis. | Coal is running low.
+Saatnya berangkat. | Time to leave.
+Peronnya kosong | The platform is empty
+Kamu dimakan | You were eaten
+Bangun | Wake up
+Isi, {} di laras, {} cadangan | Reload, {} loaded, {} spare
+Setrum, baterai {} | Stun, battery {}
+Ganti ke senapan dua laras | Switch to shotgun
+Ganti ke senapan panjang | Switch to rifle
+Ambil {} | Take {}
+Ke lorong listrik | To the power corridor
+Bicara | Talk
+Periksa karcis | Check ticket
+Ke gerbong penumpang | To the coach
+Ke kabin | To the cab
+Lihat kiosnya | Look at the kiosk
+Belanja | Shop
+Berangkat ({}) | Depart ({})
+# --- cerita
+satu koper | one suitcase
+satu karung | one sack
+tangan kosong | empty hands
+sawo | sapodilla
+mangga | mango
+jambu | guava
+Kamu kembali ke sini. | You're back here.
+Tiga orang menunggu. | Three people are waiting.
+Buku dinas masinis | Driver's logbook
+kemarin | yesterday
+lewat langsung | did not stop
+Sebelum Kedungrejo aku menabrak | Before Kedungrejo I hit
+sesuatu. Monster, atau orang. | something. A monster, or a person.
+Aku takut. Aku tidak berhenti. | I was afraid. I did not stop.
+Jebres: ibu tua, {}. | Jebres: old woman, {}.
+Dia melambai kepadaku. | She waved at me.
+Simpan | Keep it
+Ibu memanggilku {}. | Mother calls me {}.
+Ibu membawa {}. | Mother carries {}.
+Pohon {} di depan rumah. | A {} tree in front of the house.
+Kemarin kereta ini tidak berhenti. | Yesterday this train didn't stop.
+kemarin keretamu tidak berhenti. | yesterday your train didn't stop.
+Ibu masih di Jebres. | I am still in Jebres.
+Ibu tunggu. | I'll wait. Mother
+Surat dari ibu. | A letter from Mother.
+Baca surat | Read letter
+Saya {}. | I'm {}.
+Saya {}. Satu dari kami bukan orang. | I'm {}. One of us isn't human.
+Matikan mesin | Stop the generator
+Nyalakan mesin listrik | Start the generator
+Lampunya nyala. Suaranya keras. | The lights are on. It's loud.
+Gelap lagi. Sunyi. | Dark again. Quiet.
+Angkat telepon | Answer the phone
+Yang tertinggal di sini: | The ones left behind here:
+Yang satu lagi bukan orang. | The other one isn't human.
+Itu tulisan tanganku. | That's my handwriting.
+Balik | Turn over
+Baca buku dinas | Read the logbook
+Akhirnya kamu berhenti. | You stopped at last.
+Ibu ingat aku? | Remember me?
+Bawa apa? | What's that?
+Rumah kita? | Our house?
+Ibu lupa namanya. Tapi ibu ingat wajahmu. | I forgot the name. But I remember your face.
+{}. Anak ibu. | {}. My boy.
+Koper ini saja. Dari dulu cuma ini. | Just this suitcase. It's all I ever had.
+Karung ini. Ubi, kesukaanmu. | This sack. Cassava, your favorite.
+Tidak bawa apa-apa. Ibu cuma mau pulang. | Nothing. I just want to go home.
+Ibu lupa. Sudah lama sekali di sini. | I forget. I've been here so long.
+Yang ada pohon {}-nya. Masih berbuah. | The one with the {} tree. It still bears fruit.
+Listriknya padam. | The power is out.
+Dua orang itu sama persis. | Those two look exactly alike.
+Ssst. Ada yang tidur. | Shh. Something is asleep.
+Tidak ada penjualnya. | There's no shopkeeper.
+Penjualnya menunggumu. | The shopkeeper is waiting for you.
+Cuma satu orang di sini. | Only one person here.
+Ada surat untukmu di kantor. | There's a letter for you in the office.
+Buku dinasmu tertinggal di kantor. | Your logbook is in the office.
+Buka kedok yang namanya tidak disebut. | Unmask the one who wasn't named.
+Teleponnya berdering. | The phone is ringing.
+Cari mesin listriknya. | Find the generator.
+Jalan pelan. Tahan Shift. | Walk softly. Hold Shift.
+Jalan pelan. Geser sedikit saja. | Walk softly. Push the stick gently.
+Tanyai dia dulu. | Ask her first.
+Saatnya pulang. | Time to go home.
+Dia bangun! | It woke up!
+Suara mesinnya didengar. | Something heard the generator.
+Dia bergerak. | It stirred.
+Dia datang! | It's coming!
+Itu bukan kamu! | That isn't you!
+Rumah kita, di balik foto: | Our house, on the back of the photo:
+Pohon {} ini kutanam | I planted this {} tree
+waktu kamu lahir. | when you were born.
+Pulanglah. | Come home.
+Pulang | Home
+Kamu berhenti. Ibu pulang. | You stopped. Mother came home.
+Ditunggu | Awaited
+Yang di bangku bukan ibu. Ibu menunggu di dalam. | The one on the bench wasn't her. Mother was waiting inside.
+Bukan ibu | Not Mother
+Yang duduk di gerbong bukan ibumu. | The one in the coach is not your mother.
+Tertinggal | Left behind
+Itu ibumu. Kamu meninggalkannya lagi. | That was your mother. You left her again.
+{} dari {} orang lain sampai. | {} of {} others arrived.
+Akhir yang sudah kamu lihat: {} dari 4. | Endings seen: {} of 4.
+Ke layar depan | To the main menu
+Berangkat: {} | Leaving in: {}
+Bising | Noise
+Listrik nyala lagi. | The power is back.
+Putar lagi ({}/{}) | Turn again ({}/{})
+Putar engkol | Turn the crank
+# --- Ferrox
+Dia berhenti meraung. | It stopped roaring.
+Dia sadar lagi. | It came to again.
+Ada lampu di rel yang sama. | A light, on the same track.
+Itu bukan kereta. | That's not a train.
+Kembali ke depan! | Back to the front!
+Lepas rem dulu. | Release the brake first.
+Rem tepat waktu dia melompat. | Brake right when it leaps.
+Rem! | Brake!
+Dia meraung. Pakai corong! | It's roaring. Use the horn!
+Satu lagi! | One more!
+Lempar tepat di busur merah. | Shovel right on the red arc.
+Dia pening. Ke tungku! | It's dazed. To the furnace!
+Tabrak! | Ram it!
+Rem lebih cepat. | Brake sooner.
+Luput! | Missed!
+Buka katup uap | Open the steam valve
+Uapnya terbuang. | The steam was wasted.
+Pelurunya mental. Pakai katup uap. | Bullets bounce off. Use the steam valves.
+Tangannya kaku. | Its arm locked up.
+Lampunya padam. Ada yang duduk di bangku. | The light is out. Someone sits on the bench.
+Jebres tinggal puing. | Jebres is rubble.
+Dia di atas kereta. | It's on top of the train.
+Menghindar! | Dodge!
+Pancing tangannya ke dekat katup. | Lure its arm to a valve.
+Jauhi cahayanya. | Stay out of its light.
+Tangannya tersangkut. Buka katupnya! | Its arm is stuck. Open the valve!
+Tendang intinya! | Kick its core!
+Tetap di situ. | Stay there.
+Berlindung dari apinya! | Take cover from the fire!
+Ferrox menang | Ferrox wins
+Lukanya tidak sembuh. Lukamu bisa. | Its wounds don't heal. Yours do.
+Ulang dari pertarungan ini. | Retry from this fight.
+Lawan lagi | Fight again
+# --- cutscene
+Kemarin malam. | Last night.
+Kamu menabrak sesuatu. | You hit something.
+Kamu tidak turun untuk melihat. | You didn't get down to look.
+Kamu ketakutan. | You were terrified.
+Kamu tidak berani berhenti. | You didn't dare to stop.
+Delapan stasiun kamu lewati. | You passed eight stations.
+Di tiap peron ada yang menunggu. | On every platform, someone was waiting.
+Yang terakhir melambai kepadamu. | The last one waved at you.
+Malam ini kamu kembali. | Tonight you return.
+Kali ini, berhenti. | This time, stop.
+Sampai di Jebres sebelum pagi. | Reach Jebres before morning.
+Buku dinasmu. | Your logbook.
+Semuanya lewat langsung. | You stopped for none of them.
+Itu tulisan tanganmu. | That is your handwriting.
+Ada masinis lain di peron ini. | There's another driver on this platform.
+Dia memakai wajahmu. | He is wearing your face.
+Jebres sudah kelihatan. | Jebres is in sight.
+Stasiunnya tinggal puing. | The station is rubble.
+Fajar di Jebres. | Dawn in Jebres.
+Ibu ikut denganmu. | Mother comes with you.
+Ibu tertidur di kursinya. | Mother falls asleep in her seat.
+Kalian pulang. | You're both going home.
+Yang duduk di sini bukan ibu. | The one sitting here isn't Mother.
+Lalu ibu di mana? | Then where is she?
+Ibu keluar dari ruang tunggu. | Mother steps out of the waiting room.
+Dia menunggu semalaman. | She waited all night.
+Ibu tidak bertanya apa-apa. | Mother doesn't ask anything.
+Ibu tidak bernapas. | Mother isn't breathing.
+Ibumu baru keluar dari ruang tunggu. | Your mother has just left the waiting room.
+Keretamu sudah pergi. | Your train has already gone.
+Dia benar-benar ibumu. | She really was your mother.
+Sekali lagi, keretamu pergi. | Once again, your train leaves.
+Di luar mulai terang. | It's getting light outside.
+Kursi ibu tetap kosong. | Mother's seat stays empty.
+Lewati | Skip
+Pembuka | Opening
+Buku dinas | Logbook
+Wajahmu | Your face
+Jebres runtuh | Jebres in ruins
+Bos | Boss
+Ferrox di kereta | Ferrox, train
+Ferrox di peron | Ferrox, platform
+Putar semua | Play all
+Stasiun | Station
+Listrik padam | Power out
+Tanpa penjual | No shopkeeper
+Orang kembar | The twins
+Monster tidur | Sleeping monster
+Utang ditagih | Debt collected
+Ibu di Jebres | Mother in Jebres
+Di rel | On the rails
+Dinamo mati | Dead dynamo
+Gerbong mengamuk | Coach attack
+Coba | Try
+Daftar cutscene | Cutscene list
+# --- buku
+Makhluk | Creatures
+Menyeberangi rel di depan kereta. | Crosses the track ahead of the train.
+Rem sampai dia lewat. | Brake until it has passed.
+Menempel di kaca dan menggerogotinya. | Clings to the glass and gnaws it.
+Samakan nada corong, lalu keraskan. | Match the horn's tone, then turn it up.
+Keluar dari kulit penyamar, lalu merangkak mengejar. | Bursts from an impostor's skin, then crawls after you.
+Tembak dari dekat, tendang kalau menempel. | Shoot up close, kick if it grabs you.
+Buta. Dia mendengar langkahmu. | Blind. It hears your steps.
+Biarkan dia menabrak tembok, lalu tembak. | Let it hit a wall, then shoot.
+Suaranya membuat kepalamu pusing. | Its voice makes your head spin.
+Menyingkir dari gelombangnya. | Step out of its waves.
+Menabrakkan diri dan menyebar racun. | Crashes into you and spreads poison.
+Tembak selagi jauh. | Shoot it while it's far.
+Menukik ke bawah, lalu naik lagi. | Dives down, then climbs again.
+Hindari, lalu tendang waktu dia terkapar. | Dodge, then kick it while it's down.
+Penyamar | Impostor
+Memakai kulit orang dan ikut mengantre. | Wears a person's skin and joins the queue.
+Tanyai di peron, cek karcisnya di gerbong. | Question it on the platform, check its ticket aboard.
+Masinis lain | The other driver
+Memakai wajahmu. | Wears your face.
+Dia diam selama kamu melihatnya. | It stays still while you watch.
+Penjual | Shopkeeper
+Tangannya tidak pernah terlihat. | You never see the hands.
+Jangan berutang kepadanya. | Don't owe him anything.
+Memakan rel, kereta, dan stasiun. | Eats track, trains and stations.
+Uap panas membuka dadanya. | Hot steam opens its chest.
+Barang | Items
+Senapan | Shotgun
+Senapan panjang | Rifle
+Alat kejut | Stunner
+Dua laras, kuat dari dekat. | Two barrels, strong up close.
+Satu peluru, tembus dari jauh. | One round, pierces from afar.
+Melumpuhkan sebentar. | Stuns for a moment.
+Dari jauh hampir tidak terasa. | Barely stings from a distance.
+Diam dulu supaya bidikannya tepat. | Stand still to steady your aim.
+Hemat. Baterainya sedikit. | Save it. The battery is small.
+Batu bara | Coal
+Corong | Horn
+Tanda | Signs
+Leher miring | Bent neck
+Kepalanya terkulai ke satu sisi. | The head hangs to one side.
+Orang tidak bisa begitu. | People can't do that.
+Tatapan | The stare
+Matanya terus mengikutimu. | The eyes keep following you.
+Orang yang cemas juga bisa begini. | Nervous people do this too.
+Tersentak | Twitching
+Badannya bergerak sendiri. | The body jerks on its own.
+Orang yang kedinginan juga bisa begini. | Cold people do this too.
+Tidak bernapas | Not breathing
+Dadanya tidak naik turun. | The chest doesn't rise.
+Lihat agak lama. | Watch for a while.
+Kaki terbalik | Backward feet
+Tumitnya ada di depan. | The heels are in front.
+Intip di bawah jariknya. | Peek under the batik skirt.
+Karcis salah | Wrong ticket
+Satu barisnya tidak cocok. | One line doesn't match.
+Luntur belum tentu palsu. | Faded doesn't mean fake.
+Dicatat di buku | Added to the guide
+Belum ditemui | Not met yet
+Ditemui {} kali | Times met: {}
+{} dari {} tercatat | {} of {} recorded
+Rahasia | Secret
+Terbuka sendiri nanti. | It will reveal itself.
+{} dari {} | {} of {}
+Lembar {}/{} | Page {}/{}
+# --- pencapaian
+Lulus | Graduate
+Selesaikan latihan. | Finish the training.
+Kali ini berhenti | This time, stop
+Naikkan penumpang pertama. | Take your first passenger.
+Bukan orang | Not a person
+Buka kedok satu penyamar. | Unmask one impostor.
+Mata tajam | Sharp eyes
+Buka sepuluh kedok. | Unmask ten.
+Karcis! | Ticket!
+Temukan satu karcis palsu. | Find one fake ticket.
+Maaf, ya | So sorry
+Tuduh orang yang salah. | Accuse the wrong person.
+Silakan lewat | After you
+Rem sampai Tharvok lewat. | Brake until Tharvok passes.
+Nada sumbang | Off key
+Usir Vitracore dengan corong. | Drive off Vitracore with the horn.
+Salah tabrak | Wrong target
+Buat Bashor menabrak tembok. | Make Bashor hit a wall.
+Sepatu dinas | Work boots
+Habisi monster dengan tendangan. | Finish a monster with a kick.
+Turun di jalan | Early stop
+Tendang monster keluar gerbong. | Kick a monster out of the coach.
+Langit bersih | Clear skies
+Habisi ketiga jenis kelelawar. | Kill all three kinds of bat.
+Terang lagi | Light again
+Nyalakan dinamo yang mati. | Restart the dead dynamo.
+Ssst | Shh
+Berangkat tanpa membangunkannya. | Leave without waking it.
+Tangan bersih | Clean hands
+Jangan ambil barang di kios kosong. | Take nothing from the empty kiosk.
+Lunas | Paid up
+Bayar utangmu ke penjual. | Pay the shopkeeper what you owe.
+Bukan aku | Not me
+Lolos dari masinis lain. | Escape the other driver.
+Kantong berat | Heavy pockets
+Pegang 500 koin. | Hold 500 coins.
+Masinis teladan | Model driver
+Tamat tanpa kelewatan peron. | Finish without overshooting.
+Semua sampai | All arrived
+Tamat, semua orang selamat. | Finish with everyone alive.
+Tanpa peluru | No bullets
+Tamat tanpa menembak. | Finish without firing.
+Ibu pulang bersamamu. | Mother goes home with you.
+Kamu tahu siapa yang bukan ibu. | You knew who wasn't Mother.
+Kamu salah menjemput. | You picked up the wrong one.
+Kamu pergi lagi. | You left again.
+Empat malam | Four nights
+Lihat keempat akhir. | See all four endings.
+Buku penuh | Full guide
+Lengkapi buku panduan. | Complete the guidebook.
+Lampu padam | Lights out
+Kalahkan Ferrox. | Defeat Ferrox.
+Tangan kosong | Bare hands
+Kalahkan Ferrox tanpa menembak. | Defeat Ferrox without firing.
+Pencapaian | Achievements
+# --- layar depan dan jeda
+Panduan | Guide
+Latihan | Training
+Setelan | Settings
+Suara nyala | Sound on
+Suara mati | Sound off
+Layar penuh | Full screen
+Perkecil | Exit full screen
+Ketuk untuk masuk | Tap to enter
+Menyalakan ketel… | Lighting the boiler…
+Ada kejutan, kilat, dan suara keras. | Contains jump scares, flashes and loud noise.
+Miringkan ponselmu ke kiri. | Tilt your phone to the left.
+Lanjut: {} | Continue: {}
+Lanjut | Resume
+Mulai | Start
+Hapus simpanan? | Erase save?
+Yakin keluar? | Really quit?
+Jeda | Paused
+Tutup | Close
+Berikutnya | Next
+Berangkat | Depart
+Kembalikan | Reset
+Selesai | Done
+Keluar | Quit
+Semua berurutan | All in order
+Pertama kali? | First time?
+Ada latihan, lima bagian pendek. | There's training, in five short parts.
+Latihan dulu | Train first
+Langsung main | Just play
+jalan | walk
+jalan pelan | walk softly
+Klik | Click
+tembak | shoot
+Klik kanan, Q | Right click, Q
+setrum | stun
+tendang | kick
+isi peluru | reload
+Roda, X | Wheel, X
+ganti senapan | switch gun
+pakai, bicara | use, talk
+badan | body
+Rem | Brake
+Tembak | Shoot
+Tendang | Kick
+Ke gerbong | To the coach
+Naik | Let on
+Kedok! | Unmask!
+Sah | Valid
+Nada | Tone
+Volume | Volume
+Spasi | Space
+Kabin lokomotif uap di malam hari. Geser untuk menengok. | A steam engine cab at night. Drag to look around.
+Keadaan badan | Body condition
+Karcis penumpang | Passenger's ticket
+Bicara dengan penumpang | Talking to a passenger
+Luka di badanmu | Your wounds
+Gambar badan. Pencet bagian yang mau diobati. | Body chart. Tap the part to treat.
+Lempar batu bara saat jarum di busur merah | Shovel coal while the needle is on the red arc
+Gelombang monster merah dan gelombang corong biru | The monster's red wave and the horn's blue wave
+Kertas yang sedang dibaca | The paper you're reading
+Kios stasiun | Station kiosk
+Tawaran latihan | Training offer
+Buku panduan | Guidebook
+# --- latihan
+Ke Jebres. | To Jebres.
+Koper ini saja. | Just this suitcase.
+Dari kemarin malam. | Since last night.
+Peron | Platform
+Geser analog untuk jalan. | Drag the stick to walk.
+Jalan dengan W A S D. | Walk with W A S D.
+Geser layar untuk menengok. | Drag the screen to look.
+Gerakkan mouse untuk menengok. | Move the mouse to look.
+Ambil karung batu bara itu. | Pick up that sack of coal.
+Dekati orang itu, lalu tanyai. | Go to that person and ask.
+Jawabannya wajar. Pencet Naik. | Sounds normal. Press Let on.
+Yang ini lehernya miring. Buka kedoknya. | This one's neck is bent. Unmask it.
+Ke mana saja. | Anywhere.
+Ini berisi daging. | This one has meat in it.
+Selalu di sini. | Always here.
+Tembak! Tendang kalau dia menempel. | Shoot! Kick if it gets close.
+Klik untuk menembak, F untuk menendang. | Click to shoot, F to kick.
+Isi lagi pelurumu. | Reload your gun.
+Isi peluru dengan R. | Reload with R.
+Naik ke lokomotif. | Board the engine.
+Luka dan kios | Wounds, kiosk
+Kakimu luka. Pencet bar darah. | Your leg is hurt. Tap the blood bar.
+Kakimu luka. Tekan H. | Your leg is hurt. Press H.
+Luka ringan: perban. | Light wound: bandage.
+Luka ringan: perban. Tekan 1. | Light wound: bandage. Press 1.
+Luka berat: kotak obat. | Bad wound: medkit.
+Luka berat: kotak obat. Tekan 2. | Bad wound: medkit. Press 2.
+Ada gigi menancap. Cabut dengan pinset. | A tooth is stuck. Use the tweezers.
+Ada gigi menancap: pinset. Tekan 3. | A tooth is stuck: tweezers. Press 3.
+Lukanya belum tertutup. Balut. | Still open. Bandage it.
+Lukanya belum tertutup. Tekan 1. | Still open. Press 1.
+Tutup, lalu datangi kios. | Close this, then go to the kiosk.
+Pencet corong cadangan. | Tap the spare horn.
+Pilih corong cadangan. Tekan 1. | Pick the spare horn. Press 1.
+Bayarnya pakai koin. Beli. | You pay with coins. Buy it.
+Bayarnya pakai koin. Tekan E. | You pay with coins. Press E.
+Tidak cocok? Acak, makin sering makin mahal. | Nothing good? Reroll, it costs more each time.
+Tidak cocok? Acak dengan R, makin mahal. | Nothing good? Reroll with R, costs go up.
+Kembali ke peron. | Go back to the platform.
+Kembali dengan Q. | Go back with Q.
+Kereta | Train
+Apinya kecil. Pencet Ke tungku. | The fire is low. Go to the furnace.
+Apinya kecil. Pencet S. | The fire is low. Press S.
+Lempar saat jarum di busur merah. | Shovel when the needle hits the red arc.
+Tekan Spasi saat jarum di busur merah. | Press Space when the needle hits the red arc.
+Kembali ke depan. | Back to the front.
+Kembali ke depan dengan S. | Back to the front with S.
+Ada yang menyeberang. Tarik rem! | Something is crossing. Pull the brake!
+Ada yang menyeberang. Tekan Spasi! | Something is crossing. Press Space!
+Tahan. Biarkan dia lewat. | Hold. Let it pass.
+Dia sudah lewat. Lepas remnya. | It's gone. Release the brake.
+Dia sudah lewat. Lepas rem dengan Spasi. | It's gone. Release with Space.
+Ada yang menempel di kaca. Pencet corong. | Something is on the glass. Tap the horn.
+Ada yang menempel di kaca. Tekan F. | Something is on the glass. Press F.
+Samakan biru dengan merah, lalu keraskan. | Match blue to red, then turn it up.
+A D menyamakan nada, W mengeraskan. | A D match the tone, W turns it up.
+Corongnya hancur sekali pakai. Rem sampai berhenti. | A horn breaks after one use. Brake to a stop.
+Corongnya hancur sekali pakai. Rem dengan Spasi. | A horn breaks after one use. Brake with Space.
+Pencet corong. Cadangannya terpasang sendiri. | Tap the horn. The spare fits itself.
+Tekan F. Cadangannya terpasang sendiri. | Press F. The spare fits itself.
+Corong siap. Lepas rem. | Horn ready. Release the brake.
+Corong siap. Lepas rem dengan Spasi. | Horn ready. Release with Space.
+Stasiun di depan. Rem sampai berhenti. | Station ahead. Brake to a stop.
+Stasiun di depan. Rem dengan Spasi. | Station ahead. Brake with Space.
+Karcis | Tickets
+Karcis ada di gerbong. Lewat tungku. | Tickets are in the coach, past the furnace.
+Karcis ada di gerbong. S, lalu E. | Tickets are in the coach. S, then E.
+Dekati penumpang, minta karcisnya. | Go to a passenger, ask for the ticket.
+Dekati penumpang, minta karcisnya dengan E. | Go to a passenger, press E for the ticket.
+Cocokkan tujuan, kursi, dan bawaannya. | Match the stop, seat and luggage.
+Semua cocok. Sahkan, dapat 3 koin. | All correct. Press Valid for 3 coins.
+Nomor kursinya tidak cocok. Pencet Kedok. | The seat number is wrong. Unmask it.
+Berdiri di seberang pintu, tendang dia keluar! | Stand across from the door, kick it out!
+Berdiri di seberang pintu, tendang dengan F! | Stand across from the door, kick with F!
+Penumpang selamat = koin. Balik ke kabin. | Safe passengers = coins. Back to the cab.
+Listrik mati | Power out
+Listrik mati. Lampu dan corong ikut mati. | Power's out. So are the lights and horn.
+Pencet Ke gerbong. | Press To the coach.
+Masuk gerbong dengan E. | Enter the coach with E.
+Dinamonya di ujung belakang. Buka pintunya. | The dynamo is at the far end. Open the door.
+Selalu ada yang menjaga. Tendang dia. | Something always guards it. Kick it.
+Selalu ada yang menjaga. Tendang dengan F. | Something always guards it. Kick with F.
+Putar engkolnya empat kali. | Turn the crank four times.
+Listrik nyala lagi. Balik ke kabin. | Power's back. Return to the cab.
+Bagus. | Good.
+{} langkah | {} steps
+# --- setelan
+Mati | Off
+Nyala | On
+Kontrol | Controls
+Kepekaan geser | Swipe speed
+Kepekaan mouse | Mouse speed
+Kepekaan membidik | Aiming speed
+Balik atas bawah | Invert up/down
+Ukuran tombol | Button size
+Letak analog | Stick side
+Kiri | Left
+Kanan | Right
+Gambar | Display
+Kecerahan | Brightness
+Kehalusan | Detail
+Kasar | Rough
+Biasa | Normal
+Halus | Fine
+Lebar pandang | Field of view
+Goyangan kamera | Camera shake
+Batas gambar | Frame limit
+Bebas | None
+Penghitung fps | FPS counter
+Suara | Sound
+Semua | Master
+Musik | Music
+Jeritan orang | Screams
+Dengung tegang | Tension hum
+Permainan | Game
+Bahasa / Language | Language
+Kesulitan | Difficulty
+Santai | Easy
+Sulit | Hard
+Petunjuk | Hints
+Bidikan | Crosshair
+Silang | Cross
+Titik | Dot
+Teks | Text
+Diketik | Typed
+Langsung | Instant
+Getar | Vibration
+RUSAK | BROKEN
