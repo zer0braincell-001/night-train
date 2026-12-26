@@ -736,7 +736,7 @@ export function build(name) {
 /* Pasca-proses: satu jalur ringkas, shader berbeda per gaya           */
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const COMMON = `
- precision highp float; varying vec2 vUv; uniform sampler2D tC, tD, tN, tA; uniform vec2 res; uniform mat4 iP; uniform float px, t, lk, dt2;
+ precision highp float; varying vec2 vUv; uniform sampler2D tC, tD, tN, tA; uniform vec2 res; uniform mat4 iP; uniform float px, t, lk, dt2, tr;
  float lin(vec2 u){ float d = texture2D(tD,u).x; vec4 v = iP * vec4(u*2.-1., d*2.-1., 1.); return -v.z/v.w; }
  vec3 col(vec2 u){ return texture2D(tC,u).rgb; }
  vec3 s(vec3 c){ c = clamp(c,0.,1.); return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308,c)); }
@@ -752,7 +752,7 @@ const POST = {
     vec3 luka(vec3 c){ if(lk < .01) return c; vec2 p = vUv*vec2(res.x/res.y,1.); float k = lk + dt2*.10*lk; c = mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.06,.92,.90), c, 1.-k*.55); vec2 q = abs(vUv-.5)*2.; float e = pow(pow(q.x,2.6)+pow(q.y,2.6),1./2.6), n = vn(p*7.)*.55+vn(p*17.)*.30+vn(p*41.)*.15; float v = smoothstep(1.08-k*.30, 1.24-k*.25, e+(n-.5)*.58);
       float cx = floor(p.x*34.), r = h1(vec2(cx,3.)); if(r > .62){ float l = (r-.62)*2.6*k*(.45+.9*abs(vUv.x-.5)*2.), w = abs(fract(p.x*34.)-.5), y = 1.-vUv.y; v = max(v, step(y, l)*step(w, .34*(1.-y/max(l,.01)*.55))*.95); v = max(v, 1.-smoothstep(.30,.42,length(vec2(fract(p.x*34.)-.5,(y-l)*34.*.55)))); }
       vec2 g = p*9.; vec2 i = floor(g); float a = h1(i+7.); vec2 o = vec2(h1(i),h1(i+3.))*.6+.2; v = max(v, step(1.-k*.30*smoothstep(.35,1.,e), a)*(1.-smoothstep(.10+.16*h1(i+9.),.16+.18*h1(i+9.),length(fract(g)-o)))); return mix(c, vec3(.045,.002,.002)+vec3(.085,.004,.003)*n*(.6+.9*dt2), clamp(v,0.,1.)*(.84+.14*k)); }
-    void main(){ vec3 c = luka(col(vUv)*1.15); c = c/(1.+max(0.,max(c.r,max(c.g,c.b))-.7)*.7); vec2 q = vUv-.5; c *= 1.-dot(q,q)*.75; c = s(sat(c,.92)); c += vec3(.004,.012,.018); c = floor(c*31.+b4(gl_FragCoord.xy)*.95+.5)/31.; gl_FragColor = vec4(clamp(c,0.,1.),1.); }`,
+    void main(){ vec3 c = luka(col(vUv)*1.15); c = c/(1.+max(0.,max(c.r,max(c.g,c.b))-.7)*.7); vec2 q = vUv-.5; c *= 1.-dot(q,q)*.75; c = s(sat(c,.92)); c += vec3(.004,.012,.018); c = pow(clamp(c,0.,1.), vec3(tr)); c = floor(c*31.+b4(gl_FragCoord.xy)*.95+.5)/31.; gl_FragColor = vec4(clamp(c,0.,1.),1.); }`,
 };
 const AO = `void main(){ vec4 h = iP*vec4(vUv*2.-1., texture2D(tD,vUv).x*2.-1., 1.); vec3 p = h.xyz/h.w; if(-p.z > 5.){ gl_FragColor = vec4(1.); return; }
   vec3 n = normalize(cross(dFdx(p),dFdy(p))); float a = 0., g = ign(gl_FragCoord.xy), R = .11;
@@ -765,7 +765,7 @@ export class Cabin {
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.r.shadowMap.autoUpdate = false; this.r.autoClear = true;
     this.cam = new THREE.PerspectiveCamera(60, 1, .05, 900); this.cam.rotation.order = 'YXZ'; this.yaw = this.pitch = 0; this.tyaw = this.tpitch = 0;
     this.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.q.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.q); this.qc = new THREE.Camera();
-    this.u = { tC: { value: null }, tD: { value: null }, tN: { value: null }, tA: { value: null }, res: { value: new THREE.Vector2() }, iP: { value: new THREE.Matrix4() }, px: { value: 1 }, t: { value: 0 }, lk: { value: 0 }, dt2: { value: 0 } };
+    this.u = { tC: { value: null }, tD: { value: null }, tN: { value: null }, tA: { value: null }, res: { value: new THREE.Vector2() }, iP: { value: new THREE.Matrix4() }, px: { value: 1 }, t: { value: 0 }, lk: { value: 0 }, dt2: { value: 0 }, tr: { value: 1 } };
     const sm = (f) => new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: VS, fragmentShader: COMMON + f, depthTest: false, depthWrite: false });
     this.pm = Object.fromEntries(Object.entries(POST).map(([k, f]) => [k, sm(f)])); this.am = sm(AO); this.am.uniforms = { ...this.u, px: { value: 1 }, t: { value: 1 } };
     this.nm = new THREE.MeshNormalMaterial(); this.scale = 1; this.clock = 0;
@@ -783,7 +783,7 @@ export class Cabin {
   size(W, H, dpr) {
     this.W = W; this.H = H; this.dpr = dpr; if (!W || !this.w) return;
     this.r.setPixelRatio(1); const ps = this.w.name === 'ps1'; let w = Math.round(W * dpr * this.scale), h = Math.round(H * dpr * this.scale);
-    if (ps) { const hz = this.w.horror, k = (hz ? 430 : 270) / Math.min(W, H * 1.2); w = Math.round(W * k); h = Math.round(H * k); this.w.snap.value.set(w / (hz ? 1.3 : 2), h / (hz ? 1.3 : 2)); }
+    if (ps) { const hz = this.w.horror, k = (hz ? [290, 430, 640][SET.halus] : 270) / Math.min(W, H * 1.2); w = Math.round(W * k); h = Math.round(H * k); this.w.snap.value.set(w / (hz ? 1.3 : 2), h / (hz ? 1.3 : 2)); }
     this.r.setSize(w, h, false); this.r.domElement.style.imageRendering = ps ? 'pixelated' : 'auto';
     for (const k of ['rt', 'nt', 'at']) this[k]?.dispose();
     this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: ps ? 0 : 4 }); this.rt.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
@@ -794,12 +794,12 @@ export class Cabin {
   }
   spot(x, y, z) { const v = (this._v ??= new THREE.Vector3()).set(x, y, z).project(this.cam); return [(v.x + 1) / 2 * this.W, (1 - v.y) / 2 * this.H, v.z < 1]; }
   frame(dt, S) {
-    if (!this.w || !this.W) return; this.clock += dt; const c = this.cam, t = this.clock, k = Math.min(1, dt * 7 + (dt ? 0 : 1));
+    if (!this.w || !this.W) return; this.clock += dt; this.u.tr.value = 2 - SET.terang; const c = this.cam, t = this.clock, k = Math.min(1, dt * 7 + (dt ? 0 : 1));
     this.yaw += (this.tyaw - this.yaw) * k; this.pitch += (this.tpitch - this.pitch) * k;
-const e = (x) => x * x * (3 - 2 * x), f = e(S.turn), n0 = S.lean * (1 - f), go = S.v / 11.5, bw = S.sh < 0 ? 0 : Math.exp(-(((S.sh - .31) / .13) ** 2)) * f, bt = S.sh < 0 ? 0 : Math.exp(-(((S.sh - .69) / .13) ** 2)) * f, m = (a, b) => a + (b - a) * f, sk = S.shake, tall = c.aspect < 1.15;
+const e = (x) => x * x * (3 - 2 * x), f = e(S.turn), n0 = S.lean * (1 - f), go = S.v / 11.5, bw = S.sh < 0 ? 0 : Math.exp(-(((S.sh - .31) / .13) ** 2)) * f, bt = S.sh < 0 ? 0 : Math.exp(-(((S.sh - .69) / .13) ** 2)) * f, m = (a, b) => a + (b - a) * f, sk = S.shake * SET.goyang, tall = c.aspect < 1.15;
     c.position.set(Math.sin(t * 1.7) * .004 * go, m(1.62, tall ? 1.56 : 1.72) - bw * .13 - bt * .05 + Math.sin(t * 6.1) * .003 * go + sk * .05 * Math.sin(t * 41), m(.1, tall ? -.62 : -.82) + bw * .13 + bt * .34); c.rotation.set(m(this.base + this.pitch + (S.dead?.k === 'stand' ? Math.min(1, S.dead.t * 3) * .14 : 0), tall ? -.44 : -.6) - n0 * (tall ? .2 : -.02) - bw * .06 + bt * .10, m(this.yaw - n0 * (tall ? 0 : .42), Math.PI), Math.sin(t * 1.3) * .004 * go + sk * .05 * Math.sin(t * 33)); { const T = S.dead?.k === 'stand' ? S.dead.t : 0, w = T > 1 ? 19 * Math.exp(-(T - 1) * 2.6) + Math.max(0, T - 1.93) * 55 : T ? -7 * Math.min(1, T / .9) : 0; if (w !== this.kick) { this.kick = w; c.fov = this.fov0 + w; c.updateProjectionMatrix(); } } c.updateMatrixWorld(); S.cam = c.position; S.camQ = c.quaternion;
     if (S.mode === 'shop') { const z = this.w.kios, r = this.r, u = this.u; u.lk.value = 0; z.cam.aspect = this.W / this.H; z.cam.updateProjectionMatrix(); z.update(t, S, S.pr?.tagih ? [] : S.stock || []); r.setRenderTarget(this.rt); r.render(z.s, z.cam); u.tC.value = this.rt.texture; u.tD.value = this.rt.depthTexture; u.t.value = t % 10; this.q.material = this.pm[this.w.st.post]; r.setRenderTarget(null); r.render(this.qs, this.qc); return; }
-    if ((S.mode === 'peron' || S.mode === 'baca' || (S.mode === 'film' && S.film?.di === 'peron') || (S.mode === 'intro' && S.rumah)) && S.pr) { const z = this.w.PR, r = this.r, u = this.u; z.cam.aspect = this.W / this.H; z.cam.fov = (S.pr.fov || 62) - (S.gun?.rc || 0) * 2 + (S.pr.mati ? 10 * Math.min(1, S.pr.mati.t * 2) : 0); z.cam.updateProjectionMatrix(); z.update(dt, t, S); u.lk.value = S.lk || 0; u.dt2.value = S.denyut || 0; r.setRenderTarget(this.rt); r.render(z.s, z.cam); u.lk.value = S.lk || 0; u.tC.value = this.rt.texture; u.tD.value = this.rt.depthTexture; u.t.value = t % 10; this.q.material = this.pm[this.w.st.post]; r.setRenderTarget(null); r.render(this.qs, this.qc); return; }
+    if ((S.mode === 'peron' || S.mode === 'baca' || (S.mode === 'film' && S.film?.di === 'peron') || (S.mode === 'intro' && S.rumah)) && S.pr) { const z = this.w.PR, r = this.r, u = this.u; z.cam.aspect = this.W / this.H; z.cam.fov = (S.pr.fov || 62) + (S.mode === 'peron' && !S.pr.kam ? (SET.fov - 62) * (1 - .8 * (S.gun?.zm || 0)) : 0) - (S.gun?.rc || 0) * 2 + (S.pr.mati ? 10 * Math.min(1, S.pr.mati.t * 2) : 0); z.cam.updateProjectionMatrix(); z.update(dt, t, S); u.lk.value = S.lk || 0; u.dt2.value = S.denyut || 0; r.setRenderTarget(this.rt); r.render(z.s, z.cam); u.lk.value = S.lk || 0; u.tC.value = this.rt.texture; u.tD.value = this.rt.depthTexture; u.t.value = t % 10; this.q.material = this.pm[this.w.st.post]; r.setRenderTarget(null); r.render(this.qs, this.qc); return; }
     this.u.lk.value = 0; this.w.update(dt, t, S); const r = this.r, u = this.u, n = this.w.name; r.shadowMap.enabled = !!this.w.st.shadow;
     c.layers.enable(1); r.setRenderTarget(this.rt); r.render(this.w.scene, c); c.layers.disable(1);
     u.tC.value = this.rt.texture; u.tD.value = this.rt.depthTexture; u.iP.value.copy(c.projectionMatrixInverse); u.t.value = t % 10;

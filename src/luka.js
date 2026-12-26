@@ -14,10 +14,11 @@ const bdn = (b) => G.badan[b], maksDarah = () => 100 - L_.maks[bdn('badan').l], 
 const lajuKaki = () => Math.max(.55, 1 - L_.kaki[bdn('kakiL').l] - L_.kaki[bdn('kakiR').l]);
 const undi = (o) => { let r = Math.random() * Object.values(o).reduce((a, b) => a + b, 0); for (const k in o) if ((r -= o[k]) < 0) return k; return Object.keys(o)[0]; };
 const parah = () => Object.keys(G.badan).filter((b) => perlu(b)).sort((a, b) => bdn(b).l + bdn(b).g * .5 - bdn(a).l - bdn(a).g * .5)[0];
+const sulitL = () => latih ? 1 : SULIT.luka[SET.sulit];   // seberapa sakit serangan
 let pilihB = 'badan', panelB = false;
 /* serangan dari arah m; n = jumlah tingkat, gigi = peluang gigi tertinggal */
 function lukai(m, dm, peluang, n = 1, gigi = 0) {
-  const P = S.pr, b = undi(peluang), q = bdn(b); if (q.l === 2) dm *= 1.25; q.l = Math.min(2, q.l + n); q.b = 0; if (Math.random() < gigi) q.g = 1; G.hp = Math.max(0, Math.min(maksDarah(), G.hp) - dm); pilihB = b; if (P.rawat) { P.rawat = null; }
+  const P = S.pr, b = undi(peluang), q = bdn(b); if (q.l === 2) dm *= 1.25; dm *= sulitL(); getar(70); q.l = Math.min(2, q.l + n); q.b = 0; if (Math.random() < gigi) q.g = 1; G.hp = Math.max(0, Math.min(maksDarah(), G.hp) - dm); pilihB = b; if (P.rawat) { P.rawat = null; }
   P.luka = 1; P.kaget = 1; setTimeout(() => { P.kaget = 0; }, 160); if (!calm) P.guncang = 1; if (bicara >= 0) tutupDialog(); return b;
 }
 const dariDepan = (m) => { const P = S.pr; return Math.cos(Math.atan2(-(m.x - P.x), -(m.z - P.z)) - P.yaw) > .1; };

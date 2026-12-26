@@ -14,7 +14,7 @@ const diGb = (j) => S.mode === 'peron' && S.pr.jenis === j, palsuL = () => S.gb.
 const lukaL = (o) => { for (const b in o) Object.assign(bdn(b), { l: 0, g: 0, b: 0 }, o[b]); pilihB = Object.keys(o)[0]; }, obt = (a) => () => panelB ? document.querySelector(`.obt[data-a=${a}]`) : $('hK'), adaObat = (a) => { G.obat[a] = Math.max(1, G.obat[a]); };
 const BAB = [
  ['Peron', () => diPeron(), [
-  { id: 'jalan', t: ['Geser analog kiri untuk jalan.', 'Jalan dengan W A S D.'], tj: 'stick', mulai: (L) => { L.a = [S.pr.x, S.pr.z]; }, cek: (L) => Math.hypot(S.pr.x - L.a[0], S.pr.z - L.a[1]) > 2.2 },
+  { id: 'jalan', t: ['Geser analog untuk jalan.', 'Jalan dengan W A S D.'], tj: 'stick', mulai: (L) => { L.a = [S.pr.x, S.pr.z]; }, cek: (L) => Math.hypot(S.pr.x - L.a[0], S.pr.z - L.a[1]) > 2.2 },
   { id: 'tengok', t: ['Geser layar untuk menengok.', 'Gerakkan mouse untuk menengok.'], mulai: (L) => { L.y = S.pr.yaw; L.s = 0; }, cek: (L) => { L.s += Math.abs(putar(0, S.pr.yaw - L.y, 1)); L.y = S.pr.yaw; return L.s > 1.3; } },
   { id: 'ambil', t: ['Ambil karung batu bara itu.'], tj: 'aksi', mulai: () => { const P = S.pr, z = Math.min(14, P.z + 5); P.loot = [{ k: 'batu', x: 2.6, z, n: 3 }]; P.id = ++prId; }, tuju: () => S.pr.loot[0], cek: () => S.pr.loot[0].ambil },
   { id: 'tanya', t: ['Dekati orang itu, lalu tanyai.'], tj: 'aksi', mulai: () => { const P = S.pr; P.npc = [orangL({ x: 3.1, z: P.z + (P.z > 4 ? -6 : 6), ry: -1.4 })]; P.id = ++prId; }, tuju: () => S.pr.npc[0], cek: () => S.pr.npc[0].ditanya.length > 0 },

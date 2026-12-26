@@ -64,6 +64,7 @@ $('sah').onclick = () => { const n = S.pr?.npc[bicara]; if (!n) return; n.cap = 
 $('palsu').onclick = () => { const n = S.pr?.npc[bicara]; if (!n) return; tutupDialog(); if (n.monster) { catatB('karcis'); capai('karcis'); n.st = 'buka'; n.t = 0; sfx.sobek(); S.selundup = Math.max(0, S.selundup - 1); S.amuk ??= { t: 0, next: GB_.amukAwal, suara: 3 }; say(G.kenalA ? 'Mundur!' : 'Tendang dia keluar pintu!', 3.5); G.kenalA = 1; } else { capai('maaf'); n.cap = 1; S.hangus = (S.hangus || 0) + 1; say('Dia manusia. Ongkosnya hangus.', 4); arah(n.x, n.z, () => manusia(.35, 0, 'a')); } };
 $('gbg').onclick = keGerbong;
 function petunjukG() {
+  if (!SET.petunjuk) return '';
   const P = S.pr, left = S.len - S.dist; if (left < 330 && left > -14 && !S.brake) return left > 185 ? 'Stasiun di depan. Balik ke kabin!' : 'Remnya belum ditarik!'; if (S.fly?.ph === 'on') return 'Kaca kabin digerogoti!'; if (S.F < .25) return 'Api mengecil. Balik ke kabin.'; if (tarung()) return ''; if (S.listrik === false) return P.jenis === 4 ? P.z < -2.2 ? P.t < 6 ? 'Ikuti kabelnya.' : '' : 'Putar engkol dinamonya.' : 'Dinamonya di ujung lorong belakang.'; if (P.jenis === 4) return S.amuk ? 'Ada yang mengamuk di depan!' : S.din?.putar ? 'Balik ke depan.' : ''; const s = P.npc.filter((n) => n.st === 'tunggu' && !n.cap).length; return s ? (P.t < 9 ? 'Cocokkan karcis dengan orangnya.' : '') : P.npc.some((n) => n.st === 'tunggu') ? 'Semua sudah diperiksa.' : '';
 }
 /* ---------- monster memangsa penumpang (peron dan gerbong) ---------- */

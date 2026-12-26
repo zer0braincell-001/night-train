@@ -4,6 +4,7 @@
    Peron dan gerbong: penunjuk dikunci di tengah layar (pointer lock). Kalau peramban menolak, mouse tetap menengok, dan tepi layar memutar badan.
    Kabin: penunjuk bebas, karena rem dan speaker dipencet langsung; kepala menoleh sedikit mengikuti penunjuk. */
 const PC_ = { peka: .0021, tepi: .09, putar: 2.6 };   // rad per piksel, lebar tepi layar untuk memutar badan, rad/s di tepi
+const pekaBd = (P) => 1 + (SET.bidikPeka - 1) * Math.min(1, S.gun?.zm || 0);   // hanya saat membidik dengan senapan panjang
 let peka = 1, kunciGagal = 0, kunciMinta = 0, kunciLepas = 0, mx = .5, my = .5, rodaT = 0; try { peka = +localStorage.getItem('km-peka') || 1; } catch { }
 const terkunci = () => document.pointerLockElement === cv, bisaKunci = () => kunciGagal < 2 && !!cv.requestPointerLock, mauKunci = () => pc && S.mode === 'peron' && !S.pr.mati && bicara < 0 && !panelB && !jedaOn;
 function setPc(v) { if (pc === v) return; pc = v; g.classList.toggle('pc', v); if (!v && terkunci()) document.exitPointerLock(); scaleUI(); }
@@ -18,7 +19,7 @@ function langkahPc(dt) {
 }
 addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return; if (e.movementX || e.movementY) setPc(true); mx = e.clientX / innerWidth; my = e.clientY / innerHeight; if (!mauKunci() || (!terkunci() && bisaKunci())) return;
-  const P = S.pr, k = PC_.peka * peka * Math.tan((P.fov || 62) * .00873) / .601, d = (v) => Math.max(-180, Math.min(180, v || 0)); P.yaw -= d(e.movementX) * k; P.pitch = Math.max(-.75, Math.min(.65, P.pitch - d(e.movementY) * k * .9));
+  const P = S.pr, k = PC_.peka * peka * pekaBd(P) * Math.tan((P.fov || 62) * .00873) / .601, d = (v) => Math.max(-180, Math.min(180, v || 0)); P.yaw -= d(e.movementX) * k; P.pitch = Math.max(-.75, Math.min(.65, P.pitch - d(e.movementY) * k * .9 * (SET.balik ? -1 : 1)));
 });
 addEventListener('pointerdown', (e) => { setPc(e.pointerType === 'mouse'); }, true);
 addEventListener('click', (e) => { if (pc && e.detail) { const b = e.target.closest?.('button'); if (b) b.blur(); } });
@@ -29,6 +30,7 @@ addEventListener('wheel', (e) => { if (!pc || jedaOn) return; const t = performa
 const JALAN = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright', ShiftLeft: 'shift', ShiftRight: 'shift' }, pencet = (id) => { const b = $(id); if (!b.hidden && !b.disabled) b.click(); };
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return; const c = e.code, enter = c === 'Enter' || c === 'NumpadEnter', spasi = c === 'Space', n = /^(Digit|Numpad)[1-5]$/.test(c) ? +c.at(-1) : 0; if ((enter || spasi) && e.target.closest?.('button')?.matches(':focus-visible')) return;
+  if (!$('stl').hidden) { if (c === 'Escape') { e.preventDefault(); $('stlX').click(); } return; }
   setPc(true); if (spasi || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return; const esc = c === 'Escape';
   if (jedaOn) { if (esc || enter || c === 'KeyP') lanjutMain(); return; }
   { const tg = (id) => !$(id).hidden, tk = (id) => { e.preventDefault(); $(id).click(); }; if (tg('pbk')) { if (enter || spasi) tk('pbk'); return; } if (tg('pnd')) { if (esc) tk('pndX'); return; } if (tg('cpi')) { if (esc) tk('cpX'); if (c === 'ArrowRight') tk('cpP'); return; } if (tg('ctn')) { if (esc) tk('ctnX'); return; } if (tg('bab')) { if (enter) tk('babS'); if (esc) tk('babX'); return; } if (tg('blj')) { if (enter || spasi) tk('ljY'); if (esc) $('blj').hidden = true; return; } if (S.rumah && S.mode === 'intro') { if (enter || spasi) tk('mulai'); return; } }
