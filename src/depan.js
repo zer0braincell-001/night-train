@@ -23,7 +23,7 @@ function segarRumah() { const d = simpanan(); $('mulai').textContent = d ? 'Lanj
 const mulaiG = () => { audio(); K && (K.tyaw = K.tpitch = 0); const d = simpanan(); d ? muat(d) : mulaiBaru(); kunciMinta = 0; kunci(); };
 $('mulai').onclick = () => { if (!K) return; if (!simpanan() && !cpS.lulus && !cpS.tawar) { cpS.tawar = 1; tulisS(KUNCI4, cpS); $('blj').hidden = false; $('ljY').focus({ preventScroll: true }); return; } mulaiG(); };
 $('awal').onclick = () => { if (!yakinB) { yakinB = 1; $('awal').textContent = 'Hapus simpanan?'; return; } yakinB = 0; hapusSimpanan(); mulaiG(); };
-$('ljY').onclick = () => { $('blj').hidden = true; mulaiLatihan(); }; $('ljT').onclick = () => { $('blj').hidden = true; mulaiG(); }; $('keLt').onclick = () => mulaiLatihan(); $('kePnd').onclick = () => bukaPnd(segarRumah); $('keCp').onclick = () => { halC = 0; bukaCp(); };
+$('ljY').onclick = () => { $('blj').hidden = true; mulaiLatihan(); }; $('ljT').onclick = () => { $('blj').hidden = true; mulaiG(); }; $('keLt').onclick = () => { if (K) bukaBab(); }; $('kePnd').onclick = () => bukaPnd(segarRumah); $('keCp').onclick = () => { halC = 0; bukaCp(); };
 /* dari layar jeda */
 let yakinK = 0; $('jdP').onclick = () => bukaPnd(null); $('jdK').onclick = () => { if (!yakinK && !latih) { yakinK = 1; $('jdK').textContent = 'Yakin keluar?'; return; } yakinK = 0; jeda(false); latih ? keluarLatihan() : keRumah(); };
 function keRumah() { tutupDialog(); if (panelB) tutupBadan(); $('krc').hidden = $('jd').hidden = true; document.exitPointerLock?.(); if (cobaan) akhiriCoba(); bukaRumah(); }

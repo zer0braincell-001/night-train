@@ -39,7 +39,8 @@ Perbarui halaman itu, jangan membuat halaman baru.
 - **Buku panduan** (32 isi: makhluk, barang, tanda). Isi terbuka hanya kalau benar-benar ditemui: makhluk terlihat di depan mata, barang diambil atau dibeli, tanda saat kedoknya dibuka. Tambah isi di `BUKU`, gambarnya di `POTRET`, pencatatannya `catatB(id)`.
 - **Pencapaian** (29, `CAPAI`, dicatat `capai(id)`). Yang membocorkan cerita bertanda rahasia. `G.st` menghitung kelewatan peron dan tembakan sepanjang satu cerita; simpanan lama tidak punya, jadi tiga pencapaian tamat tertentu butuh mulai dari awal.
 - Buku (`ttj-buku`) dan pencapaian (`ttj-capai`) disimpan terpisah, jadi tidak hilang saat mulai dari awal.
-- **Latihan** (`TAHAP`, 18 tahap): permainan sungguhan yang urutannya diatur. Tidak bisa mati, tidak menyimpan, tidak mengisi buku. Ditawarkan sekali saat pertama menekan Mulai.
+- **Latihan** (`BAB` di `src/latihan.js`; 26 Des 2026, pemilik: 18 langkah terlalu sedikit): lima bagian, 44 langkah. Peron; Luka dan kios (perban, kotak obat, pinset, belanja, acak); Kereta (tungku, rem, corong, corong rusak dan pasang cadangan); Karcis (cocokkan, sahkan, kedok, tendang keluar pintu); Listrik mati (lorong, penjaga, engkol). Tombol Latihan membuka daftar bagian: pilih satu atau semua berurutan; yang selesai ditandai (`ttj-bab`). Pencapaian Lulus = kelimanya selesai. Permainan sungguhan yang urutannya diatur: tidak bisa mati, tidak menyimpan, tidak mengisi buku. Tiap bagian menyiapkan panggungnya sendiri. Langkah dirujuk lewat `id`, bukan nomor. `tuju()` = penanda segitiga kuning (`#pnh`). `bolehL()` mengunci pintu yang belum gilirannya.
+- **Listrik mati pasti terjadi**: begitu jatuh tempo, kejadian lain mengantre di belakangnya dan stasiun menunggu kalau perlu (`langkahDinamo`). Sebelumnya sekitar 1 dari 100 jalur pendek terlewat.
 - Uji: `uji/depan.py folder [lebar tinggi]`, `uji/buku.js` (pakai `CERITA=1`).
 
 ## Nama monster (dari pemilik, 25 Des 2026)

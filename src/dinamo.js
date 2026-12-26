@@ -5,6 +5,8 @@
 const DN_ = { mulai: .24, engkol: 4, jeda: .62, setelah: 130 };   // bagian jalur saat listrik padam, jumlah putaran engkol, detik per putaran, meter sampai penyamar boleh mengamuk setelah listrik nyala
 const corong = () => S.spk && S.listrik !== false;
 function langkahDinamo() {
+  // begitu waktunya tiba, kejadian lain mengantre di belakangnya; kalau yang sedang berjalan belum selesai, stasiunnya menunggu. Tanpa ini, dua kejadian beruntun bisa menghabiskan jatahnya
+  if (S.listrik !== false && !S.dinSudah && G.dinDi?.includes(G.leg) && S.gb && !S.dead && S.dist >= S.len * DN_.mulai) { const sisa = S.len - S.dist; S.ev.forEach((e, i) => { e.at = Math.max(e.at, S.dist + 30 + i * 160); }); S.selAt = Math.max(S.selAt, S.dist + 30); if (sisa < 431 && sisa > 415 && !(S.mode === 'peron' && S.pr.jenis === 4)) S.len = S.dist + 431; }
   if (S.listrik === false || S.dinSudah || !G.dinDi?.includes(G.leg) || !S.gb || S.dist < S.len * DN_.mulai || S.amuk || S.fly?.on || S.stand || S.len - S.dist < 430 || S.dead || (S.mode === 'peron' && S.pr.jenis === 4)) return;
   S.dinSudah = 1; S.listrik = false; S.din = { mon: [], putar: 0 }; for (const m of [sweep]) { m('sawtooth', [[0, 120], [1.2, 30]], 1.4, .3, 3, 500, .02, .2, .4); } klik(500, 1); S.ev.forEach((e, i) => { if (e.k === 'stand') e.at = Math.max(e.at, S.dist + 260 + i * 160); }); S.ev = S.ev.filter((e) => e.at < S.len - 300); say('Listrik mati. Cek dinamonya.', 6);
   if (S.view === 'spk') S.view = 'front'; if (S.mode === 'peron' && S.pr.gerbong) { S.pr.gelap = 1; if (bicara >= 0) tutupDialog(); }
