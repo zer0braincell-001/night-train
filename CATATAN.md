@@ -60,6 +60,12 @@ Diminta: di ujung jalan sebelum Jebres, Jebres dihancurkan bos, dua fase (kereta
 - Seng kanopi utara Jebres disembunyikan (`mKrB`) supaya bos kelihatan dari peron.
 - Uji: `CERITA=1`, `uji/bos.js`: menang tanpa satu peluru pun, kalah dan ulang di kedua fase.
 
+## Orang di cutscene dan di kursi (pemilik, 26 Des 2026)
+- **Tidak boleh saling menembus**: `CERITA=1`, `uji/tembus.js` mengukur setiap orang di pembuka dan keempat akhir terhadap segitiga model stasiun (bukan kotak tabrakan) dan jarak antarorang. Harus kosong. Jebres sudah runtuh, jadi jalur orang harus dicek ulang kalau puingnya berubah.
+- **Duduk**: `n.x, n.z` tetap titik di depan bangku (untuk aturan berjalan); gambarnya mundur `mdr` di `peron.js` sampai punggung kena sandaran. Berlaku untuk semua penumpang di peron dan gerbong. Barang orang duduk ada di lantai di depan lututnya.
+- **Tidur**: `n.tidur = 1` atau `-1` (arah kepala miring): menunduk, napas pelan, tanpa gerak kecil, kelopak mata tertutup. Dipakai ibu di akhir `pulang`.
+- **Karung** digendong di punggung dengan tali (`R.tali`) saat berjalan; dulu melayang menembus pinggang. **Selendang ibu** ikut dada, bukan kepala.
+
 ## Layar memuat (permintaan pemilik, 26 Des 2026)
 Mata lampu membuka mengikuti persen, pupilnya melirik, dan berkedip (animasi CSS, tetap jalan walau skrip sibuk). Persennya sungguhan: 0-70 = bagian skrip yang sudah terunduh (`/*PANJANG*/` diisi `build.py`), 75-84 model, 84-100 gambar pertama. Dilaporkan lewat `persenMuat(n)`; `napas(n)` memberi layar kesempatan menggambar. `window.MUAT` mencegah jeda otomatis selama memuat. Gambarnya `model/mata.png` dan `model/pupil.png`, dari ikon. Uji: `uji/muat.py folder alamat`.
 
