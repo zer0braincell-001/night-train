@@ -50,7 +50,7 @@ $('krtX').onclick = tutupBaca;
 const catatan = () => { const t = G.tahu || {}, b = G.ibu; return !b ? [] : [t.panggil && `Ibu memanggilku ${b.panggil}.`, t.bawa && `Ibu membawa ${BAWA_I[b.bawa]}.`, t.pohon && `Pohon ${b.pohon} di depan rumah.`, S.pr?.catat].filter(Boolean); };
 /* ---------- persiapan kejadian ---------- */
 const MEJA = [[10.12, .79, -6.95], [8.58, .79, 1.62], [10.02, .79, -6.78]], TELP = [[9.02, -7.10], [8.86, 1.95], [9.05, -6.70]], MESIN = [[12.15, 10.4, -Math.PI / 2], [6.15, -1.85, Math.PI / 2], [12.25, -5.5, -Math.PI / 2]], TIDUR = [[7.9, -.9, .9], [2.0, 1.4, .5], [3.0, -2.9, .5]], WAJAH = [[1.7, 21.5], [2.2, 21.5], [2.4, 21.5]];
-const IBU_D = [4.44, -4.35, -Math.PI / 2];   // bangku ibu di Jebres, menghadap rel
+const IBU_D = [4.20, -4.35, -Math.PI / 2];   // bangku ibu di Jebres, menghadap rel
 const buatMon = (x, z, jenis, st) => ({ x, z, jenis, ry: 0, st, t: 0, hp: hpM(jenis), step: 0, laju: 0, kena: 0, klik: 0, bunyi: 3, tx: x, tz: z });
 /* menambah monster walau tempatnya penuh oleh bangkai */
 function tambahMon(m) { const M = S.pr.mon, i = M.length < 4 ? -1 : M.findIndex((q) => !hidupM(q)); i < 0 ? M.length < 4 && M.push(m) : M[i] = m; }
