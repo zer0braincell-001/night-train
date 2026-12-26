@@ -209,3 +209,14 @@ Tayang di https://train-to-jebres.vercel.app (proyek `train-to-jebres`, akun Ver
 - Kesulitan seluruh delapan stasiun oleh orang sungguhan, terutama 60 detik di `wajah` dan bilah Bising dengan analog ponsel.
 - Peron sekarang menggambar sekitar 13% lebih banyak segitiga daripada versi sebelumnya.
 Kelancaran dan suara di ponsel asli, terutama jalan dan membidik dengan dua jempol. Pengembang hanya mengukur, tidak bisa mendengar.
+
+## Ide untuk pembaruan berikutnya (disimpan pemilik 26 Des 2026, BELUM dikerjakan)
+Pemilik: simpan dulu, untuk sekarang tidak perlu. Jangan dikerjakan sebelum diminta.
+- **Masalahnya**: penumpang yang diselamatkan tidak berarti di akhir. Semua turun di stasiun berikutnya (`S.gb = null` di `mulaiPeron`), keempat akhir hanya ditentukan ibu (`hasilIbu`), orang lain cuma jadi angka (`G.antar` dari `G.total`).
+- **Usul Claude**, tanpa mekanik baru:
+  1. Satu orang per stasiun bertujuan Jebres dan tetap di kursinya sampai tamat.
+  2. Kalau dimangsa atau ditinggal, kursinya kosong sampai tamat.
+  3. Mereka terlihat di cutscene akhir. Akhirnya tetap empat; gerbongnya penuh atau kosong tergantung pemain.
+- **Yang harus dicek saat mengerjakan**: bayaran per penumpang, 16 kursi (`KURSI`), tujuan di karcis, simpanan lama (naikkan `v`), orang tidak saling menembus (`uji/tembus.js`).
+- **Saran lain**: jangan menambah mekanik dulu; minta 3 sampai 5 orang yang belum pernah melihat permainannya untuk main tanpa dibantu, catat di mana mereka bingung atau berhenti.
+- **Permainan serupa** (dicari 26 Des 2026): Next Station is..., Semaphore, Going my way, Locomotive 115, Nowhere Train. Pembeda: Jawa 1900-an, cerita ibu, gabungan mekaniknya.
