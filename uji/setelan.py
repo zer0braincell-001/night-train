@@ -32,6 +32,24 @@ with sync_playwright() as p:
             g.touchscreen.tap(x,y) if HP else g.mouse.click(x,y); w(80); C(f"{id_}: {a} -> {J(f'document.getElementById(`{id_}o`).textContent')}",a!=J(f"document.getElementById('{id_}o').textContent"))
         foto(f'tab{t}_ubah'); tap('#stlR'); w(150)
     C('kembalikan mengembalikan semua',J("JSON.stringify(SET)")==awal)
+    # yang mengubah tampilan: pencet tombolnya, tutup setelan, ukur di layar (tanpa memanggil fungsinya langsung)
+    def lewatTombol(tab,k,i):
+        if J("document.getElementById('jd').hidden"): (tap('#jdB') if HP else g.keyboard.press('p')); w(250)
+        tap('#jdS'); w(200); tap(f'#stlT button >> nth={tab}'); w(150); tap(f'#st_{k} button >> nth={i}'); w(100); tap('#stlX'); w(100); tap('#jdL'); w(500)
+    aim=lambda:J("(()=>{const e=document.getElementById('aim'),c=getComputedStyle(e);return [e.hidden?'sembunyi':c.display,c.width]})()")
+    A=[]
+    for i in (1,2,0): lewatTombol(3,'bidikan',i); A.append(aim()); foto(f'bidikan{i}')
+    print('bidikan titik, mati, silang',A); C('bidikan berubah lewat tombol',A[0]==['block','8px'] and A[1][0]=='none' and A[2]==['block','52px'])
+    lewatTombol(1,'hitung',1); C('penghitung fps tampil',J("!document.getElementById('fps').hidden&&/fps/.test(document.getElementById('fps').textContent)")); lewatTombol(1,'hitung',0); C('penghitung fps hilang',J("document.getElementById('fps').hidden"))
+    lebar=[]
+    for i in (0,2,1): lewatTombol(1,'halus',i); lebar.append(J("document.getElementById('cv').width"))
+    print('titik gambar kasar, halus, biasa',lebar); C('kehalusan berubah',lebar[0]<lebar[2]<lebar[1])
+    pesan=[]
+    for i in (0,1): lewatTombol(3,'petunjuk',i); J("(()=>{S.pr.t=3;S.pr.sapa=1})()"); w(4500 if i==0 else 1500); pesan.append(J("document.getElementById('msg').textContent"))
+    print('petunjuk mati, nyala',pesan); C('petunjuk berubah',pesan[0]=='' and pesan[1]!='')
+    if HP:
+        kiri=lambda:J("(()=>{const r=document.getElementById('fire').getBoundingClientRect();return innerWidth>innerHeight?r.left<innerWidth/2:r.top<innerHeight/2})()"); lewatTombol(0,'kidal',1); a=kiri(); lewatTombol(0,'kidal',0); C('letak analog berubah',a and not kiri())
+    tap('#jdB') if HP else g.keyboard.press('p'); w(250); tap('#jdS'); w(150)
     # tiap pengaruh, satu per satu
     J("void(window.tulis=(k,v)=>{const b=setelUji.BARIS.flatMap(q=>q[1]).find(q=>q.k===k);SET[k]=v;localStorage.setItem('ttj-setelan',JSON.stringify(SET));b.pakai?.()})")
     tap('#stlX'); w(100); tap('#jdL'); w(300)

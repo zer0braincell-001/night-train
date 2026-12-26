@@ -29,7 +29,7 @@ const BARIS = [
   ['Permainan', [
     { k: 'sulit', n: 'Kesulitan', o: ['Santai', 'Biasa', 'Sulit'] },
     { k: 'petunjuk', n: 'Petunjuk', o: MATI },
-    { k: 'bidikan', n: 'Bidikan', o: ['Silang', 'Titik', 'Mati'] },
+    { k: 'bidikan', n: 'Bidikan', o: ['Silang', 'Titik', 'Mati'], pakai: kelasS },
     { k: 'teks', n: 'Teks', o: ['Diketik', 'Langsung'] },
     { k: 'getar', n: 'Getar', ada: () => !!navigator.vibrate && touch.matches, o: MATI, pakai: () => getar(60) }]]
 ];
