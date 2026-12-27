@@ -3,6 +3,7 @@
 Game horor masinis, gaya PS1, landscape, satu halaman HTML dengan three.js r170.
 Halaman yang sedang dipakai: https://claude.ai/artifact/3YLhb963sWsZu133nGHsdB
 Perbarui halaman itu, jangan membuat halaman baru.
+Pindah akun Claude: baca `serah-terima/BACA-DULU.md` dulu. Halaman di atas milik akun lama, jadi akun baru membuat satu halaman baru dan mencatat alamatnya di sini.
 
 ## Cara kerja berkas
 - `src/scene.js`: dunia 3D, model, tangan, kereta lain, kios, pasca-proses.
@@ -197,6 +198,7 @@ https://github.com/zer0braincell-001/night-train (publik, branch `main`, isi fol
 - Pesan tentang monster jendela terpotong di kata "Kayak".
 
 ## Uji cerita
+Komputer kerja baru: `bash uji/siap.sh` dulu. Pembantu: `uji/cek.sh` (bangun dan cek sintaks), `uji/u.sh skrip.js` (jalankan satu uji), `uji/lembar.py` (gabungkan gambar).
 `CERITA=1 python3 uji/shot.py index.html x.png 2 uji/cerita.js` (aturan) dan `uji/tamat.js` (enam permainan utuh). `uji/layar.py folder` ponsel, `uji/tuts.py folder` keyboard. Tanpa `CERITA=1`, `window.UJI` mematikan cerita supaya uji lama tetap berlaku. `aturan_gerbong.js` melaporkan 2 kursi tak terjangkau: itu sudah ada sebelum cerita, karena ujinya menaruh pemain tepat di samping monster.
 
 ## Vercel

@@ -1,6 +1,14 @@
 import sys
 from playwright.sync_api import sync_playwright
-exec(open('/home/claude/kerja/hp.py').read().split('with sync_playwright')[0])
+import os
+T='/home/claude/kerja/package/'; os.makedirs('/home/claude/kerja/lihat',exist_ok=True)
+def rt(r):
+    u=r.request.url
+    if 'three@0.170.0/' in u: r.fulfill(path=T+u.split('three@0.170.0/')[1],content_type='text/javascript',headers={'access-control-allow-origin':'*'})
+    elif 'fonts.googleapis' in u: r.fulfill(body="@font-face{font-family:'Jersey 15';src:url(https://fonts.gstatic.com/j.woff2)}",content_type='text/css')
+    elif 'j.woff2' in u: r.fulfill(path='/home/claude/kerja/font/package/files/jersey-15-latin-400-normal.woff2',content_type='font/woff2',headers={'access-control-allow-origin':'*'})
+    elif u.startswith('file:') or u.startswith('data:'): r.continue_()
+    else: r.abort()
 TOLAK=len(sys.argv)>1 and sys.argv[1]=='tolak'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); c=b.new_context(viewport={'width':1280,'height':720}); g=c.new_page(); g.on('pageerror',lambda e:print('GALAT',e)); g.route('**/*',rt)
@@ -9,7 +17,7 @@ with sync_playwright() as p:
     def foto(): g.screenshot(path=f'/home/claude/kerja/lihat/pc{n[0]}.png'); n[0]+=1
     J=lambda s:g.evaluate(s); W=g.wait_for_timeout; k=g.keyboard; m=g.mouse
     def tahan(t,ms): k.down(t); W(ms); k.up(t)
-    g.goto('file:///home/claude/src/kereta-malam/index.html'); g.wait_for_selector('#pbk.siap',timeout=120000); W(300); foto(); print('mode pc',J("pcUji.pc")); k.press('Enter'); W(2500); J("S.pr.mon.length=0;S.pr.kl.length=0;S.pr.lagi=1"); print('terkunci',J("[pcUji.terkunci(),pcUji.bisaKunci()]"))
+    g.goto('file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','index.html'))); g.wait_for_selector('#pbk.siap',timeout=120000); W(300); foto(); print('mode pc',J("pcUji.pc")); k.press('Enter'); W(2500); J("S.pr.mon.length=0;S.pr.kl.length=0;S.pr.lagi=1"); print('terkunci',J("[pcUji.terkunci(),pcUji.bisaKunci()]"))
     if TOLAK: m.move(600,400); m.down(); m.up(); W(900); m.down(); m.up(); W(900); print('ditolak -> bebas',J("pcUji.bisaKunci()"))
     a=J("[S.pr.yaw,S.pr.pitch]"); m.move(640,360); m.move(700,340); W(300); print('menengok',a,J("[S.pr.yaw,S.pr.pitch]"))
     if TOLAK: m.move(1275,360); y=J("S.pr.yaw"); W(700); print('tepi memutar',J("S.pr.yaw")-y); m.move(640,360)
